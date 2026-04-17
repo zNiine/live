@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrackMan Mock Injector — Dev Tool</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:      #0d1117;
+    --surface: #161b22;
+    --border:  #30363d;
+    --text:    #e6edf3;
+    --muted:   #8b949e;
+    --accent:  #58a6ff;
+    --green:   #3fb950;
+    --orange:  #f0883e;
+    --red:     #f85149;
+    --purple:  #bc8cff;
+    --yellow:  #e3b341;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif;
+         font-size: 14px; min-height: 100vh; }
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  .app { display: grid; grid-template-columns: 400px 1fr; grid-template-rows: auto 1fr;
+         height: 100vh; gap: 0; }
+  header { grid-column: 1/-1; background: var(--surface); border-bottom: 1px solid var(--border);
+           padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 16px; font-weight: 700; color: var(--text); }
+  header .badge { background: #b45309; color: #fef3c7; font-size: 11px; font-weight: 700;
+                  padding: 2px 8px; border-radius: 10px; letter-spacing: .5px; }
+  .sse-status { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .sse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .sse-dot.live { background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── Left panel (controls) ───────────────────────────────── */
+  .controls { background: var(--surface); border-right: 1px solid var(--border);
+              overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+
+  .section { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .section h2 { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+                letter-spacing: .8px; margin-bottom: 12px; }
+
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; margin-top: 8px; }
+  label:first-of-type { margin-top: 0; }
+
+  input[type=text], input[type=number], select {
+    width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text); padding: 6px 10px; font-size: 13px; outline: none; }
+  input:focus, select:focus { border-color: var(--accent); }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* slider */
+  .slider-row { display: flex; align-items: center; gap: 8px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--accent); }
+  .slider-val { min-width: 46px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums;
+                color: var(--yellow); }
+
+  /* strike zone canvas */
+  #szCanvas { display: block; margin: 10px auto 0; cursor: crosshair; border-radius: 6px; }
+
+  /* pitch type pills */
+  .pt-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pt-pill { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;
+             cursor: pointer; border: 1.5px solid var(--border); color: var(--muted); background: transparent;
+             transition: all .15s; user-select: none; }
+  .pt-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pt-pill.active { background: var(--accent); border-color: var(--accent); color: #0d1117; }
+
+  /* fire buttons */
+  .fire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .btn { padding: 9px 14px; border-radius: 7px; border: none; cursor: pointer; font-size: 13px;
+         font-weight: 600; transition: opacity .15s; }
+  .btn:hover { opacity: .85; }
+  .btn:active { transform: scale(.97); }
+  .btn-pitch  { background: #1d4ed8; color: #fff; }
+  .btn-hit    { background: #b45309; color: #fff; }
+  .btn-play   { background: #6d28d9; color: #fff; }
+  .btn-session{ background: #065f46; color: #fff; }
+  .btn-rand   { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+  .btn-rand:hover { color: var(--text); border-color: var(--accent); }
+  .btn-full   { background: #7c3aed; color: #fff; grid-column: 1/-1; }
+  .btn-clear  { background: transparent; color: var(--red); border: 1px solid var(--red); font-size: 12px;
+                padding: 5px 10px; border-radius: 5px; margin-left: auto; display: block; margin-top: 8px; }
+
+  /* venue connect */
+  .venue-row { display: flex; gap: 8px; }
+  .venue-row input { flex: 1; }
+  .btn-connect { background: var(--accent); color: #0d1117; padding: 6px 14px; border-radius: 6px;
+                 border: none; cursor: pointer; font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .btn-connect:hover { opacity: .85; }
+
+  /* ── Right panel (event log) ─────────────────────────────── */
+  .log-panel { display: flex; flex-direction: column; overflow: hidden; }
+  .log-toolbar { background: var(--surface); border-bottom: 1px solid var(--border);
+                 padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .log-toolbar span { font-size: 12px; color: var(--muted); }
+  #logCount { color: var(--yellow); font-weight: 700; }
+  .log-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column-reverse; gap: 8px; }
+
+  /* event cards */
+  .evt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+              padding: 12px; font-size: 12px; position: relative; }
+  .evt-card.sent   { border-left: 3px solid var(--purple); }
+  .evt-card.recv-pitch { border-left: 3px solid var(--accent); }
+  .evt-card.recv-hit   { border-left: 3px solid var(--orange); }
+  .evt-card.recv-session { border-left: 3px solid var(--green); }
+  .evt-card.recv-play  { border-left: 3px solid var(--purple); }
+  .evt-card.error  { border-left: 3px solid var(--red); }
+
+  .evt-header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .evt-dir { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px; }
+  .dir-sent { background: #3d1a6e; color: var(--purple); }
+  .dir-recv { background: #0d2b4a; color: var(--accent); }
+  .evt-kind { font-size: 11px; font-weight: 600; }
+  .evt-ts { margin-left: auto; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .evt-body { color: var(--muted); line-height: 1.5; }
+  .evt-body strong { color: var(--text); }
+
+  pre.evt-raw { background: var(--bg); border: 1px solid var(--border); border-radius: 5px;
+                padding: 8px; overflow-x: auto; font-size: 11px; color: var(--muted);
+                margin-top: 6px; max-height: 120px; display: none; }
+  .toggle-raw { font-size: 10px; color: var(--accent); cursor: pointer; margin-top: 4px;
+                display: inline-block; }
+  .toggle-raw:hover { text-decoration: underline; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ───────────────────────────────────────────────── -->
+  <header>
+    <h1>TrackMan Mock Injector</h1>
+    <span class="badge">DEV TOOL</span>
+    <div class="sse-status">
+      <div class="sse-dot" id="sseDot"></div>
+      <span id="sseLabel">Disconnected</span>
+    </div>
+  </header>
+
+  <!-- ── Controls ─────────────────────────────────────────────── -->
+  <div class="controls">
+
+    <!-- SSE Connection -->
+    <div class="section">
+      <h2>SSE Connection</h2>
+      <div class="venue-row">
+        <input type="text" id="venueInput" value="WellSpan Park" placeholder="Venue name…">
+        <button class="btn-connect" id="connectBtn" onclick="toggleSSE()">Connect</button>
+      </div>
+    </div>
+
+    <!-- Game Setup -->
+    <div class="section">
+      <h2>Game Setup</h2>
+      <div class="row2">
+        <div>
+          <label>Home Team</label>
+          <input type="text" id="homeTeam" value="York Revolution">
+        </div>
+        <div>
+          <label>Away Team</label>
+          <input type="text" id="awayTeam" value="Lancaster Stormers">
+        </div>
+      </div>
+      <label>Field</label>
+      <input type="text" id="fieldName" value="Main Field">
+      <label>Session ID <span style="font-size:10px;color:var(--muted)">(leave blank = auto)</span></label>
+      <input type="text" id="sessionId" placeholder="auto">
+    </div>
+
+    <!-- Pitch Controls -->
+    <div class="section">
+      <h2>Pitch</h2>
+      <div class="pt-pills" id="ptPills"></div>
+
+      <label>Velocity (mph)</label>
+      <div class="slider-row">
+        <input type="range" id="slSpeed" min="65" max="100" value="92" oninput="syncSlider(this,'valSpeed')">
+        <span class="slider-val" id="valSpeed">92</span>
+      </div>
+
+      <label>Spin Rate (rpm)</label>
+      <div class="slider-row">
+        <input type="range" id="slSpin" min="1500" max="3500" value="2300" step="10" oninput="syncSlider(this,'valSpin')">
+        <span class="slider-val" id="valSpin">2300</span>
+      </div>
+
+      <label>Strike Zone — click to place pitch</label>
+      <canvas id="szCanvas" width="180" height="200"></canvas>
+      <div style="display:flex;gap:16px;justify-content:center;margin-top:6px;font-size:11px;color:var(--muted)">
+        <span>H: <span id="dispH" style="color:var(--yellow)">2.5</span> ft</span>
+        <span>S: <span id="dispS" style="color:var(--yellow)">0.0</span> ft</span>
+      </div>
+
+      <label>Count</label>
+      <div class="row2">
+        <div>
+          <label style="margin-top:0">Balls</label>
+          <select id="balls">
+            <option>0</option><option>1</option><option>2</option><option>3</option>
+          </select>
+        </div>
+        <div>
+          <label style="margin-top:0">Strikes</label>
+          <select id="strikes">
+            <option>0</option><option>1</option><option selected>2</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Pitcher Throws</label>
+      <select id="pitcherThrows">
+        <option value="Right">Right</option>
+        <option value="Left">Left</option>
+      </select>
+
+      <label>Batter Side</label>
+      <select id="batterSide">
+        <option value="Right">Right</option>
+        <option value="Left">Left</option>
+      </select>
+    </div>
+
+    <!-- Hit Controls -->
+    <div class="section">
+      <h2>Batted Ball</h2>
+
+      <label>Exit Velocity (mph)</label>
+      <div class="slider-row">
+        <input type="range" id="slEV" min="40" max="120" value="95" oninput="syncSlider(this,'valEV')">
+        <span class="slider-val" id="valEV">95</span>
+      </div>
+
+      <label>Launch Angle (°)</label>
+      <div class="slider-row">
+        <input type="range" id="slLA" min="-30" max="60" value="20" oninput="syncSlider(this,'valLA')">
+        <span class="slider-val" id="valLA">20</span>
+      </div>
+
+      <label>Bearing (°, 0=center, neg=pull L)</label>
+      <div class="slider-row">
+        <input type="range" id="slBearing" min="-45" max="45" value="0" oninput="syncSlider(this,'valBearing')">
+        <span class="slider-val" id="valBearing">0</span>
+      </div>
+
+      <label>Distance (ft)</label>
+      <div class="slider-row">
+        <input type="range" id="slDist" min="50" max="450" value="360" step="5" oninput="syncSlider(this,'valDist')">
+        <span class="slider-val" id="valDist">360</span>
+      </div>
+    </div>
+
+    <!-- Fire Buttons -->
+    <div class="section">
+      <h2>Fire Events</h2>
+      <div class="fire-grid">
+        <button class="btn btn-pitch"   onclick="fire('pitch')">⚾ Pitch</button>
+        <button class="btn btn-hit"     onclick="fire('hit')">💥 Hit</button>
+        <button class="btn btn-play"    onclick="fire('play')">🎮 Full Play</button>
+        <button class="btn btn-session" onclick="fire('session')">📋 New Session</button>
+        <button class="btn btn-rand"    onclick="randomize()">🎲 Randomize</button>
+        <button class="btn btn-rand"    onclick="randomHit()">🎲 Random Hit</button>
+        <button class="btn btn-full"    onclick="rapidFire()">⚡ Rapid Fire (5 plays)</button>
+      </div>
+    </div>
+
+  </div><!-- /controls -->
+
+  <!-- ── Log Panel ─────────────────────────────────────────────── -->
+  <div class="log-panel">
+    <div class="log-toolbar">
+      <span>Events: <span id="logCount">0</span></span>
+      <span id="sessionLabel" style="color:var(--muted)">No session</span>
+      <button class="btn-clear" onclick="clearLog()">Clear</button>
+    </div>
+    <div class="log-list" id="logList"></div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   Strike Zone
+════════════════════════════════════════════════════════════ */
+const CANVAS_W = 180, CANVAS_H = 200;
+// Strike zone: 17 inches wide, ~24 inches tall (1.5 – 3.5 ft)
+// Map: side [-1.5, 1.5] ft → canvas X; height [0.8, 4.5] ft → canvas Y
+const SIDE_MIN = -1.5, SIDE_MAX = 1.5;
+const H_MIN = 0.8,    H_MAX = 4.5;
+const PAD = 20;
+
+let dotSide = 0.0, dotH = 2.5;
+
+function ftToCanvas(side, h) {
+  const usableW = CANVAS_W - PAD * 2;
+  const usableH = CANVAS_H - PAD * 2;
+  const x = PAD + (side - SIDE_MIN) / (SIDE_MAX - SIDE_MIN) * usableW;
+  const y = PAD + (1 - (h - H_MIN) / (H_MAX - H_MIN)) * usableH;
+  return [x, y];
+}
+
+function canvasToFt(cx, cy) {
+  const usableW = CANVAS_W - PAD * 2;
+  const usableH = CANVAS_H - PAD * 2;
+  const side = SIDE_MIN + (cx - PAD) / usableW * (SIDE_MAX - SIDE_MIN);
+  const h    = H_MIN + (1 - (cy - PAD) / usableH) * (H_MAX - H_MIN);
+  return [+side.toFixed(2), +h.toFixed(2)];
+}
+
+function drawSZ() {
+  const cv = document.getElementById('szCanvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+  // Background
+  ctx.fillStyle = '#0d1117';
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+  const [szL, szT] = ftToCanvas(-0.708, 3.5);  // left, top of zone
+  const [szR, szB] = ftToCanvas( 0.708, 1.5);  // right, bottom
+  const szW = szR - szL, szH = szB - szT;
+
+  // Chase zone
+  const chL = szL - szW * 0.35, chT = szT - szH * 0.25;
+  const chW = szW * 1.7,         chH = szH * 1.5;
+  ctx.fillStyle = 'rgba(55,40,0,0.25)';
+  ctx.fillRect(chL, chT, chW, chH);
+
+  // 9-zone grid fill
+  const zCols = [szL, szL+szW/3, szL+szW*2/3, szR];
+  const zRows = [szT, szT+szH/3, szT+szH*2/3, szB];
+  for (let r=0; r<3; r++) {
+    for (let c=0; c<3; c++) {
+      ctx.fillStyle = (r+c)%2===0 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.015)';
+      ctx.fillRect(zCols[c], zRows[r], zCols[c+1]-zCols[c], zRows[r+1]-zRows[r]);
+    }
+  }
+
+  // Grid lines
+  ctx.strokeStyle = '#30363d';
+  ctx.lineWidth = 0.5;
+  for (let i=1; i<3; i++) {
+    ctx.beginPath(); ctx.moveTo(zCols[i], szT); ctx.lineTo(zCols[i], szB); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(szL, zRows[i]); ctx.lineTo(szR, zRows[i]); ctx.stroke();
+  }
+
+  // Zone border
+  ctx.strokeStyle = '#58a6ff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(szL, szT, szW, szH);
+
+  // Home plate
+  const [hpCx, hpY] = ftToCanvas(0, H_MIN + 0.3);
+  const hpW = szW * 0.55, hpH = 8;
+  ctx.fillStyle = '#e6edf3';
+  ctx.beginPath();
+  ctx.moveTo(hpCx - hpW/2, hpY - hpH/2);
+  ctx.lineTo(hpCx + hpW/2, hpY - hpH/2);
+  ctx.lineTo(hpCx + hpW/2, hpY + hpH/4);
+  ctx.lineTo(hpCx,          hpY + hpH/2);
+  ctx.lineTo(hpCx - hpW/2, hpY + hpH/4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#30363d'; ctx.lineWidth = 1; ctx.stroke();
+
+  // Height labels
+  ctx.fillStyle = '#8b949e'; ctx.font = '9px monospace'; ctx.textAlign = 'left';
+  ['3.5', '1.5'].forEach((lbl, i) => {
+    const y = i === 0 ? szT : szB;
+    ctx.fillText(lbl+"'", 2, y + 3);
+  });
+  // Side labels
+  ctx.textAlign = 'center';
+  ctx.fillText('3B', szL, CANVAS_H - 4);
+  ctx.fillText('1B', szR, CANVAS_H - 4);
+
+  // Pitch dot
+  const inZone = dotSide >= -0.708 && dotSide <= 0.708 && dotH >= 1.5 && dotH <= 3.5;
+  const edgeZone = dotSide >= -0.875 && dotSide <= 0.875 && dotH >= 1.35 && dotH <= 3.65;
+  const dotColor = inZone ? '#f0883e' : edgeZone ? '#e3b341' : '#58a6ff';
+
+  const [dx, dy] = ftToCanvas(dotSide, dotH);
+  ctx.beginPath(); ctx.arc(dx, dy, 7, 0, Math.PI*2);
+  ctx.fillStyle = dotColor + '55'; ctx.fill();
+  ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI*2);
+  ctx.fillStyle = dotColor; ctx.fill();
+  ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI*2);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+}
+
+document.getElementById('szCanvas').addEventListener('click', e => {
+  const rect = e.target.getBoundingClientRect();
+  const cx = e.clientX - rect.left;
+  const cy = e.clientY - rect.top;
+  const [side, h] = canvasToFt(cx, cy);
+  dotSide = Math.max(SIDE_MIN, Math.min(SIDE_MAX, side));
+  dotH    = Math.max(H_MIN, Math.min(H_MAX, h));
+  document.getElementById('dispH').textContent = dotH.toFixed(2);
+  document.getElementById('dispS').textContent = dotSide.toFixed(2);
+  drawSZ();
+});
+
+drawSZ();
+
+/* ════════════════════════════════════════════════════════════
+   Pitch Type Pills
+════════════════════════════════════════════════════════════ */
+const PITCH_TYPES = ['Four-Seam','Sinker','Slider','Curveball','Changeup','Cutter','Random'];
+let selectedPT = 'Four-Seam';
+
+const pillContainer = document.getElementById('ptPills');
+PITCH_TYPES.forEach(pt => {
+  const el = document.createElement('button');
+  el.className = 'pt-pill' + (pt === selectedPT ? ' active' : '');
+  el.textContent = pt;
+  el.onclick = () => {
+    selectedPT = pt;
+    pillContainer.querySelectorAll('.pt-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    if (pt !== 'Random') autoFillPitchControls(pt);
+  };
+  pillContainer.appendChild(el);
+});
+
+// Default profiles (same ranges as the backend mock)
+const PT_PROFILES = {
+  'Four-Seam': { speed:[88,97], spin:[2100,2600] },
+  'Sinker':    { speed:[86,95], spin:[1800,2300] },
+  'Slider':    { speed:[80,90], spin:[2300,2800] },
+  'Curveball': { speed:[72,83], spin:[2400,3200] },
+  'Changeup':  { speed:[78,88], spin:[1600,2000] },
+  'Cutter':    { speed:[85,93], spin:[2100,2600] },
+};
+
+function autoFillPitchControls(pt) {
+  const p = PT_PROFILES[pt];
+  if (!p) return;
+  const spd = rand(p.speed[0], p.speed[1]);
+  const spn = Math.round(rand(p.spin[0], p.spin[1]) / 10) * 10;
+  document.getElementById('slSpeed').value = spd;
+  document.getElementById('valSpeed').textContent = Math.round(spd);
+  document.getElementById('slSpin').value = spn;
+  document.getElementById('valSpin').textContent = spn;
+}
+
+/* ════════════════════════════════════════════════════════════
+   Slider sync
+════════════════════════════════════════════════════════════ */
+function syncSlider(el, valId) {
+  document.getElementById(valId).textContent = el.value;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SSE
+════════════════════════════════════════════════════════════ */
+let sse = null;
+let sseConnected = false;
+
+function toggleSSE() {
+  if (sseConnected) disconnectSSE();
+  else connectSSE();
+}
+
+function connectSSE() {
+  const venue = document.getElementById('venueInput').value.trim();
+  if (!venue) { alert('Enter a venue name'); return; }
+  if (sse) sse.close();
+
+  const url = `/api/trackman/stream?venue=${encodeURIComponent(venue)}`;
+  sse = new EventSource(url);
+
+  sse.onopen = () => {
+    sseConnected = true;
+    document.getElementById('sseDot').classList.add('live');
+    document.getElementById('sseLabel').textContent = `Live — ${venue}`;
+    document.getElementById('connectBtn').textContent = 'Disconnect';
+  };
+
+  sse.onerror = () => {
+    sseConnected = false;
+    document.getElementById('sseDot').classList.remove('live');
+    document.getElementById('sseLabel').textContent = 'Reconnecting…';
+  };
+
+  // Handle all event types
+  ['ball_data','session_started','heartbeat'].forEach(evtType => {
+    sse.addEventListener(evtType, e => {
+      if (evtType === 'heartbeat') return;
+      try {
+        const d = JSON.parse(e.data);
+        logRecv(d);
+      } catch {}
+    });
+  });
+
+  sse.onmessage = e => {
+    // unnamed events (fallback)
+    try { logRecv(JSON.parse(e.data)); } catch {}
+  };
+}
+
+function disconnectSSE() {
+  if (sse) { sse.close(); sse = null; }
+  sseConnected = false;
+  document.getElementById('sseDot').classList.remove('live');
+  document.getElementById('sseLabel').textContent = 'Disconnected';
+  document.getElementById('connectBtn').textContent = 'Connect';
+}
+
+/* ════════════════════════════════════════════════════════════
+   Fire
+════════════════════════════════════════════════════════════ */
+async function fire(kind) {
+  const body = buildPayload(kind);
+  try {
+    logSent(kind, body);
+    const resp = await fetch('/api/trackman/mock', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body),
+    });
+    const data = await resp.json();
+    if (data.session_id) {
+      document.getElementById('sessionId').value = data.session_id;
+      document.getElementById('sessionLabel').textContent = `Session: ${data.session_id.slice(0,8)}…`;
+    }
+    return data;
+  } catch(err) {
+    logError(`POST /api/trackman/mock failed: ${err.message}`);
+  }
+}
+
+function buildPayload(kind) {
+  const pitchType = selectedPT === 'Random' ? null : selectedPT;
+  return {
+    kind,
+    venue:           document.getElementById('venueInput').value.trim() || 'WellSpan Park',
+    home_team:       document.getElementById('homeTeam').value.trim(),
+    away_team:       document.getElementById('awayTeam').value.trim(),
+    field:           document.getElementById('fieldName').value.trim(),
+    session_id:      document.getElementById('sessionId').value.trim() || undefined,
+    pitch_type:      pitchType,
+    speed:           parseFloat(document.getElementById('slSpeed').value),
+    spin_rate:       parseInt(document.getElementById('slSpin').value),
+    plate_loc_height: dotH,
+    plate_loc_side:   dotSide,
+    exit_speed:      parseFloat(document.getElementById('slEV').value),
+    launch_angle:    parseFloat(document.getElementById('slLA').value),
+    bearing:         parseFloat(document.getElementById('slBearing').value),
+    distance:        parseFloat(document.getElementById('slDist').value),
+    balls:           parseInt(document.getElementById('balls').value),
+    strikes:         parseInt(document.getElementById('strikes').value),
+    pitcher_throws:  document.getElementById('pitcherThrows').value,
+    batter_side:     document.getElementById('batterSide').value,
+  };
+}
+
+async function rapidFire() {
+  for (let i = 0; i < 5; i++) {
+    randomize();
+    await fire('play');
+    await sleep(400);
+  }
+}
+
+function randomize() {
+  const types = Object.keys(PT_PROFILES);
+  const pt = types[Math.floor(Math.random() * types.length)];
+  selectedPT = pt;
+  document.getElementById('ptPills').querySelectorAll('.pt-pill').forEach(p => {
+    p.classList.toggle('active', p.textContent === pt);
+  });
+  autoFillPitchControls(pt);
+
+  // Random location
+  dotSide = +rand(-0.9, 0.9).toFixed(2);
+  dotH    = +rand(1.4, 3.8).toFixed(2);
+  document.getElementById('dispH').textContent = dotH.toFixed(2);
+  document.getElementById('dispS').textContent = dotSide.toFixed(2);
+  drawSZ();
+
+  // Random count
+  document.getElementById('balls').value   = Math.floor(Math.random()*4);
+  document.getElementById('strikes').value = Math.floor(Math.random()*3);
+}
+
+function randomHit() {
+  const ev = +rand(60, 115).toFixed(1);
+  const la = +rand(-5, 40).toFixed(1);
+  const br = +rand(-40, 40).toFixed(1);
+  const dist = Math.round(rand(80, 430) / 5) * 5;
+  document.getElementById('slEV').value    = ev;   document.getElementById('valEV').textContent    = ev;
+  document.getElementById('slLA').value    = la;   document.getElementById('valLA').textContent    = la;
+  document.getElementById('slBearing').value = br; document.getElementById('valBearing').textContent = br;
+  document.getElementById('slDist').value  = dist; document.getElementById('valDist').textContent  = dist;
+}
+
+/* ════════════════════════════════════════════════════════════
+   Log
+════════════════════════════════════════════════════════════ */
+let logCount = 0;
+
+function logSent(kind, payload) {
+  const detail = `<strong>Kind:</strong> ${kind} &nbsp; <strong>Pitch:</strong> ${payload.pitch_type||'Random'} ${payload.speed}mph &nbsp; <strong>EV:</strong> ${payload.exit_speed} mph @ ${payload.launch_angle}°`;
+  addCard('sent', `Sent — ${kind}`, detail, payload);
+}
+
+function logRecv(data) {
+  const kind = data.kind || data.event_type || 'unknown';
+  let cls = 'recv-pitch';
+  if (kind === 'session_started') cls = 'recv-session';
+  else if (data.ball_kind === 'Hit') cls = 'recv-hit';
+  else if (data.play_id && data.predicted_pitch_type) cls = 'recv-play';
+
+  let detail = '';
+  if (data.predicted_pitch_type) {
+    detail += `<strong>Pitch:</strong> ${data.predicted_pitch_type} (${((data.predicted_pitch_type_confidence||0)*100).toFixed(0)}%) &nbsp;`;
+  }
+  if (data.predicted_inplay_hit_probability != null) {
+    const pct = (data.predicted_inplay_hit_probability * 100).toFixed(0);
+    detail += `<strong>Hit%:</strong> ${pct}% &nbsp;`;
+  }
+  if (data.venue_name) detail += `<strong>Venue:</strong> ${data.venue_name}`;
+  if (!detail) detail = `<span style="color:var(--muted)">${JSON.stringify(data).slice(0, 120)}</span>`;
+
+  addCard(cls, `Recv — ${kind}`, detail, data);
+}
+
+function logError(msg) {
+  addCard('error', 'Error', msg, null);
+}
+
+function addCard(cls, title, detail, raw) {
+  logCount++;
+  document.getElementById('logCount').textContent = logCount;
+
+  const ts = new Date().toLocaleTimeString();
+  const card = document.createElement('div');
+  card.className = `evt-card ${cls}`;
+
+  const rawId = `raw-${logCount}`;
+  const dirCls = cls === 'sent' ? 'dir-sent' : 'dir-recv';
+  const dirLabel = cls === 'sent' ? 'SENT' : 'RECV';
+
+  card.innerHTML = `
+    <div class="evt-header">
+      <span class="evt-dir ${dirCls}">${dirLabel}</span>
+      <span class="evt-kind">${title}</span>
+      <span class="evt-ts">${ts}</span>
+    </div>
+    <div class="evt-body">${detail}</div>
+    ${raw ? `<span class="toggle-raw" onclick="toggleRaw('${rawId}')">▶ raw</span>
+    <pre class="evt-raw" id="${rawId}">${JSON.stringify(raw, null, 2)}</pre>` : ''}
+  `;
+
+  const list = document.getElementById('logList');
+  list.prepend(card);
+
+  // Keep max 200 cards
+  while (list.children.length > 200) list.removeChild(list.lastChild);
+}
+
+function toggleRaw(id) {
+  const el = document.getElementById(id);
+  const toggle = el.previousElementSibling;
+  if (el.style.display === 'block') {
+    el.style.display = 'none';
+    toggle.textContent = '▶ raw';
+  } else {
+    el.style.display = 'block';
+    toggle.textContent = '▼ raw';
+  }
+}
+
+function clearLog() {
+  document.getElementById('logList').innerHTML = '';
+  logCount = 0;
+  document.getElementById('logCount').textContent = '0';
+}
+
+/* ════════════════════════════════════════════════════════════
+   Helpers
+════════════════════════════════════════════════════════════ */
+function rand(min, max) { return min + Math.random() * (max - min); }
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

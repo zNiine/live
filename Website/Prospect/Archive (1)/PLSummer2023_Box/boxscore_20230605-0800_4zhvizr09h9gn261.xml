@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bsgame source="PrestoSports" version="7.4.64" generated="06/5/2023"> 
+  <venue visid="JOHNSTOW" homeid="REX BASE" visname="Johnstown Mill Rats" homename="REX Baseball" date="6/5/2023" location="Terre Haute" stadium="Art Nehf Field" duration="2:00" delay="" attend="384" leaguegame="Y" start="8:30 PM" schedinn="7" weather="79"> 
+    <umpires hp="Darrel Morton Jr." first="Caleb George"/>  
+    <notes> 
+      <note text=""/> 
+    </notes>  
+    <rules batters="9,9" usedh="Y"/> 
+  </venue>  
+  <team vh="V" confrecord="2-4" code="plb09" id="JOHNSTOW" name="Johnstown Mill Rats" record="2-4"> 
+    <linescore line="0,0,0,2,0,0,0" runs="2" hits="3" errs="1" lob="2"> 
+      <lineinn inn="1" score="0"/>  
+      <lineinn inn="2" score="0"/>  
+      <lineinn inn="3" score="0"/>  
+      <lineinn inn="4" score="2"/>  
+      <lineinn inn="5" score="0"/>  
+      <lineinn inn="6" score="0"/>  
+      <lineinn inn="7" score="0"/> 
+    </linescore>  
+    <starters> 
+      <starter spot="1" name="M. Vega" uni="5" pos="3b"/>  
+      <starter spot="2" name="C. Wiesen" uni="8" pos="ss"/>  
+      <starter spot="3" name="T. Horvat" uni="25" pos="cf"/>  
+      <starter spot="4" name="J. Rogers" uni="32" pos="rf"/>  
+      <starter spot="5" name="J. Freeman" uni="7" pos="lf"/>  
+      <starter spot="6" name="M. Wyatt" uni="43" pos="1b"/>  
+      <starter spot="7" name="E. Sutton" uni="29" pos="c"/>  
+      <starter spot="8" name="G. Calamia" uni="20" pos="2b"/>  
+      <starter spot="9" name="F. Havanis" uni="11" pos="p"/> 
+    </starters>  
+    <batords> 
+      <batord spot="1" name="M. Vega" uni="5" pos="3b"/>  
+      <batord spot="2" name="C. Wiesen" uni="8" pos="ss"/>  
+      <batord spot="3" name="T. Horvat" uni="25" pos="cf"/>  
+      <batord spot="4" name="J. Rogers" uni="32" pos="rf"/>  
+      <batord spot="5" name="J. Freeman" uni="7" pos="lf"/>  
+      <batord spot="6" name="M. Wyatt" uni="43" pos="1b"/>  
+      <batord spot="7" name="E. Sutton" uni="29" pos="c"/>  
+      <batord spot="8" name="G. Calamia" uni="20" pos="2b"/>  
+      <batord spot="9" name="M. Beaulieu" uni="10" pos="p"/> 
+    </batords>  
+    <totals> 
+      <hitting ab="21" r="2" h="3" rbi="2" double="0" triple="0" hr="0" bb="4" sb="3" cs="1" hbp="0" sh="0" sf="0" so="5" gdp="0" ibb="0" picked="0" ground="8" fly="4" kl="0" hitdp="1" hittp="0"/>  
+      <fielding po="18" a="5" e="1" pb="0" ci="0" sba="5"/>  
+      <hsitsummary adv="1" fly="4" ground="8" lob="2" rcherr="1" vsleft="0,0" advops="2,6" leadoff="2,7" pinchhit="0,0" w2outs="1,6" wloaded="0,0" wrbiops="1,5" wrunners="1,6" rbi3rd="0,0"/>  
+      <pitching ip="6.0" ab="23" bb="5" bf="30" bk="0" double="0" er="3" fly="2" ground="5" h="5" hbp="1" hr="1" ibb="0" kl="3" r="3" so="11" triple="0" wp="1" picked="0" sha="1" sfa="0" gdp="0" pitches="131" strikes="71"/>  
+      <psitsummary fly="2" ground="5" leadoff="1,6" wrunners="2,9" vsleft="0,5" w2outs="2,9" pitches="131" strikes="71"/> 
+    </totals>  
+    <player name="M. Vega" shortname="M. Vega" uni="5" gp="1" gs="1" spot="1" code="1" bats="L" throws="R" class="4" pos="3b" atpos="3b" playerId="v1dasydt6zrk2pf6"> 
+      <hitting r="0" h="1" ab="2" rbi="0" bb="1" sb="1" cs="1" ground="1" slg=".500" obp=".667" ops="1.167"/>  
+      <fielding po="0" a="1" e="0"/>  
+      <hsitsummary ground="1" leadoff="1,2" w2outs="1,1"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" bb="1" ab="2" r="0" h="1" rbi="0" ground="1" out="1"/>  
+      <hsituation context="leadoff" bb="1" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pos="3b" context="bypos" bb="1" cs="1" ab="2" r="0" h="1" rbi="0" ground="1" out="3" sb="1"/>  
+      <hsituation spot="1" context="byspot" bb="1" cs="1" ab="2" r="0" h="1" rbi="0" ground="1" out="3" sb="1"/>  
+      <hsituation context="vsright" bb="1" cs="1" ab="2" r="0" h="1" rbi="0" ground="1" out="3" sb="1"/>  
+      <hsituation context="empty" bb="1" ab="2" r="0" h="1" rbi="0" ground="1" out="1"/>  
+      <fsituation pos="3b" context="bypos" a="1" e="0" po="0"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="3" ab="18" ba=".167"/></player>  
+    <player name="C. Wiesen" shortname="C. Wiesen" uni="8" gp="1" gs="1" spot="2" code="2" bats="R" throws="R" class="1" pos="ss" atpos="ss" playerId="uci6qqihq99xm0mg"> 
+      <hitting r="1" h="0" ab="2" rbi="0" bb="1" ground="1" fly="1" slg=".000" obp=".333" ops=".333"/>  
+      <fielding po="0" a="2" e="1"/>  
+      <hsitsummary fly="1" ground="1" advops="0,1" leadoff="1,1" wrbiops="0,1" wrunners="0,1"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" bb="1" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation context="scorepos" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="leadoff" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="vsright" bb="1" ab="2" r="1" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation spot="2" context="byspot" bb="1" ab="2" r="1" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pos="ss" context="bypos" bb="1" ab="2" r="1" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation context="empty" bb="1" ab="1" r="0" fly="1" h="0" rbi="0" out="1"/>  
+      <fsituation pos="ss" context="bypos" a="2" e="1" po="0"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="3" ab="15" ba=".200"/></player>  
+    <player name="T. Horvat" shortname="T. Horvat" uni="25" gp="1" gs="1" spot="3" code="3" bats="L" throws="R" class="8" pos="cf" atpos="cf" playerId="qoasgjdzldzm39kt"> 
+      <hitting r="1" h="0" ab="1" rbi="0" bb="2" sb="1" ground="1" slg=".000" obp=".667" ops=".667"/>  
+      <fielding po="1" a="0" e="0"/>  
+      <hsitsummary ground="1" w2outs="0,1"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" bb="2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="scorepos" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="vsright" bb="2" ab="1" r="1" h="0" rbi="0" ground="1" out="1" sb="1"/>  
+      <hsituation pos="cf" context="bypos" bb="2" ab="1" r="1" h="0" rbi="0" ground="1" out="1" sb="1"/>  
+      <hsituation context="runners" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation spot="3" context="byspot" bb="2" ab="1" r="1" h="0" rbi="0" ground="1" out="1" sb="1"/>  
+      <hsituation context="empty" bb="1" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <fsituation pos="cf" context="bypos" a="0" e="0" po="1"/> 
+    <pseason er="3" ip="4.0" era="6.75"/><bseason h="4" ab="16" ba=".250"/></player>  
+    <player name="J. Rogers" shortname="J. Rogers" uni="32" gp="1" gs="1" spot="4" code="4" bats="R" throws="R" class="2" pos="rf" atpos="rf" playerId="l247advgcd5360aj"> 
+      <hitting r="0" h="1" ab="3" rbi="2" ground="2" slg=".333" obp=".333" ops=".667"/>  
+      <fielding po="1" a="0" e="0"/>  
+      <hsitsummary ground="2" lob="1" advops="1,2" leadoff="0,1" w2outs="0,1" wrbiops="1,2" wrunners="1,2"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="3" r="0" h="1" rbi="2" ground="2" out="2"/>  
+      <hsituation context="scorepos" ab="2" r="0" h="1" rbi="2" ground="1" out="1"/>  
+      <hsituation context="scorepos2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="vsright" ab="3" r="0" h="1" rbi="2" ground="2" out="3"/>  
+      <hsituation context="runners" ab="2" r="0" h="1" rbi="2" ground="1" out="1"/>  
+      <hsituation pos="rf" context="bypos" ab="3" r="0" h="1" rbi="2" ground="2" out="3"/>  
+      <hsituation spot="4" context="byspot" ab="3" r="0" h="1" rbi="2" ground="2" out="3"/>  
+      <hsituation context="runners2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <fsituation pos="rf" context="bypos" a="0" e="0" po="1"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="6" ab="19" ba=".316"/></player>  
+    <player name="J. Freeman" shortname="J. Freeman" uni="7" gp="1" gs="1" spot="5" code="5" bats="L" throws="L" class="4" pos="lf" atpos="lf" playerId="mev4vfwz28ghmwff"> 
+      <hitting r="0" h="1" ab="3" rbi="0" sb="1" so="1" fly="1" slg=".333" obp=".333" ops=".667"/>  
+      <fielding po="0" a="0" e="0"/>  
+      <hsitsummary fly="1" leadoff="0,1"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="3" r="0" fly="1" h="1" rbi="0" so="1" out="2"/>  
+      <hsituation context="leadoff" ab="1" r="0" fly="1" h="0" rbi="0" out="1"/>  
+      <hsituation context="vsright" ab="3" r="0" fly="1" h="1" rbi="0" so="1" out="2" sb="1"/>  
+      <hsituation pos="lf" context="bypos" ab="3" r="0" fly="1" h="1" rbi="0" so="1" out="2" sb="1"/>  
+      <hsituation spot="5" context="byspot" ab="3" r="0" fly="1" h="1" rbi="0" so="1" out="2" sb="1"/>  
+      <hsituation context="empty" ab="3" r="0" fly="1" h="1" rbi="0" so="1" out="2"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="3" ab="20" ba=".150"/></player>  
+    <player name="M. Wyatt" shortname="M. Wyatt" uni="43" gp="1" gs="1" spot="6" code="6" bats="R" throws="R" class="4" pos="1b" atpos="1b" playerId="9piwxz84iejtcznt"> 
+      <hitting r="0" h="0" ab="3" rbi="0" so="2" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="4" a="1" e="0"/>  
+      <hsitsummary rcherr="1" adv="1" advops="1,1" w2outs="0,1" wrunners="0,1"/>  
+      <hsituation spot="6" context="byspot" ab="3" r="0" rcherr="1" h="0" rbi="0" so="2" out="3"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="3" r="0" rcherr="1" h="0" rbi="0" so="2" out="2"/>  
+      <hsituation pos="1b" context="bypos" ab="3" r="0" rcherr="1" h="0" rbi="0" so="2" out="3"/>  
+      <hsituation context="vsright" ab="3" r="0" rcherr="1" h="0" rbi="0" so="2" out="3"/>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="empty" ab="2" r="0" rcherr="1" h="0" rbi="0" so="1" out="1"/>  
+      <fsituation pos="1b" context="bypos" a="1" e="0" po="4"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="4" ab="15" ba=".267"/></player>  
+    <player name="E. Sutton" shortname="E. Sutton" uni="29" gp="1" gs="1" spot="7" code="7" bats="R" throws="R" class="1" pos="c" atpos="c" playerId="6pldjzbty9exs9w1"> 
+      <hitting r="0" h="0" ab="3" rbi="0" ground="2" fly="1" hitdp="1" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="11" a="0" e="0" sba="5"/>  
+      <hsitsummary fly="1" ground="2" lob="1" advops="0,2" leadoff="0,1" w2outs="0,1" wrbiops="0,2" wrunners="0,2"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="3" r="0" fly="1" h="0" rbi="0" ground="2" out="3"/>  
+      <hsituation spot="7" context="byspot" ab="3" r="0" fly="1" h="0" rbi="0" ground="2" out="3"/>  
+      <hsituation context="scorepos" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation context="scorepos2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pos="c" context="bypos" ab="3" r="0" fly="1" h="0" rbi="0" ground="2" out="3"/>  
+      <hsituation context="vsright" ab="3" r="0" fly="1" h="0" rbi="0" ground="2" out="3"/>  
+      <hsituation context="runners" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation context="runners2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <fsituation pos="c" context="bypos" a="0" sba="5" e="0" po="11"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="3" ab="15" ba=".200"/></player>  
+    <player name="G. Calamia" shortname="G. Calamia" uni="20" gp="1" gs="1" spot="8" code="8" bats="L" throws="R" class="2" pos="2b" atpos="2b" playerId="r8vp7g4y1xk7b3zw"> 
+      <hitting r="0" h="0" ab="2" rbi="0" so="1" fly="1" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="0" a="1" e="0"/>  
+      <hsitsummary fly="1" leadoff="0,1"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"/>  
+      <hsituation spot="8" context="byspot" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"/>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pos="2b" context="bypos" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"/>  
+      <hsituation context="vsright" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"/>  
+      <hsituation context="empty" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"/>  
+      <fsituation pos="2b" context="bypos" a="1" e="0" po="0"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="3" ab="17" ba=".176"/></player>  
+    <player name="F. Havanis" shortname="F. Havanis" uni="11" gp="1" gs="1" spot="9" code="9" bats="R" throws="R" class="4" pos="p" atpos="p" playerId="8b3fiwls2n8vamy9"> 
+      <hitting r="0" h="0" ab="1" rbi="0" ground="1" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="0" a="0" e="0" sba="2"/>  
+      <hsitsummary ground="1"/>  
+      <pitching appear="1" ip="3.2" gs="1" ab="15" bb="3" bf="20" er="3" fly="2" ground="3" h="5" hbp="1" hr="1" kl="2" r="3" sha="1" so="6" pitches="86" whip="2.50" strikes="46"/>  
+      <psitsummary fly="2" ground="3" picked="0" leadoff="1,4" wrunners="2,7" vsleft="0,3" w2outs="2,5" pitches="86" strikes="46"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pos="" context="bypos" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation spot="-1" context="byspot" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="vsright" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <fsituation pos="p" context="bypos" a="0" sba="2" e="0" po="0"/>  
+      <psituation context="scorepos" bb="2" ab="6" r="0" bf="8" ip="1.1" h="2" ground="1" so="3" er="0"/>  
+      <psituation context="scorepos2" bb="2" ab="4" r="0" bf="6" ip="0.2" h="2" ground="1" so="1" er="0"/>  
+      <psituation context="leadoff" bb="0" ab="3" kl="1" r="0" fly="1" bf="4" ip="1.0" hbp="1" h="0" ground="1" so="1" er="0"/>  
+      <psituation context="vsleft" bb="1" ab="3" r="0" bf="4" ip="1.0" h="0" ground="1" so="2" er="0"/>  
+      <psituation inn="2" context="byinn" bb="0" ab="4" kl="1" r="1" fly="1" bf="4" ip="1.0" h="1" hr="1" so="2" er="1"/>  
+      <psituation inn="1" context="byinn" bb="1" ab="4" r="0" fly="1" bf="5" ip="1.0" h="1" ground="1" so="1" er="0"/>  
+      <psituation inn="4" context="byinn" bb="1" ab="2" r="1" bf="5" ip="0.2" hbp="1" h="1" ground="1" so="1" er="1"/>  
+      <psituation context="vsright" bb="1" ab="10" kl="2" bf="13" ip="2.0" h="5" hr="1" er="0" r="0" fly="1" hbp="1" ground="1" so="4"/>  
+      <psituation inn="3" context="byinn" bb="1" ab="5" kl="1" r="1" bf="6" ip="1.0" h="2" ground="1" so="2" er="1"/>  
+      <psituation context="runners" bb="3" ab="7" kl="1" r="0" bf="11" ip="2.0" h="2" ground="2" so="4" er="0"/>  
+      <psituation context="runners2" bb="3" ab="4" r="0" bf="7" ip="0.2" h="2" ground="1" so="1" er="0"/>  
+      <psituation context="empty" bb="0" ab="8" kl="1" bf="9" ip="1.2" h="3" hr="1" er="0" r="0" fly="2" hbp="1" ground="1" so="2"/> 
+    <pseason er="0" ip="0.1" era="0.00"/><bseason h="2" ab="10" ba=".200"/></player>  
+    <player name="M. Beaulieu" shortname="M. Beaulieu" uni="10" gp="1" sub="1" spot="9" code="9" bats="R" throws="R" class="4" pos="p" atpos="p" playerId="m147stun8p6uz5dg"> 
+      <hitting r="0" h="0" ab="1" rbi="0" so="1" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="1" a="0" e="0" sba="3"/>  
+      <hsitsummary w2outs="0,1"/>  
+      <pitching appear="2" ip="2.1" ab="8" bb="2" bf="10" ground="2" kl="1" so="5" wp="1" pitches="45" whip=".95" strikes="25"/>  
+      <psitsummary fly="0" ground="2" picked="0" leadoff="0,2" wrunners="0,2" vsleft="0,2" w2outs="0,4" pitches="45" strikes="25"/>  
+      <hsituation pitcher="L. Carr" context="vspitcher" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation spot="9" context="byspot" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pos="p" context="bypos" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="vsright" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <fsituation pos="p" context="bypos" a="0" sba="3" e="0" po="1"/>  
+      <psituation context="loaded" bb="0" ab="1" r="0" bf="1" ip="0.1" h="0" so="1" er="0"/>  
+      <psituation context="scorepos" bb="2" ab="2" r="0" bf="4" ip="0.2" h="0" so="2" er="0"/>  
+      <psituation context="scorepos2" bb="2" ab="2" r="0" bf="4" ip="0.2" h="0" so="2" er="0"/>  
+      <psituation context="leadoff" bb="0" ab="2" r="0" bf="2" ip="0.2" h="0" ground="1" so="1" er="0"/>  
+      <psituation inn="6" context="byinn" bb="1" ab="4" r="0" bf="5" ip="1.0" h="0" wp="1" ground="1" so="2" er="0"/>  
+      <psituation inn="5" context="byinn" bb="0" ab="3" kl="1" r="0" bf="3" ip="1.0" h="0" ground="1" so="2" er="0"/>  
+      <psituation context="vsleft" bb="0" ab="2" r="0" bf="2" ip="0.2" h="0" ground="2" so="0" er="0"/>  
+      <psituation inn="4" context="byinn" bb="1" ab="1" r="0" bf="2" ip="0.1" h="0" so="1" er="0"/>  
+      <psituation context="vsright" bb="2" ab="5" kl="1" r="0" bf="7" ip="1.2" h="0" wp="1" so="5" er="0"/>  
+      <psituation context="runners" bb="2" ab="2" r="0" bf="4" ip="0.2" h="0" wp="1" so="2" er="0"/>  
+      <psituation context="runners2" bb="2" ab="2" r="0" bf="4" ip="0.2" h="0" wp="1" so="2" er="0"/>  
+      <psituation context="empty" bb="0" ab="6" kl="1" r="0" bf="6" ip="1.2" h="0" ground="2" so="3" er="0"/> 
+    <pseason er="3" ip="4.0" era="6.75"/><bseason h="0" ab="0"/></player>  
+    <player name="B. Altaffer" shortname="B. Altaffer" uni="94" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="P. Fox" shortname="P. Fox" uni="1" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="M. Edeburn" shortname="M. Edeburn" uni="15" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="8"/>  
+    <player name="A. Posey" shortname="A. Posey" uni="18" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="M. Retamoza" shortname="M. Retamoza" uni="97" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="K. Wiggins" shortname="K. Wiggins" uni="96" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="N. Czajkowsk" shortname="N. Czajkowsk" uni="16" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="B. Lane" shortname="B. Lane" uni="42" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="4"/>  
+    <player name="Kenney, Jr" shortname="Kenney, Jr" uni="9" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/>  
+    <player name="L. MacDonald" shortname="L. MacDonald" uni="37" gp="0" pos="" spot="0" code="" bats="B" throws="R" class="8"/>  
+    <player name="D. Merkel" shortname="D. Merkel" uni="98" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="C. Yeager" shortname="C. Yeager" uni="95" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/>  
+    <player name="M. Benton" shortname="M. Benton" uni="90" gp="0" pos="" spot="0" code="" bats="L" throws="R" class="2"/>  
+    <player name="T. Bryant-Da" shortname="T. Bryant-Da" uni="67" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="B. Burgreen" shortname="B. Burgreen" uni="4" gp="0" pos="" spot="0" code="" bats="B" throws="R" class="1"/>  
+    <player name="B. Murphy" shortname="B. Murphy" uni="21" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/>  
+    <player name="Carlo IV" shortname="Carlo IV" uni="2" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="X. Baker" shortname="X. Baker" uni="99" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="C. Evans" shortname="C. Evans" uni="93" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="K. Dabuet" shortname="K. Dabuet" uni="24" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="1"/>  
+    <player name="J. Turcovski" shortname="J. Turcovski" uni="85" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="2"/>  
+    <player name="A. Clymer" shortname="A. Clymer" uni="6" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="J. Kocuba" shortname="J. Kocuba" uni="36" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/> 
+  </team>  
+  <team vh="H" confrecord="2-4" code="plb15" id="REX BASE" name="REX Baseball" record="2-4"> 
+    <linescore line="0,1,1,1,0,0,X" runs="3" hits="5" errs="1" lob="9"> 
+      <lineinn inn="1" score="0"/>  
+      <lineinn inn="2" score="1"/>  
+      <lineinn inn="3" score="1"/>  
+      <lineinn inn="4" score="1"/>  
+      <lineinn inn="5" score="0"/>  
+      <lineinn inn="6" score="0"/>  
+      <lineinn inn="7" score="X"/> 
+    </linescore>  
+    <starters> 
+      <starter spot="1" name="J. Piatkiewi" uni="6" pos="2b"/>  
+      <starter spot="2" name="S. Schield" uni="7" pos="ss"/>  
+      <starter spot="3" name="C. Hohman" uni="35" pos="lf"/>  
+      <starter spot="4" name="W. Bailey" uni="29" pos="dh"/>  
+      <starter spot="5" name="K. Garis" uni="13" pos="rf"/>  
+      <starter spot="6" name="M. Albrittio" uni="33" pos="3b"/>  
+      <starter spot="7" name="N. Miller" uni="32" pos="1b"/>  
+      <starter spot="8" name="B. Kohlmeyer" uni="15" pos="c"/>  
+      <starter spot="9" name="X. Croxton" uni="24" pos="cf"/>  
+      <starter spot="10" name="L. Carr" uni="31" pos="p"/> 
+    </starters>  
+    <batords> 
+      <batord spot="1" name="J. Piatkiewi" uni="6" pos="2b"/>  
+      <batord spot="2" name="S. Schield" uni="7" pos="ss"/>  
+      <batord spot="3" name="C. Hohman" uni="35" pos="lf"/>  
+      <batord spot="4" name="W. Bailey" uni="29" pos="dh"/>  
+      <batord spot="5" name="K. Garis" uni="13" pos="rf"/>  
+      <batord spot="6" name="M. Albrittio" uni="33" pos="3b"/>  
+      <batord spot="7" name="N. Miller" uni="32" pos="1b"/>  
+      <batord spot="8" name="B. Kohlmeyer" uni="15" pos="c"/>  
+      <batord spot="9" name="X. Croxton" uni="24" pos="cf"/>  
+      <batord spot="10" name="L. Carr" uni="31" pos="p"/> 
+    </batords>  
+    <totals> 
+      <hitting ab="23" r="3" h="5" rbi="3" double="0" triple="0" hr="1" bb="5" sb="5" cs="0" hbp="1" sh="1" sf="0" so="11" gdp="0" ibb="0" picked="0" ground="5" fly="2" kl="3" hitdp="0" hittp="0"/>  
+      <fielding po="21" a="13" e="1" pb="1" ci="0" indp="1" csb="1" sba="3"/>  
+      <hsitsummary adv="1" fly="2" ground="5" lob="9" rcherr="1" rbi-2out="2" vsleft="0,0" advops="4,11" leadoff="1,6" pinchhit="0,0" w2outs="2,9" wloaded="0,1" wrbiops="2,8" wrunners="2,9" rbi3rd="0,0"/>  
+      <pitching ip="7.0" ab="21" bb="4" bf="25" bk="0" double="0" er="2" fly="4" ground="8" h="3" hbp="0" hr="0" ibb="0" kl="0" r="2" so="5" triple="0" wp="1" picked="0" sha="0" sfa="0" gdp="0" pitches="83" strikes="42"/>  
+      <psitsummary fly="4" ground="8" leadoff="2,7" wrunners="1,6" vsleft="2,8" w2outs="1,6" pitches="83" strikes="42"/> 
+    </totals>  
+    <player name="J. Piatkiewi" shortname="J. Piatkiewi" uni="6" gp="1" gs="1" spot="1" code="1" bats="B" throws="R" class="4" pos="2b" atpos="2b" playerId="utkctt4vrfz5wt4n"> 
+      <hitting r="0" h="0" ab="3" rbi="0" bb="1" sb="1" ground="1" fly="1" slg=".000" obp=".250" ops=".250"/>  
+      <fielding po="3" a="4" e="1" indp="1"/>  
+      <hsitsummary rcherr="1" fly="1" ground="1" leadoff="0,2" w2outs="0,1"/>  
+      <hsituation context="scorepos" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="scorepos2" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="leadoff" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" bb="1" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation pos="2b" context="bypos" bb="1" ab="3" r="0" fly="1" rcherr="1" h="0" rbi="0" ground="1" out="2" sb="1"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" r="0" rcherr="1" h="0" rbi="0" out="0"/>  
+      <hsituation spot="1" context="byspot" bb="1" ab="3" r="0" fly="1" rcherr="1" h="0" rbi="0" ground="1" out="2" sb="1"/>  
+      <hsituation context="vsright" bb="1" ab="3" r="0" fly="1" rcherr="1" h="0" rbi="0" ground="1" out="2" sb="1"/>  
+      <hsituation context="runners" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="runners2" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="empty" ab="3" r="0" fly="1" rcherr="1" h="0" rbi="0" ground="1" out="2"/>  
+      <fsituation pos="2b" context="bypos" indp="1" a="4" e="1" po="3"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="9" ab="20" ba=".450"/></player>  
+    <player name="S. Schield" shortname="S. Schield" uni="7" gp="1" gs="1" spot="2" code="2" bats="R" throws="R" class="4" pos="ss" atpos="ss" playerId="4ely753z9ebgxu93"> 
+      <hitting r="1" h="3" ab="3" rbi="1" bb="1" sb="4" slg="1.000" obp="1.000" ops="2.000"/>  
+      <fielding po="1" a="1" e="0"/>  
+      <hsitsummary rbi-2out="1" advops="1,1" w2outs="1,1" wrbiops="1,1" wrunners="1,1"/>  
+      <hsituation context="scorepos" bb="1" ab="1" r="0" h="1" rbi="1" out="0"/>  
+      <hsituation context="scorepos2" bb="1" ab="1" r="0" h="1" rbi="1" out="0"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" ab="3" r="0" h="3" rbi="1" out="0"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" bb="1" ab="0" r="0" h="0" rbi="0" out="0"/>  
+      <hsituation context="vsright" bb="1" ab="3" r="1" h="3" rbi="1" out="0" sb="4"/>  
+      <hsituation spot="2" context="byspot" bb="1" ab="3" r="1" h="3" rbi="1" out="0" sb="4"/>  
+      <hsituation context="runners" bb="1" ab="1" r="0" h="1" rbi="1" out="0"/>  
+      <hsituation pos="ss" context="bypos" bb="1" ab="3" r="1" h="3" rbi="1" out="0" sb="4"/>  
+      <hsituation context="runners2" bb="1" ab="1" r="0" h="1" rbi="1" out="0"/>  
+      <hsituation context="empty" ab="2" r="0" h="2" rbi="0" out="0"/>  
+      <fsituation pos="ss" context="bypos" a="1" e="0" po="1"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="10" ab="25" ba=".400"/></player>  
+    <player name="C. Hohman" shortname="C. Hohman" uni="35" gp="1" gs="1" spot="3" code="3" bats="R" throws="R" class="1" pos="lf" atpos="lf" playerId="fw3fk5l29ui8nviz"> 
+      <hitting r="0" h="0" ab="3" rbi="0" bb="1" so="3" kl="1" slg=".000" obp=".250" ops=".250"/>  
+      <fielding po="1" a="0" e="0"/>  
+      <hsitsummary lob="2" advops="0,3" w2outs="0,1" wrbiops="0,2" wrunners="0,3"/>  
+      <hsituation context="scorepos" bb="1" ab="2" r="0" h="0" rbi="0" so="2" out="2"/>  
+      <hsituation context="scorepos2" bb="1" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" ab="2" kl="1" r="0" h="0" rbi="0" so="2" out="2"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" bb="1" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="vsright" bb="1" ab="3" kl="1" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <hsituation context="runners" bb="1" ab="3" kl="1" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <hsituation spot="3" context="byspot" bb="1" ab="3" kl="1" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <hsituation context="runners2" bb="1" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pos="lf" context="bypos" bb="1" ab="3" kl="1" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <fsituation pos="lf" context="bypos" a="0" e="0" po="1"/> 
+    <pseason er="2" ip="5.0" era="3.60"/><bseason h="2" ab="15" ba=".133"/></player>  
+    <player name="W. Bailey" shortname="W. Bailey" uni="29" gp="1" gs="1" spot="4" code="4" bats="R" throws="R" class="4" pos="dh" atpos="dh" playerId="m9tp2dljbrxtn5m8"> 
+      <hitting r="0" h="1" ab="2" rbi="1" bb="1" so="1" slg=".500" obp=".667" ops="1.167"/>  
+      <fielding po="0" a="0" e="0"/>  
+      <hsitsummary lob="3" rbi-2out="1" advops="1,2" w2outs="1,2" wloaded="0,1" wrbiops="1,2" wrunners="1,2"/>  
+      <hsituation context="loaded" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pos="dh" context="bypos" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/>  
+      <hsituation context="scorepos" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/>  
+      <hsituation context="scorepos2" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" bb="1" ab="1" r="0" h="1" rbi="1" out="0"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="vsright" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/>  
+      <hsituation context="runners" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/>  
+      <hsituation spot="4" context="byspot" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/>  
+      <hsituation context="runners2" bb="1" ab="2" r="0" h="1" rbi="1" so="1" out="1"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="6" ab="13" ba=".462"/></player>  
+    <player name="K. Garis" shortname="K. Garis" uni="13" gp="1" gs="1" spot="5" code="5" bats="L" throws="R" class="4" pos="rf" atpos="rf" playerId="7uz7uyilxf529led"> 
+      <hitting r="0" h="0" ab="2" rbi="0" bb="1" ground="2" slg=".000" obp=".333" ops=".333"/>  
+      <fielding po="0" a="0" e="0"/>  
+      <hsitsummary ground="2" lob="2" advops="1,2" leadoff="0,1" w2outs="0,1" wrbiops="0,1" wrunners="0,1"/>  
+      <hsituation context="scorepos" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="scorepos2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" bb="1" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="vsright" bb="1" ab="2" r="0" h="0" rbi="0" ground="2" out="2"/>  
+      <hsituation context="runners" bb="1" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation pos="rf" context="bypos" bb="1" ab="2" r="0" h="0" rbi="0" ground="2" out="2"/>  
+      <hsituation context="runners2" bb="1" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation spot="5" context="byspot" bb="1" ab="2" r="0" h="0" rbi="0" ground="2" out="2"/>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="1" ab="7" ba=".143"/></player>  
+    <player name="M. Albrittio" shortname="M. Albrittio" uni="33" gp="1" gs="1" spot="6" code="6" bats="R" throws="R" pos="3b" atpos="3b" playerId=""> 
+      <hitting r="0" h="0" ab="3" rbi="0" so="3" kl="2" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="2" a="2" e="0"/>  
+      <hsitsummary lob="2" advops="0,1" leadoff="0,1" w2outs="0,1" wrbiops="0,1" wrunners="0,1"/>  
+      <hsituation spot="6" context="byspot" ab="3" kl="2" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <hsituation context="scorepos" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="scorepos2" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="leadoff" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" ab="2" kl="1" r="0" h="0" rbi="0" so="2" out="2"/>  
+      <hsituation pos="3b" context="bypos" ab="3" kl="2" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="vsright" ab="3" kl="2" r="0" h="0" rbi="0" so="3" out="3"/>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="runners2" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="empty" ab="2" kl="2" r="0" h="0" rbi="0" so="2" out="2"/>  
+      <fsituation pos="3b" context="bypos" a="2" e="0" po="2"/> 
+    </player>  
+    <player name="N. Miller" shortname="N. Miller" uni="32" gp="1" gs="1" spot="7" code="7" bats="R" throws="R" class="2" pos="1b" atpos="1b" playerId="zmpu2nki23ote0hr"> 
+      <hitting r="2" h="1" ab="2" rbi="1" hr="1" hbp="1" so="1" slg="2.000" obp=".667" ops="2.667"/>  
+      <fielding po="8" a="4" e="0"/>  
+      <hsitsummary leadoff="1,1" w2outs="0,1"/>  
+      <hsituation spot="7" context="byspot" ab="2" r="2" hbp="1" h="1" rbi="1" hr="1" so="1" out="1"/>  
+      <hsituation context="leadoff" ab="0" r="0" hbp="1" h="0" rbi="0" out="0"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" ab="1" r="1" hbp="1" h="1" rbi="1" hr="1" out="0"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pos="1b" context="bypos" ab="2" r="2" hbp="1" h="1" rbi="1" hr="1" so="1" out="1"/>  
+      <hsituation context="vsright" ab="2" r="2" hbp="1" h="1" rbi="1" hr="1" so="1" out="1"/>  
+      <hsituation context="empty" ab="2" r="1" hbp="1" h="1" rbi="1" hr="1" so="1" out="1"/>  
+      <fsituation pos="1b" context="bypos" a="4" e="0" po="7"/> 
+    <pseason ip="0.0" era="0.00"/><bseason/></player>  
+    <player name="B. Kohlmeyer" shortname="B. Kohlmeyer" uni="15" gp="1" gs="1" spot="8" code="8" bats="R" throws="R" class="1" pos="c" atpos="c" playerId="ks1n2mt1mt29vbsc"> 
+      <hitting r="0" h="0" ab="2" rbi="0" sh="1" so="1" ground="1" fly="1" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="5" a="1" e="0" csb="1" pb="1" sba="3"/>  
+      <hsitsummary adv="1" fly="1" ground="1" advops="1,1" leadoff="0,1"/>  
+      <hsituation spot="8" context="byspot" ab="2" r="0" fly="1" sh="1" h="0" rbi="0" ground="1" so="1" out="3"/>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" ab="1" r="0" fly="1" sh="1" h="0" rbi="0" ground="1" out="2"/>  
+      <hsituation pos="c" context="bypos" ab="2" r="0" fly="1" sh="1" h="0" rbi="0" ground="1" so="1" out="3"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="vsright" ab="2" r="0" fly="1" sh="1" h="0" rbi="0" ground="1" so="1" out="3"/>  
+      <hsituation context="runners" ab="0" r="0" sh="1" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="empty" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"/>  
+      <fsituation pos="c" context="bypos" a="1" pb="1" sba="3" csb="1" e="0" po="5"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="1" ab="1" ba="1.000"/></player>  
+    <player name="X. Croxton" shortname="X. Croxton" uni="24" gp="1" gs="1" spot="9" code="9" bats="L" throws="L" class="4" pos="cf" atpos="cf" playerId="dkrufmr9b8qm6lko"> 
+      <hitting r="0" h="0" ab="3" rbi="0" so="2" ground="1" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="1" a="1" e="0" indp="1"/>  
+      <hsitsummary ground="1" advops="0,1" w2outs="0,1" wrbiops="0,1" wrunners="0,1"/>  
+      <hsituation context="scorepos" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation spot="9" context="byspot" ab="3" r="0" h="0" rbi="0" ground="1" so="2" out="3"/>  
+      <hsituation pitcher="F. Havanis" context="vspitcher" ab="2" r="0" h="0" rbi="0" so="2" out="2"/>  
+      <hsituation pitcher="M. Beaulieu" context="vspitcher" ab="1" r="0" h="0" rbi="0" ground="1" out="1"/>  
+      <hsituation context="vsright" ab="3" r="0" h="0" rbi="0" ground="1" so="2" out="3"/>  
+      <hsituation pos="cf" context="bypos" ab="3" r="0" h="0" rbi="0" ground="1" so="2" out="3"/>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" so="1" out="1"/>  
+      <hsituation context="empty" ab="2" r="0" h="0" rbi="0" ground="1" so="1" out="2"/>  
+      <fsituation pos="cf" context="bypos" indp="1" a="1" e="0" po="1"/> 
+    <pseason er="0" ip="0.0" era="0.00"/><bseason h="1" ab="8" ba=".125"/></player>  
+    <player name="L. Carr" shortname="L. Carr" uni="31" gp="1" gs="1" spot="10" code="10" bats="R" throws="R" class="1" pos="p" atpos="p" playerId="62yybnzrnab0ljf9"> 
+      <hitting r="0" h="0" ab="0" rbi="0" slg=".000" obp=".000" ops=".000"/>  
+      <fielding po="0" a="0" e="0" csb="1" sba="3"/>  
+      <hsitsummary/>  
+      <pitching appear="1" ip="7.0" cg="1" gs="1" ab="21" bb="4" bf="25" er="2" fly="4" ground="8" h="3" r="2" so="5" wp="1" pitches="83" whip="1.00" strikes="42"/>  
+      <psitsummary fly="4" ground="8" picked="0" leadoff="2,7" wrunners="1,6" vsleft="2,8" w2outs="1,6" pitches="83" strikes="42"/>  
+      <fsituation pos="p" context="bypos" a="0" sba="3" csb="1" e="0" po="0"/>  
+      <psituation context="scorepos2" bb="0" ab="2" r="0" bf="2" ip="0.2" h="0" ground="2" so="0" er="0"/>  
+      <psituation inn="6" context="byinn" bb="1" ab="3" r="0" fly="1" bf="4" ip="1.0" h="0" ground="2" so="0" er="0"/>  
+      <psituation inn="5" context="byinn" bb="0" ab="3" r="0" fly="1" bf="3" ip="1.0" h="0" ground="1" so="1" er="0"/>  
+      <psituation context="vsleft" bb="3" ab="9" r="0" fly="2" bf="12" ip="2.1" h="2" ground="2" so="2" er="0"/>  
+      <psituation inn="7" context="byinn" bb="0" ab="3" r="0" fly="2" bf="3" ip="1.0" h="0" wp="1" so="0" er="0"/>  
+      <psituation inn="2" context="byinn" bb="0" ab="4" r="0" bf="4" ip="1.0" h="1" ground="2" so="1" er="0"/>  
+      <psituation inn="1" context="byinn" bb="1" ab="2" r="0" bf="3" ip="1.0" h="0" ground="2" so="0" er="0"/>  
+      <psituation inn="4" context="byinn" bb="2" ab="4" r="2" bf="6" ip="1.0" h="1" so="2" er="2"/>  
+      <psituation context="vsright" bb="1" ab="14" r="0" fly="2" csb="1" bf="15" ip="4.2" h="1" wp="1" ground="6" so="3" er="0"/>  
+      <psituation inn="3" context="byinn" bb="0" ab="4" r="0" csb="1" bf="4" ip="1.0" h="1" ground="1" so="1" er="0"/>  
+      <psituation context="runners" bb="1" ab="8" r="0" fly="1" csb="1" bf="9" ip="3.0" h="1" wp="1" ground="3" so="1" er="0"/>  
+      <psituation context="empty" bb="3" ab="15" r="0" fly="3" bf="18" ip="4.0" h="2" ground="5" so="4" er="0"/>  
+      <psituation context="scorepos" bb="1" ab="5" r="0" fly="1" bf="6" ip="2.0" h="1" ground="3" so="0" er="0"/>  
+      <psituation context="leadoff" bb="2" ab="5" r="0" fly="1" bf="7" ip="1.2" h="0" ground="3" so="1" er="0"/>  
+      <psituation context="runners2" bb="0" ab="3" r="0" csb="1" bf="3" ip="1.0" h="0" ground="2" so="0" er="0"/> 
+    <pseason er="1" ip="2.0" era="4.50"/><bseason h="0" ab="0"/></player>  
+    <player name="S. Pesa" shortname="S. Pesa" uni="34" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="J. Bogard" shortname="J. Bogard" uni="22" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="1"/>  
+    <player name="O. Welsh" shortname="O. Welsh" uni="11" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="1"/>  
+    <player name="C. Murphy" shortname="C. Murphy" uni="81" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="D. Lebron" shortname="D. Lebron" uni="17" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="C. Henry" shortname="C. Henry" uni="4" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/>  
+    <player name="B. Lybarger" shortname="B. Lybarger" uni="65" gp="0" pos="" spot="0" code="" bats="B" throws="R" class="2"/>  
+    <player name="C. Brady" shortname="C. Brady" uni="9" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="C. Rusch" shortname="C. Rusch" uni="23" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="D. Dycus" shortname="D. Dycus" uni="14" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="B. Miller" shortname="B. Miller" uni="18" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/>  
+    <player name="C. Kashimoto" shortname="C. Kashimoto" uni="70" gp="0" pos="" spot="0" code="" bats="B" throws="R" class="2"/>  
+    <player name="J. Lepper" shortname="J. Lepper" uni="19" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="D. Smith" shortname="D. Smith" uni="16" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="E. Cunning" shortname="E. Cunning" uni="10" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="H. Gulledge" shortname="H. Gulledge" uni="87" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="B. Martens" shortname="B. Martens" uni="12" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="C. Hawk" shortname="C. Hawk" uni="84" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="D. Gill" shortname="D. Gill" uni="30" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="J. Hamilton" shortname="J. Hamilton" uni="1" gp="0" pos="" spot="0" code="" bats="L" throws="R" class="2"/>  
+    <player name="C. Wolter" shortname="C. Wolter" uni="26" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"/>  
+    <player name="P. Adkisson" shortname="P. Adkisson" uni="20" gp="0" pos="" spot="0" code="" bats="R" throws="L" class="2"/>  
+    <player name="M. Albritton" shortname="M. Albritton" uni="99" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"/>  
+    <player name="T. Ochs" shortname="T. Ochs" uni="27" gp="0" pos="" spot="0" code="" bats="B" throws="R" class="2"/>  
+    <player name="S. Walsh" shortname="S. Walsh" uni="28" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/>  
+    <player name="C. O'Dell" shortname="C. O'Dell" uni="5" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"/> 
+  </team>  
+  <plays format="summary"> 
+    <inning number="1"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="1" outs="0" batter="M. Vega" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="M. Vega" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="L. Carr" bf="1" bb="1"/>  
+          <pitches name="L. Carr" text="BBBB" b="4" s="0"/>  
+          <narrative text="M. Vega walked."/> 
+        </play>  
+        <play seq="2" outs="0" batter="C. Wiesen" batprof="R" pchprof="R" pitcher="L. Carr" first="M. Vega"> 
+          <runner base="1" name="M. Vega" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <pitcher name="L. Carr" sba="1"/>  
+          <fielder pos="p" name="L. Carr" sba="1"/>  
+          <fielder pos="c" name="B. Kohlmeyer" sba="1"/>  
+          <narrative text="M. Vega stole second."/> 
+        </play>  
+        <play seq="3" outs="0" batter="C. Wiesen" batprof="R" pchprof="R" pitcher="L. Carr" second="M. Vega"> 
+          <batter name="C. Wiesen" action="5-3" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <runner base="2" name="M. Vega" action="35" out="1" adv="0" tobase="2"/>  
+          <pitcher name="L. Carr" bf="1" ip="2" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="BKP" b="1" s="2"/>  
+          <fielder pos="1b" name="N. Miller" po="0" a="1"/>  
+          <fielder pos="3b" name="M. Albrittio" po="1" a="1"/>  
+          <narrative text="C. Wiesen grounded out to 3b; M. Vega out at third 1b to 3b."/> 
+        </play>  
+        <play seq="4" outs="2" batter="T. Horvat" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="T. Horvat" action="4-3" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="BBFBP" b="3" s="2"/>  
+          <fielder pos="1b" name="N. Miller" po="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="0" a="1"/>  
+          <narrative text="T. Horvat grounded out to 2b."/> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"/> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="5" outs="0" batter="J. Piatkiewi" batprof="B" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="J. Piatkiewi" action="F8" out="1" adv="0" tobase="0" ab="1" flyout="1"/>  
+          <pitcher name="F. Havanis" bf="1" ip="1" ab="1" flyout="1"/>  
+          <pitches name="F. Havanis" text="FBBKBFP" b="3" s="4"/>  
+          <fielder pos="cf" name="T. Horvat" po="1"/>  
+          <narrative text="J. Piatkiewi flied out to cf."/> 
+        </play>  
+        <play seq="6" outs="1" batter="S. Schield" batprof="R" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="S. Schield" action="1B MI" out="0" adv="1" tobase="1" ab="1" h="1"/>  
+          <pitcher name="F. Havanis" bf="1" ab="1" h="1"/>  
+          <pitches name="F. Havanis" text="FP" b="0" s="2"/>  
+          <narrative text="S. Schield singled up the middle."/> 
+        </play>  
+        <play seq="7" outs="1" batter="C. Hohman" batprof="R" pchprof="R" pitcher="F. Havanis" first="S. Schield"> 
+          <runner base="1" name="S. Schield" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <pitcher name="F. Havanis" sba="1"/>  
+          <fielder pos="p" name="F. Havanis" sba="1"/>  
+          <fielder pos="c" name="E. Sutton" sba="1"/>  
+          <narrative text="S. Schield stole second."/> 
+        </play>  
+        <play seq="8" outs="1" batter="C. Hohman" batprof="R" pchprof="R" pitcher="F. Havanis" second="S. Schield"> 
+          <batter name="C. Hohman" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="F. Havanis" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="F. Havanis" text="BFSBS" b="2" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="C. Hohman struck out swinging."/> 
+        </play>  
+        <play seq="9" outs="2" batter="W. Bailey" batprof="R" pchprof="R" pitcher="F. Havanis" second="S. Schield"> 
+          <batter name="W. Bailey" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="F. Havanis" bf="1" bb="1"/>  
+          <pitches name="F. Havanis" text="BBBSSB" b="4" s="2"/>  
+          <narrative text="W. Bailey walked."/> 
+        </play>  
+        <play seq="10" outs="2" batter="K. Garis" batprof="L" pchprof="R" pitcher="F. Havanis" first="W. Bailey" second="S. Schield"> 
+          <batter name="K. Garis" action="4-3" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="F. Havanis" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="F. Havanis" text="SBP" b="1" s="2"/>  
+          <fielder pos="1b" name="M. Wyatt" po="1"/>  
+          <fielder pos="2b" name="G. Calamia" po="0" a="1"/>  
+          <narrative text="K. Garis grounded out to 2b."/> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="2"/> 
+      </batting> 
+    </inning>  
+    <inning number="2"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="11" outs="0" batter="J. Rogers" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="J. Rogers" action="33" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="BP" b="1" s="1"/>  
+          <fielder pos="1b" name="N. Miller" po="1" a="1"/>  
+          <narrative text="J. Rogers grounded out to 1b."/> 
+        </play>  
+        <play seq="12" outs="1" batter="J. Freeman" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="J. Freeman" action="1B" out="0" adv="1" tobase="1" ab="1" h="1"/>  
+          <pitcher name="L. Carr" bf="1" ab="1" h="1"/>  
+          <pitches name="L. Carr" text="BP" b="1" s="1"/>  
+          <narrative text="J. Freeman singled."/> 
+        </play>  
+        <play seq="13" outs="1" batter="M. Wyatt" batprof="R" pchprof="R" pitcher="L. Carr" first="J. Freeman"> 
+          <batter name="M. Wyatt" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <runner base="1" name="J. Freeman" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <pitcher name="L. Carr" ip="1" bf="1" ab="1" so="1" sba="1"/>  
+          <pitches name="L. Carr" text="BKFBBS" b="3" s="3"/>  
+          <fielder pos="p" name="L. Carr" sba="1"/>  
+          <fielder pos="c" name="B. Kohlmeyer" po="1" sba="1"/>  
+          <narrative text="M. Wyatt struck out swinging; J. Freeman stole second."/> 
+        </play>  
+        <play seq="14" outs="2" batter="E. Sutton" batprof="R" pchprof="R" pitcher="L. Carr" second="J. Freeman"> 
+          <batter name="E. Sutton" action="4-3" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="BP" b="1" s="1"/>  
+          <fielder pos="1b" name="N. Miller" po="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="0" a="1"/>  
+          <narrative text="E. Sutton grounded out to 2b."/> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="1"/> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="15" outs="0" batter="M. Albrittio" batprof="R" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="M. Albrittio" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"/>  
+          <pitcher name="F. Havanis" ip="1" bf="1" ab="1" so="1" kl="1"/>  
+          <pitches name="F. Havanis" text="KFBK" b="1" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="M. Albrittio struck out looking."/> 
+        </play>  
+        <play seq="16" outs="1" batter="N. Miller" batprof="R" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="N. Miller" action="HR RBI1" out="0" adv="4" tobase="4" por="F. Havanis" ab="1" h="1" hr="1" scored="1" rbi="1"/>  
+          <pitcher name="F. Havanis" bf="1" ab="1" h="1" er="1" r="1" hr="1"/>  
+          <pitches name="F. Havanis" text="FBBP" b="2" s="2"/>  
+          <narrative text="N. Miller homered, RBI."/> 
+        </play>  
+        <play seq="17" outs="1" batter="B. Kohlmeyer" batprof="R" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="B. Kohlmeyer" action="F9" out="1" adv="0" tobase="0" ab="1" flyout="1"/>  
+          <pitcher name="F. Havanis" bf="1" ip="1" ab="1" flyout="1"/>  
+          <pitches name="F. Havanis" text="BSP" b="1" s="2"/>  
+          <fielder pos="rf" name="J. Rogers" po="1"/>  
+          <narrative text="B. Kohlmeyer flied out to rf."/> 
+        </play>  
+        <play seq="18" outs="2" batter="X. Croxton" batprof="L" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="X. Croxton" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="F. Havanis" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="F. Havanis" text="KFBS" b="1" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="X. Croxton struck out swinging."/> 
+        </play>  
+        <innsummary r="1" h="1" e="0" lob="0"/> 
+      </batting> 
+    </inning>  
+    <inning number="3"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="19" outs="0" batter="G. Calamia" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="G. Calamia" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="L. Carr" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="L. Carr" text="KSBS" b="1" s="3"/>  
+          <fielder pos="c" name="B. Kohlmeyer" po="1"/>  
+          <narrative text="G. Calamia struck out swinging."/> 
+        </play>  
+        <play seq="20" outs="1" batter="F. Havanis" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="F. Havanis" action="33" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="KFBFBP" b="2" s="4"/>  
+          <fielder pos="1b" name="N. Miller" po="1" a="1"/>  
+          <narrative text="F. Havanis grounded out to 1b."/> 
+        </play>  
+        <play seq="21" outs="2" batter="M. Vega" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="M. Vega" action="1B RC" out="0" adv="1" tobase="1" ab="1" h="1"/>  
+          <pitcher name="L. Carr" bf="1" ab="1" h="1"/>  
+          <pitches name="L. Carr" text="BBBKP" b="3" s="2"/>  
+          <narrative text="M. Vega singled to right center."/> 
+        </play>  
+        <play seq="22" outs="2" batter="C. Wiesen" batprof="R" pchprof="R" pitcher="L. Carr" first="M. Vega"> 
+          <runner base="1" name="M. Vega" action="24 CS" out="1" adv="0" tobase="1" cs="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" csb="1"/>  
+          <fielder pos="p" name="L. Carr" csb="1"/>  
+          <fielder pos="c" name="B. Kohlmeyer" po="0" a="1" csb="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="1"/>  
+          <narrative text="M. Vega out at second c to 2b, caught stealing."/> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="1"/> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="23" outs="0" batter="J. Piatkiewi" batprof="B" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="J. Piatkiewi" action="6-3" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="F. Havanis" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="F. Havanis" text="KBKBP" b="2" s="3"/>  
+          <fielder pos="1b" name="M. Wyatt" po="1"/>  
+          <fielder pos="ss" name="C. Wiesen" po="0" a="1"/>  
+          <narrative text="J. Piatkiewi grounded out to ss."/> 
+        </play>  
+        <play seq="24" outs="1" batter="S. Schield" batprof="R" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="S. Schield" action="1B RF" out="0" adv="1" tobase="1" ab="1" h="1"/>  
+          <pitcher name="F. Havanis" bf="1" ab="1" h="1"/>  
+          <pitches name="F. Havanis" text="BBP" b="2" s="1"/>  
+          <narrative text="S. Schield singled to right field."/> 
+        </play>  
+        <play seq="25" outs="1" batter="C. Hohman" batprof="R" pchprof="R" pitcher="F. Havanis" first="S. Schield"> 
+          <batter name="C. Hohman" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"/>  
+          <pitcher name="F. Havanis" ip="1" bf="1" ab="1" so="1" kl="1"/>  
+          <pitches name="F. Havanis" text="KBKBFK" b="2" s="4"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="C. Hohman struck out looking."/> 
+        </play>  
+        <play seq="26" outs="2" batter="W. Bailey" batprof="R" pchprof="R" pitcher="F. Havanis" first="S. Schield"> 
+          <runner base="1" name="S. Schield" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <pitcher name="F. Havanis" sba="1"/>  
+          <fielder pos="p" name="F. Havanis" sba="1"/>  
+          <fielder pos="c" name="E. Sutton" sba="1"/>  
+          <narrative text="S. Schield stole second."/> 
+        </play>  
+        <play seq="27" outs="2" batter="W. Bailey" batprof="R" pchprof="R" pitcher="F. Havanis" second="S. Schield"> 
+          <batter name="W. Bailey" action="1B RF RBI1" out="0" adv="1" tobase="1" ab="1" h="1" rbi="1"/>  
+          <runner base="2" name="S. Schield" action="++" out="0" adv="2" tobase="4" scored="1"/>  
+          <pitcher name="F. Havanis" bf="1" ab="1" h="1" r="1" er="1"/>  
+          <pitches name="F. Havanis" text="FKBBP" b="2" s="3"/>  
+          <narrative text="W. Bailey singled to right field, RBI; S. Schield scored."/> 
+        </play>  
+        <play seq="28" outs="2" batter="K. Garis" batprof="L" pchprof="R" pitcher="F. Havanis" first="W. Bailey"> 
+          <batter name="K. Garis" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <runner base="1" name="W. Bailey" action="+" out="0" adv="1" tobase="2"/>  
+          <pitcher name="F. Havanis" bf="1" bb="1"/>  
+          <pitches name="F. Havanis" text="BBBB" b="4" s="0"/>  
+          <narrative text="K. Garis walked; W. Bailey advanced to second."/> 
+        </play>  
+        <play seq="29" outs="2" batter="M. Albrittio" batprof="R" pchprof="R" pitcher="F. Havanis" first="K. Garis" second="W. Bailey"> 
+          <batter name="M. Albrittio" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="F. Havanis" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="F. Havanis" text="SBBBKS" b="3" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="M. Albrittio struck out swinging."/> 
+        </play>  
+        <innsummary r="1" h="2" e="0" lob="2"/> 
+      </batting> 
+    </inning>  
+    <inning number="4"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="30" outs="0" batter="C. Wiesen" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="C. Wiesen" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="L. Carr" bf="1" bb="1"/>  
+          <pitches name="L. Carr" text="BBKBB" b="4" s="1"/>  
+          <narrative text="C. Wiesen walked."/> 
+        </play>  
+        <play seq="31" outs="0" batter="T. Horvat" batprof="L" pchprof="R" pitcher="L. Carr" first="C. Wiesen"> 
+          <runner base="1" name="C. Wiesen" action="PB" out="0" adv="1" tobase="2"/>  
+          <pitcher name="L. Carr"/>  
+          <fielder pos="c" name="B. Kohlmeyer" pb="1"/>  
+          <narrative text="C. Wiesen advanced to second on a passed ball."/> 
+        </play>  
+        <play seq="32" outs="0" batter="T. Horvat" batprof="L" pchprof="R" pitcher="L. Carr" second="C. Wiesen"> 
+          <batter name="T. Horvat" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="L. Carr" bf="1" bb="1"/>  
+          <pitches name="L. Carr" text="BBBB" b="4" s="0"/>  
+          <narrative text="T. Horvat walked."/> 
+        </play>  
+        <play seq="33" outs="0" batter="J. Rogers" batprof="R" pchprof="R" pitcher="L. Carr" first="T. Horvat" second="C. Wiesen"> 
+          <batter name="J. Rogers" action="1B RBI2" out="0" adv="1" tobase="1" ab="1" h="1" rbi="2"/>  
+          <runner base="1" name="T. Horvat" action="+++" out="0" adv="3" tobase="4" scored="1"/>  
+          <runner base="2" name="C. Wiesen" action="++" out="0" adv="2" tobase="4" scored="1"/>  
+          <pitcher name="L. Carr" bf="1" ab="1" h="1" r="2" er="2"/>  
+          <pitches name="L. Carr" text="P" b="0" s="1"/>  
+          <narrative text="J. Rogers singled, 2 RBI; T. Horvat scored; C. Wiesen scored."/> 
+        </play>  
+        <play seq="34" outs="0" batter="J. Freeman" batprof="L" pchprof="R" pitcher="L. Carr" first="J. Rogers"> 
+          <runner base="1" name="J. Rogers" action="546" out="1" adv="0" tobase="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="0" a="1"/>  
+          <fielder pos="3b" name="M. Albrittio" po="0" a="1"/>  
+          <fielder pos="ss" name="S. Schield" po="1"/>  
+          <narrative text="J. Rogers out at second 3b to 2b to ss."/> 
+        </play>  
+        <play seq="35" outs="1" batter="J. Freeman" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="J. Freeman" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="L. Carr" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="L. Carr" text="BSSS" b="1" s="3"/>  
+          <fielder pos="c" name="B. Kohlmeyer" po="1"/>  
+          <narrative text="J. Freeman struck out swinging."/> 
+        </play>  
+        <play seq="36" outs="2" batter="M. Wyatt" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="M. Wyatt" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="L. Carr" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="L. Carr" text="FKS" b="0" s="3"/>  
+          <fielder pos="c" name="B. Kohlmeyer" po="1"/>  
+          <narrative text="M. Wyatt struck out swinging."/> 
+        </play>  
+        <innsummary r="2" h="1" e="0" lob="0"/> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="37" outs="0" batter="N. Miller" batprof="R" pchprof="R" pitcher="F. Havanis"> 
+          <batter name="N. Miller" action="HP" out="0" adv="1" tobase="1" hbp="1"/>  
+          <pitcher name="F. Havanis" bf="1" hbp="1"/>  
+          <pitches name="F. Havanis" text="FBBFH" b="3" s="2"/>  
+          <narrative text="N. Miller hit by pitch."/> 
+        </play>  
+        <play seq="38" outs="0" batter="B. Kohlmeyer" batprof="R" pchprof="R" pitcher="F. Havanis" first="N. Miller"> 
+          <batter name="B. Kohlmeyer" action="53 SAC BU" out="1" adv="0" tobase="0" gndout="1" sh="1"/>  
+          <runner base="1" name="N. Miller" action="+" out="0" adv="1" tobase="2"/>  
+          <pitcher name="F. Havanis" bf="1" ip="1" gndout="1" sha="1"/>  
+          <pitches name="F. Havanis" text="P" b="0" s="1"/>  
+          <fielder pos="1b" name="M. Wyatt" po="1"/>  
+          <fielder pos="3b" name="M. Vega" po="0" a="1"/>  
+          <narrative text="B. Kohlmeyer grounded out to 3b, SAC, bunt; N. Miller advanced to second."/> 
+        </play>  
+        <play seq="39" outs="1" batter="X. Croxton" batprof="L" pchprof="R" pitcher="F. Havanis" second="N. Miller"> 
+          <batter name="X. Croxton" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="F. Havanis" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="F. Havanis" text="BSBSBFS" b="3" s="4"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="X. Croxton struck out swinging."/> 
+        </play>  
+        <play seq="40" outs="2" batter="J. Piatkiewi" batprof="B" pchprof="R" pitcher="F. Havanis" second="N. Miller"> 
+          <batter name="J. Piatkiewi" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="F. Havanis" bf="1" bb="1"/>  
+          <pitches name="F. Havanis" text="BBBB" b="4" s="0"/>  
+          <narrative text="J. Piatkiewi walked."/> 
+        </play>  
+        <play seq="41" outs="2" batter="S. Schield" batprof="R" pchprof="R" pitcher="F. Havanis" first="J. Piatkiewi" second="N. Miller"> 
+          <batter name="S. Schield" action="1B MI RBI1" out="0" adv="1" tobase="1" ab="1" h="1" rbi="1"/>  
+          <runner base="1" name="J. Piatkiewi" action="+" out="0" adv="1" tobase="2"/>  
+          <runner base="2" name="N. Miller" action="++" out="0" adv="2" tobase="4" scored="1"/>  
+          <pitcher name="F. Havanis" bf="1" ab="1" h="1" r="1" er="1"/>  
+          <pitches name="F. Havanis" text="FP" b="0" s="2"/>  
+          <narrative text="S. Schield singled up the middle, RBI; J. Piatkiewi advanced to second; N. Miller scored."/> 
+        </play>  
+        <play seq="42" outs="2" batter="C. Hohman" batprof="R" pchprof="R" pitcher="F. Havanis" first="S. Schield" second="J. Piatkiewi"> 
+          <sub vh="V" spot="9" who="M. Beaulieu" for="F. Havanis" pos="p"/>  
+          <narrative text="M. Beaulieu to p for F. Havanis."/> 
+        </play>  
+        <play seq="43" outs="2" batter="C. Hohman" batprof="R" pchprof="R" pitcher="M. Beaulieu" first="S. Schield" second="J. Piatkiewi"> 
+          <runner base="1" name="S. Schield" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <runner base="2" name="J. Piatkiewi" action="SB" out="0" adv="1" tobase="3" sb="1"/>  
+          <pitcher name="M. Beaulieu" sba="2"/>  
+          <fielder pos="p" name="M. Beaulieu" sba="2"/>  
+          <fielder pos="c" name="E. Sutton" sba="2"/>  
+          <narrative text="S. Schield stole second; J. Piatkiewi stole third."/> 
+        </play>  
+        <play seq="44" outs="2" batter="C. Hohman" batprof="R" pchprof="R" pitcher="M. Beaulieu" second="S. Schield" third="J. Piatkiewi"> 
+          <batter name="C. Hohman" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="M. Beaulieu" bf="1" bb="1"/>  
+          <pitches name="M. Beaulieu" text="KBKBBB" b="4" s="2"/>  
+          <narrative text="C. Hohman walked."/> 
+        </play>  
+        <play seq="45" outs="2" batter="W. Bailey" batprof="R" pchprof="R" pitcher="M. Beaulieu" first="C. Hohman" second="S. Schield" third="J. Piatkiewi"> 
+          <batter name="W. Bailey" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="M. Beaulieu" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="M. Beaulieu" text="BSKBS" b="2" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="W. Bailey struck out swinging."/> 
+        </play>  
+        <innsummary r="1" h="1" e="0" lob="3"/> 
+      </batting> 
+    </inning>  
+    <inning number="5"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="46" outs="0" batter="E. Sutton" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="E. Sutton" action="6-3" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="BSP" b="1" s="2"/>  
+          <fielder pos="1b" name="N. Miller" po="1"/>  
+          <fielder pos="ss" name="S. Schield" po="0" a="1"/>  
+          <narrative text="E. Sutton grounded out to ss."/> 
+        </play>  
+        <play seq="47" outs="1" batter="G. Calamia" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="G. Calamia" action="P5" out="1" adv="0" tobase="0" ab="1" flyout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" flyout="1"/>  
+          <pitches name="L. Carr" text="KBP" b="1" s="2"/>  
+          <fielder pos="3b" name="M. Albrittio" po="1"/>  
+          <narrative text="G. Calamia popped up to 3b."/> 
+        </play>  
+        <play seq="48" outs="2" batter="M. Beaulieu" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="M. Beaulieu" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="L. Carr" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="L. Carr" text="KKBBS" b="2" s="3"/>  
+          <fielder pos="c" name="B. Kohlmeyer" po="1"/>  
+          <narrative text="M. Beaulieu struck out swinging."/> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"/> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="49" outs="0" batter="K. Garis" batprof="L" pchprof="R" pitcher="M. Beaulieu"> 
+          <batter name="K. Garis" action="63" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="M. Beaulieu" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="M. Beaulieu" text="BKBP" b="2" s="2"/>  
+          <fielder pos="1b" name="M. Wyatt" po="1"/>  
+          <fielder pos="ss" name="C. Wiesen" po="0" a="1"/>  
+          <narrative text="K. Garis grounded out to ss."/> 
+        </play>  
+        <play seq="50" outs="1" batter="M. Albrittio" batprof="R" pchprof="R" pitcher="M. Beaulieu"> 
+          <batter name="M. Albrittio" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"/>  
+          <pitcher name="M. Beaulieu" ip="1" bf="1" ab="1" so="1" kl="1"/>  
+          <pitches name="M. Beaulieu" text="SSK" b="0" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="M. Albrittio struck out looking."/> 
+        </play>  
+        <play seq="51" outs="2" batter="N. Miller" batprof="R" pchprof="R" pitcher="M. Beaulieu"> 
+          <batter name="N. Miller" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="M. Beaulieu" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="M. Beaulieu" text="KBKS" b="1" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="N. Miller struck out swinging."/> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"/> 
+      </batting> 
+    </inning>  
+    <inning number="6"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="52" outs="0" batter="M. Vega" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="M. Vega" action="43" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="KBP" b="1" s="2"/>  
+          <fielder pos="1b" name="N. Miller" po="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="0" a="1"/>  
+          <narrative text="M. Vega grounded out to 2b."/> 
+        </play>  
+        <play seq="53" outs="1" batter="C. Wiesen" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="C. Wiesen" action="P4" out="1" adv="0" tobase="0" ab="1" flyout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" flyout="1"/>  
+          <pitches name="L. Carr" text="P" b="0" s="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="1"/>  
+          <narrative text="C. Wiesen popped up to 2b."/> 
+        </play>  
+        <play seq="54" outs="2" batter="T. Horvat" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="T. Horvat" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="L. Carr" bf="1" bb="1"/>  
+          <pitches name="L. Carr" text="BBBB" b="4" s="0"/>  
+          <narrative text="T. Horvat walked."/> 
+        </play>  
+        <play seq="55" outs="2" batter="J. Rogers" batprof="R" pchprof="R" pitcher="L. Carr" first="T. Horvat"> 
+          <runner base="1" name="T. Horvat" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <pitcher name="L. Carr" sba="1"/>  
+          <fielder pos="p" name="L. Carr" sba="1"/>  
+          <fielder pos="c" name="B. Kohlmeyer" sba="1"/>  
+          <narrative text="T. Horvat stole second."/> 
+        </play>  
+        <play seq="56" outs="2" batter="J. Rogers" batprof="R" pchprof="R" pitcher="L. Carr" second="T. Horvat"> 
+          <batter name="J. Rogers" action="33" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="L. Carr" text="BKKP" b="1" s="3"/>  
+          <fielder pos="1b" name="N. Miller" po="1" a="1"/>  
+          <narrative text="J. Rogers grounded out to 1b."/> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="1"/> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="57" outs="0" batter="B. Kohlmeyer" batprof="R" pchprof="R" pitcher="M. Beaulieu"> 
+          <batter name="B. Kohlmeyer" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="M. Beaulieu" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="M. Beaulieu" text="BSBSS" b="2" s="3"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="B. Kohlmeyer struck out swinging."/> 
+        </play>  
+        <play seq="58" outs="1" batter="X. Croxton" batprof="L" pchprof="R" pitcher="M. Beaulieu"> 
+          <batter name="X. Croxton" action="31" out="1" adv="0" tobase="0" ab="1" gndout="1"/>  
+          <pitcher name="M. Beaulieu" bf="1" ip="1" ab="1" gndout="1"/>  
+          <pitches name="M. Beaulieu" text="P" b="0" s="1"/>  
+          <fielder pos="p" name="M. Beaulieu" po="1"/>  
+          <fielder pos="1b" name="M. Wyatt" po="0" a="1"/>  
+          <narrative text="X. Croxton out at first 1b to p."/> 
+        </play>  
+        <play seq="59" outs="2" batter="J. Piatkiewi" batprof="B" pchprof="R" pitcher="M. Beaulieu"> 
+          <batter name="J. Piatkiewi" action="E6" out="0" adv="1" tobase="1" rcherr="1" ab="1"/>  
+          <pitcher name="M. Beaulieu" bf="1" ab="1"/>  
+          <pitches name="M. Beaulieu" text="KBKBP" b="2" s="3"/>  
+          <fielder pos="ss" name="C. Wiesen" e="1"/>  
+          <narrative text="J. Piatkiewi reached first on an error by ss."/> 
+        </play>  
+        <play seq="60" outs="2" batter="S. Schield" batprof="R" pchprof="R" pitcher="M. Beaulieu" first="J. Piatkiewi"> 
+          <runner base="1" name="J. Piatkiewi" action="WP +" out="0" adv="2" tobase="3"/>  
+          <pitcher name="M. Beaulieu" wp="1"/>  
+          <narrative text="J. Piatkiewi advanced to second on a wild pitch, advanced to third."/> 
+        </play>  
+        <play seq="61" outs="2" batter="S. Schield" batprof="R" pchprof="R" pitcher="M. Beaulieu" third="J. Piatkiewi"> 
+          <batter name="S. Schield" action="BB" out="0" adv="1" tobase="1" bb="1"/>  
+          <pitcher name="M. Beaulieu" bf="1" bb="1"/>  
+          <pitches name="M. Beaulieu" text="BBFBB" b="4" s="1"/>  
+          <narrative text="S. Schield walked."/> 
+        </play>  
+        <play seq="62" outs="2" batter="C. Hohman" batprof="R" pchprof="R" pitcher="M. Beaulieu" first="S. Schield" third="J. Piatkiewi"> 
+          <runner base="1" name="S. Schield" action="SB" out="0" adv="1" tobase="2" sb="1"/>  
+          <pitcher name="M. Beaulieu" sba="1"/>  
+          <fielder pos="p" name="M. Beaulieu" sba="1"/>  
+          <fielder pos="c" name="E. Sutton" sba="1"/>  
+          <narrative text="S. Schield stole second."/> 
+        </play>  
+        <play seq="63" outs="2" batter="C. Hohman" batprof="R" pchprof="R" pitcher="M. Beaulieu" second="S. Schield" third="J. Piatkiewi"> 
+          <batter name="C. Hohman" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"/>  
+          <pitcher name="M. Beaulieu" ip="1" bf="1" ab="1" so="1"/>  
+          <pitches name="M. Beaulieu" text="KBBSBFS" b="3" s="4"/>  
+          <fielder pos="c" name="E. Sutton" po="1"/>  
+          <narrative text="C. Hohman struck out swinging."/> 
+        </play>  
+        <innsummary r="0" h="0" e="1" lob="2"/> 
+      </batting> 
+    </inning>  
+    <inning number="7"> 
+      <batting vh="V" id="JOHNSTOW"> 
+        <play seq="64" outs="0" batter="J. Freeman" batprof="L" pchprof="R" pitcher="L. Carr"> 
+          <batter name="J. Freeman" action="F7" out="1" adv="0" tobase="0" ab="1" flyout="1"/>  
+          <pitcher name="L. Carr" bf="1" ip="1" ab="1" flyout="1"/>  
+          <pitches name="L. Carr" text="BP" b="1" s="1"/>  
+          <fielder pos="lf" name="C. Hohman" po="1"/>  
+          <narrative text="J. Freeman flied out to lf."/> 
+        </play>  
+        <play seq="65" outs="1" batter="M. Wyatt" batprof="R" pchprof="R" pitcher="L. Carr"> 
+          <batter name="M. Wyatt" action="E4" out="0" adv="1" tobase="1" rcherr="1" ab="1"/>  
+          <pitcher name="L. Carr" bf="1" ab="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" e="1"/>  
+          <narrative text="M. Wyatt reached first on an error by 2b."/> 
+        </play>  
+        <play seq="66" outs="1" batter="E. Sutton" batprof="R" pchprof="R" pitcher="L. Carr" first="M. Wyatt"> 
+          <runner base="1" name="M. Wyatt" action="WP" out="0" adv="1" tobase="2"/>  
+          <pitcher name="L. Carr" wp="1"/>  
+          <narrative text="M. Wyatt advanced to second on a wild pitch."/> 
+        </play>  
+        <play seq="67" outs="1" batter="E. Sutton" batprof="R" pchprof="R" pitcher="L. Carr" second="M. Wyatt"> 
+          <batter name="E. Sutton" action="L84 DP" out="1" adv="0" tobase="0" ab="1" flyout="1"/>  
+          <runner base="2" name="M. Wyatt" action="X" out="1" adv="0" tobase="2"/>  
+          <pitcher name="L. Carr" bf="1" ip="2" ab="1" flyout="1"/>  
+          <pitches name="L. Carr" text="BP" b="1" s="1"/>  
+          <fielder pos="2b" name="J. Piatkiewi" po="1" indp="1"/>  
+          <fielder pos="cf" name="X. Croxton" po="1" indp="1" a="1"/>  
+          <narrative text="E. Sutton lined into double play cf to 2b; M. Wyatt out on the play."/> 
+        </play>  
+        <innsummary r="0" h="0" e="1" lob="0"/> 
+      </batting> 
+    </inning> 
+  </plays>  
+  <status complete="Y"/> 
+</bsgame>

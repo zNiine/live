@@ -1,0 +1,73 @@
+{
+  "version": "v20260416_0026",
+  "trained_at": "2026-04-16T00:26:11.792612",
+  "features": [
+    "ExitSpeed",
+    "Angle",
+    "Distance"
+  ],
+  "target": "binary: 0=out, 1=hit",
+  "num_train": 53496,
+  "num_val": 9441,
+  "roc_auc": 0.8623,
+  "log_loss": 0.4352,
+  "calibration": {
+    "mean_calibration_error": 0.0327,
+    "bins": [
+      {
+        "predicted": 0.0756,
+        "actual": 0.0412
+      },
+      {
+        "predicted": 0.1455,
+        "actual": 0.1703
+      },
+      {
+        "predicted": 0.2445,
+        "actual": 0.2832
+      },
+      {
+        "predicted": 0.3484,
+        "actual": 0.3834
+      },
+      {
+        "predicted": 0.4479,
+        "actual": 0.4371
+      },
+      {
+        "predicted": 0.5485,
+        "actual": 0.5691
+      },
+      {
+        "predicted": 0.6458,
+        "actual": 0.6107
+      },
+      {
+        "predicted": 0.7456,
+        "actual": 0.7048
+      },
+      {
+        "predicted": 0.8523,
+        "actual": 0.8146
+      },
+      {
+        "predicted": 0.932,
+        "actual": 0.9809
+      }
+    ]
+  },
+  "per_class": {
+    "out": {
+      "precision": 0.8182,
+      "recall": 0.8868,
+      "f1": 0.8511,
+      "support": 6111
+    },
+    "hit": {
+      "precision": 0.7544,
+      "recall": 0.6384,
+      "f1": 0.6916,
+      "support": 3330
+    }
+  }
+}

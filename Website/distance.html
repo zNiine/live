@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ALPB Distance Leaderboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2338, #050811);
+      color: #f5f5f5;
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .title-row h1 {
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .title-row span {
+      opacity: 0.75;
+      font-size: 13px;
+    }
+    .card {
+      background: rgba(10, 15, 30, 0.96);
+      border-radius: 14px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) {
+      .filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .filter-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+    }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 13, 26, 0.96);
+      color: #f5f5f5;
+      padding: 7px 9px;
+      font-size: 13px;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+      border-color: #37e3ff;
+      box-shadow: 0 0 0 1px rgba(55, 227, 255, 0.5);
+    }
+    .player-search-wrapper {
+      position: relative;
+    }
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(5, 8, 20, 0.98);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 20;
+    }
+    .autocomplete-item {
+      padding: 7px 9px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .autocomplete-item span {
+      opacity: 0.8;
+    }
+    .autocomplete-item:hover {
+      background: rgba(40, 111, 255, 0.28);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 10px;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #ffb347, #ff6b6b);
+      border-color: transparent;
+      color: #050811;
+      font-weight: 600;
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #37e3ff, #3f88ff);
+      color: #050811;
+      font-weight: 600;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #f5f5f5;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      opacity: 0.82;
+    }
+    .status-row span strong {
+      font-weight: 600;
+    }
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    thead {
+      background: radial-gradient(circle at top, rgba(64, 87, 255, 0.42), rgba(4, 8, 20, 0.96));
+    }
+    th, td {
+      padding: 7px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.85;
+    }
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.015);
+    }
+    tbody tr:hover {
+      background: rgba(55, 227, 255, 0.12);
+    }
+    .col-r {
+      text-align: right;
+    }
+    .col-center {
+      text-align: center;
+    }
+    .section-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 18px 0 8px;
+      opacity: 0.88;
+    }
+    .section-subtitle {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (max-width: 980px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    .clickable {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title-row">
+      <a href="index.html"><h1>ALPB Batted Ball Distance</h1></a>
+      <span>TrackMan + Baseball Savant batted balls, 2020–present</span>
+    </div>
+
+    <div class="card">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <div class="filter-label">Result Type</div>
+          <select id="result-select">
+            <option value="all_hits">All hits</option>
+            <option value="single">Singles</option>
+            <option value="double">Doubles</option>
+            <option value="triple">Triples</option>
+            <option value="home_run" selected>Home runs</option>
+            <option value="out">Outs (any batted ball)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Team</div>
+          <select id="team-select">
+            <option value="">All teams</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Top N rows</div>
+          <input id="limit-input" type="number" min="1" max="500" value="50">
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Player</div>
+          <div class="player-search-wrapper">
+            <input id="player-input" type="text" placeholder="Search batter name">
+            <div id="player-autocomplete" class="autocomplete-list" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <div class="chip active" data-mode="single_hit">Single-hit records</div>
+        <div class="chip" data-mode="player_avg_all">Player avg distance (all hits)</div>
+        <div class="chip" data-mode="player_avg_top">Player avg distance (top N hits)</div>
+        <div class="chip" data-mode="team_hr_avg">Team HR avg distance</div>
+      </div>
+
+      <div class="button-row">
+        <button id="apply-btn" class="btn-primary">Apply Filters</button>
+        <button id="clear-player-btn" class="btn-secondary">Clear Player</button>
+      </div>
+
+      <div class="status-row">
+        <span id="status-text">Ready.</span>
+        <span id="mode-badge" class="status-badge">Single-hit records</span>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-title" id="main-table-title">Leaderboard</div>
+          <div class="section-subtitle" id="main-table-subtitle">Farthest single batted balls by distance.</div>
+          <div class="section-subtitle" id="snapshot-text"></div>
+          <div class="table-wrapper">
+            <table id="main-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Batter</th>
+                  <th>Team</th>
+                  <th class="col-r">Distance</th>
+                  <th class="col-r">EV</th>
+                  <th class="col-r">Velo</th>
+                  <th class="col-center">Result</th>
+                  <th class="col-center">Inning</th>
+                  <th class="col-center">Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Player Focus</div>
+          <div class="section-subtitle" id="player-focus-subtitle">Select a player to see their farthest batted balls.</div>
+          <div class="table-wrapper">
+            <table id="player-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="col-r">Distance</th>
+                  <th class="col-r">EV</th>
+                  <th class="col-r">Velo</th>
+                  <th class="col-center">Result</th>
+                  <th class="col-center">Inning</th>
+                  <th class="col-center">Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = "https://alpb.turinglytics.com";
+    var resultSelect = document.getElementById("result-select");
+    var teamSelect = document.getElementById("team-select");
+    var limitInput = document.getElementById("limit-input");
+    var playerInput = document.getElementById("player-input");
+    var playerAutocomplete = document.getElementById("player-autocomplete");
+    var statusText = document.getElementById("status-text");
+    var modeBadge = document.getElementById("mode-badge");
+    var mainTableBody = document.getElementById("main-table").querySelector("tbody");
+    var playerTableBody = document.getElementById("player-table").querySelector("tbody");
+    var mainTableTitle = document.getElementById("main-table-title");
+    var mainTableSubtitle = document.getElementById("main-table-subtitle");
+    var snapshotText = document.getElementById("snapshot-text");
+    var playerFocusSubtitle = document.getElementById("player-focus-subtitle");
+    var applyBtn = document.getElementById("apply-btn");
+    var clearPlayerBtn = document.getElementById("clear-player-btn");
+    var modeChips = document.querySelectorAll(".chip");
+
+    var currentMode = "single_hit";
+    var selectedPlayerName = "";
+    var playerSearchTimeout = null;
+
+    function encodeQuery(params) {
+      var esc = encodeURIComponent;
+      var pairs = [];
+      for (var key in params) {
+        if (params[key] !== undefined && params[key] !== null && params[key] !== "") {
+          pairs.push(esc(key) + "=" + esc(params[key]));
+        }
+      }
+      if (!pairs.length) return "";
+      return "?" + pairs.join("&");
+    }
+
+    function getRows(data, fallbackKey) {
+      if (!data) return [];
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data.rows)) return data.rows;
+      if (fallbackKey && Array.isArray(data[fallbackKey])) return data[fallbackKey];
+      return [];
+    }
+
+    async function fetchJson(url) {
+      var resp = await fetch(url, {
+        headers: {
+          "ngrok-skip-browser-warning": "1"
+        }
+      });
+      if (!resp.ok) {
+        throw new Error("HTTP " + resp.status);
+      }
+      return resp.json();
+    }
+
+    function formatNumber(value, decimals) {
+      if (value === null || value === undefined || value === "") return "";
+      var num = Number(value);
+      if (Number.isNaN(num)) return "";
+      return num.toFixed(decimals);
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      return value;
+    }
+
+    function updateSnapshot() {
+      var parts = [];
+      var resultVal = resultSelect.value;
+      var teamVal = teamSelect.value;
+      var limitVal = limitInput.value;
+      if (resultVal === "all_hits") {
+        parts.push("Result: all hits");
+      } else if (resultVal === "home_run") {
+        parts.push("Result: home runs");
+      } else if (resultVal === "out") {
+        parts.push("Result: outs");
+      } else {
+        parts.push("Result: " + resultVal);
+      }
+      if (teamVal) {
+        parts.push("Team: " + teamVal);
+      } else {
+        parts.push("Team: all");
+      }
+      if (selectedPlayerName) {
+        parts.push("Player: " + selectedPlayerName);
+      } else {
+        parts.push("Player: any");
+      }
+      parts.push("Top: " + limitVal);
+      snapshotText.textContent = parts.join(" • ");
+    }
+
+    function updateModeBadge() {
+      var text = "";
+      if (currentMode === "single_hit") {
+        text = "Single-hit records";
+      } else if (currentMode === "player_avg_all") {
+        text = "Player avg distance (all hits)";
+      } else if (currentMode === "player_avg_top") {
+        text = "Player avg distance (top N hits)";
+      } else if (currentMode === "team_hr_avg") {
+        text = "Team HR avg distance";
+      }
+      modeBadge.textContent = text;
+      if (currentMode === "single_hit") {
+        mainTableTitle.textContent = "Single-Hit Distance Leaders";
+        mainTableSubtitle.textContent = "Farthest individual batted balls filtered by result and team.";
+      } else if (currentMode === "player_avg_all") {
+        mainTableTitle.textContent = "Player Average Distance (All Hits)";
+        mainTableSubtitle.textContent = "Average distance of all qualifying batted balls per player.";
+      } else if (currentMode === "player_avg_top") {
+        mainTableTitle.textContent = "Player Average Distance (Top N Hits)";
+        mainTableSubtitle.textContent = "Average distance using only the top N farthest batted balls per player.";
+      } else if (currentMode === "team_hr_avg") {
+        mainTableTitle.textContent = "Team Home Run Average Distance";
+        mainTableSubtitle.textContent = "Average home run distance by team.";
+      }
+    }
+
+    function renderMainTable(rows) {
+      mainTableBody.innerHTML = "";
+      if (!rows || !rows.length) {
+        var trEmpty = document.createElement("tr");
+        var tdEmpty = document.createElement("td");
+        tdEmpty.colSpan = 9;
+        tdEmpty.textContent = "No results found.";
+        tdEmpty.style.textAlign = "center";
+        trEmpty.appendChild(tdEmpty);
+        mainTableBody.appendChild(trEmpty);
+        return;
+      }
+      rows.forEach(function(row, idx) {
+        var tr = document.createElement("tr");
+        var distance = row.hit_distance !== undefined ? row.hit_distance : row.distance;
+        var ev = row.exit_velocity !== undefined ? row.exit_velocity : row.ExitSpeed;
+        var velo = row.pitch_velocity !== undefined ? row.pitch_velocity : row.RelSpeed;
+        var result = row.result || row.PlayResult || "";
+        var inning = row.inning || row.Inning || "";
+        var date = row.game_date || row.Date || "";
+        var team = row.team || row.BatterTeam || "";
+        var batter = row.batter_name || row.Batter || row.player || "";
+        var cells = [
+          { text: idx + 1 },
+          { text: batter || "-" },
+          { text: team || "-" },
+          { text: distance ? formatNumber(distance, 1) : "" },
+          { text: ev ? formatNumber(ev, 1) : "" },
+          { text: velo ? formatNumber(velo, 1) : "" },
+          { text: result || "-" },
+          { text: inning || "-" },
+          { text: formatDate(date) || "-" }
+        ];
+        cells.forEach(function(c, i) {
+          var td = document.createElement("td");
+          td.textContent = c.text;
+          if (i === 3 || i === 4 || i === 5) td.className = "col-r";
+          if (i === 6 || i === 7 || i === 8) td.className = "col-center";
+          if (i === 1 && batter) {
+            td.className = (td.className ? td.className + " " : "") + "clickable";
+            td.style.cursor = "pointer";
+            td.addEventListener("click", function() {
+              selectedPlayerName = batter;
+              playerInput.value = batter;
+              playerFocusSubtitle.textContent = "Farthest batted balls for " + batter + ".";
+              updateSnapshot();
+              refreshPlayerTable();
+            });
+          }
+          tr.appendChild(td);
+        });
+        mainTableBody.appendChild(tr);
+      });
+    }
+
+    function renderPlayerTable(rows) {
+      playerTableBody.innerHTML = "";
+      if (!rows || !rows.length) {
+        return;
+      }
+      rows.forEach(function(row, idx) {
+        var tr = document.createElement("tr");
+        var distance = row.hit_distance !== undefined ? row.hit_distance : row.distance;
+        var ev = row.exit_velocity !== undefined ? row.exit_velocity : row.ExitSpeed;
+        var velo = row.pitch_velocity !== undefined ? row.pitch_velocity : row.RelSpeed;
+        var result = row.result || row.PlayResult || "";
+        var inning = row.inning || row.Inning || "";
+        var date = row.game_date || row.Date || "";
+        var cells = [
+          { text: idx + 1 },
+          { text: distance ? formatNumber(distance, 1) : "" },
+          { text: ev ? formatNumber(ev, 1) : "" },
+          { text: velo ? formatNumber(velo, 1) : "" },
+          { text: result || "-" },
+          { text: inning || "-" },
+          { text: formatDate(date) || "-" }
+        ];
+        cells.forEach(function(c, i) {
+          var td = document.createElement("td");
+          td.textContent = c.text;
+          if (i === 1 || i === 2 || i === 3) td.className = "col-r";
+          if (i >= 4) td.className = "col-center";
+          tr.appendChild(td);
+        });
+        playerTableBody.appendChild(tr);
+      });
+    }
+
+    async function loadTeams() {
+      try {
+        var url = API_BASE + "/api/bb/teams";
+        var data = await fetchJson(url);
+        var rows = getRows(data);
+        rows.forEach(function(row) {
+          if (!row.team) return;
+          var opt = document.createElement("option");
+          opt.value = row.team;
+          opt.textContent = row.team;
+          teamSelect.appendChild(opt);
+        });
+      } catch (err) {
+        console.error("loadTeams error:", err);
+      }
+    }
+
+    async function searchPlayersFragment(query) {
+      var q = query.trim();
+      if (q.length < 3) {
+        playerAutocomplete.style.display = "none";
+        playerAutocomplete.innerHTML = "";
+        return;
+      }
+      try {
+        var url = API_BASE + "/api/bb/search_players" + encodeQuery({ q: q });
+        var data = await fetchJson(url);
+        var rows = getRows(data);
+        if (!rows.length) {
+          playerAutocomplete.style.display = "none";
+          playerAutocomplete.innerHTML = "";
+          return;
+        }
+        playerAutocomplete.innerHTML = "";
+        rows.forEach(function(p) {
+          var item = document.createElement("div");
+          item.className = "autocomplete-item";
+          var left = document.createElement("div");
+          left.textContent = p.player || p.batter_name || "";
+          var right = document.createElement("div");
+          right.textContent = p.team || "";
+          right.style.opacity = "0.7";
+          item.appendChild(left);
+          item.appendChild(right);
+          item.addEventListener("click", function() {
+            var name = p.player || p.batter_name || "";
+            selectedPlayerName = name;
+            playerInput.value = name;
+            playerAutocomplete.style.display = "none";
+            playerAutocomplete.innerHTML = "";
+            playerFocusSubtitle.textContent = "Farthest batted balls for " + name + ".";
+            updateSnapshot();
+            refreshPlayerTable();
+          });
+          playerAutocomplete.appendChild(item);
+        });
+        playerAutocomplete.style.display = "block";
+      } catch (err) {
+        console.error("searchPlayersFragment error:", err);
+        playerAutocomplete.style.display = "none";
+        playerAutocomplete.innerHTML = "";
+      }
+    }
+
+    async function fetchSingleHitRecords() {
+      var params = {
+        limit: limitInput.value || 50
+      };
+      if (resultSelect.value && resultSelect.value !== "all_hits") {
+        params.result_type = resultSelect.value;
+      }
+      if (teamSelect.value) {
+        params.team = teamSelect.value;
+      }
+      var url = API_BASE + "/api/bb/records" + encodeQuery(params);
+      statusText.textContent = "Loading single-hit records...";
+      var data = await fetchJson(url);
+      var rows = getRows(data, "records");
+      renderMainTable(rows);
+      statusText.textContent = "Loaded " + rows.length + " rows.";
+    }
+
+    async function fetchPlayerAverages(allHits) {
+      var params = {};
+      if (resultSelect.value && resultSelect.value !== "all_hits") {
+        params.result_type = resultSelect.value;
+      }
+      if (teamSelect.value) {
+        params.team = teamSelect.value;
+      }
+      if (selectedPlayerName) {
+        params.batter = selectedPlayerName;
+      }
+      if (allHits) {
+        params.mode = "all";
+      } else {
+        params.mode = "top";
+        params.top_n = limitInput.value || 50;
+      }
+      params.min_balls = 5;
+      var url = API_BASE + "/api/bb/player_averages" + encodeQuery(params);
+      statusText.textContent = "Loading player average distances...";
+      var data = await fetchJson(url);
+      var rows = getRows(data, "averages");
+      rows.sort(function(a, b) {
+        var av = parseFloat(a.avg_distance || 0);
+        var bv = parseFloat(b.avg_distance || 0);
+        return bv - av;
+      });
+      var mapped = rows.map(function(r) {
+        return {
+          batter_name: r.batter_name,
+          team: r.team,
+          hit_distance: r.avg_distance,
+          exit_velocity: null,
+          pitch_velocity: null,
+          result: "Avg distance (" + (allHits ? "all" : "top") + ")",
+          inning: "",
+          game_date: ""
+        };
+      });
+      renderMainTable(mapped);
+      statusText.textContent = "Loaded " + rows.length + " players.";
+    }
+
+    async function fetchTeamHrAverages() {
+      var params = {
+        min_hr: 3
+      };
+      var url = API_BASE + "/api/bb/team_hr_averages" + encodeQuery(params);
+      statusText.textContent = "Loading team HR averages...";
+      var data = await fetchJson(url);
+      var rows = getRows(data, "teams");
+      rows.sort(function(a, b) {
+        var av = parseFloat(a.avg_distance || 0);
+        var bv = parseFloat(b.avg_distance || 0);
+        return bv - av;
+      });
+      var mapped = rows.map(function(r) {
+        return {
+          batter_name: r.team,
+          team: r.team,
+          hit_distance: r.avg_distance,
+          exit_velocity: null,
+          pitch_velocity: null,
+          result: "Team HR avg (" + r.hr_count + " HR)",
+          inning: "",
+          game_date: ""
+        };
+      });
+      renderMainTable(mapped);
+      statusText.textContent = "Loaded " + rows.length + " teams.";
+    }
+
+    async function refreshMainTable() {
+      try {
+        if (currentMode === "single_hit") {
+          await fetchSingleHitRecords();
+        } else if (currentMode === "player_avg_all") {
+          await fetchPlayerAverages(true);
+        } else if (currentMode === "player_avg_top") {
+          await fetchPlayerAverages(false);
+        } else if (currentMode === "team_hr_avg") {
+          await fetchTeamHrAverages();
+        }
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Error loading data.";
+      }
+    }
+
+    async function refreshPlayerTable() {
+      if (!selectedPlayerName) {
+        playerTableBody.innerHTML = "";
+        return;
+      }
+      try {
+        var params = {
+          limit: 50
+        };
+        if (resultSelect.value && resultSelect.value !== "all_hits") {
+          params.result_type = resultSelect.value;
+        }
+        if (teamSelect.value) {
+          params.team = teamSelect.value;
+        }
+        params.batter = selectedPlayerName;
+        var url = API_BASE + "/api/bb/records" + encodeQuery(params);
+        var data = await fetchJson(url);
+        var rows = getRows(data, "records");
+        renderPlayerTable(rows);
+      } catch (err) {
+        console.error(err);
+        renderPlayerTable([]);
+      }
+    }
+
+    function handleApply() {
+      updateSnapshot();
+      updateModeBadge();
+      refreshMainTable();
+      refreshPlayerTable();
+    }
+
+    function handleClearPlayer() {
+      selectedPlayerName = "";
+      playerInput.value = "";
+      playerAutocomplete.style.display = "none";
+      playerAutocomplete.innerHTML = "";
+      playerFocusSubtitle.textContent = "Select a player to see their farthest batted balls.";
+      updateSnapshot();
+      refreshMainTable();
+      playerTableBody.innerHTML = "";
+    }
+
+    modeChips.forEach(function(chip) {
+      chip.addEventListener("click", function() {
+        modeChips.forEach(function(c) {
+          c.classList.remove("active");
+        });
+        chip.classList.add("active");
+        currentMode = chip.getAttribute("data-mode");
+        updateModeBadge();
+        handleApply();
+      });
+    });
+
+    playerInput.addEventListener("input", function(e) {
+      var value = e.target.value || "";
+      selectedPlayerName = "";
+      if (playerSearchTimeout) {
+        clearTimeout(playerSearchTimeout);
+      }
+      playerSearchTimeout = setTimeout(function() {
+        searchPlayersFragment(value);
+      }, 220);
+    });
+
+    document.addEventListener("click", function(e) {
+      if (!playerAutocomplete.contains(e.target) && e.target !== playerInput) {
+        playerAutocomplete.style.display = "none";
+      }
+    });
+
+    applyBtn.addEventListener("click", function() {
+      handleApply();
+    });
+
+    clearPlayerBtn.addEventListener("click", function() {
+      handleClearPlayer();
+    });
+
+    window.addEventListener("load", function() {
+      loadTeams();
+      updateSnapshot();
+      updateModeBadge();
+      refreshMainTable();
+    });
+  </script>
+</body>
+</html>

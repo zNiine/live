@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prospect League</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header + nav */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #151a2f;
+      border: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #9da3c6;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: #4fd1c5;
+      border-color: #4fd1c5;
+      color: #050814;
+    }
+
+    .search-container {
+      position: relative;
+      min-width: 220px;
+    }
+
+    #player-search {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #252a40;
+      background: #151a2f;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+    }
+
+    #player-search::placeholder {
+      color: #6f7390;
+    }
+
+    .search-results {
+      position: absolute;
+      top: 110%;
+      left: 0;
+      right: 0;
+      background: #151a2f;
+      border: 1px solid #252a40;
+      border-radius: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: none;
+      z-index: 50;
+    }
+
+    .search-result-item {
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-result-item:hover {
+      background: #1f243b;
+    }
+
+    .search-player-name {
+      color: #f5f5f5;
+    }
+
+    .search-player-team {
+      font-size: 0.75rem;
+      color: #9da3c6;
+      margin-left: 8px;
+    }
+
+    .search-no-results {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      color: #9da3c6;
+    }
+
+    /* Season select */
+    .season-select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #252a40;
+      background: #151a2f;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+      min-width: 160px;
+    }
+
+    .season-select:focus {
+      outline: none;
+      border-color: #4fd1c5;
+    }
+
+    /* Layout + cards */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #151a2f;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid #252a40;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #9da3c6;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .card-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr;
+      gap: 20px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: #a0a4b8;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid #252a40;
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9da3c6;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #14182a;
+    }
+
+    tbody tr:hover {
+      background: #1f243b;
+    }
+
+    .team-name {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .win-pct {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .leader-card {
+      background: #151a2f;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #252a40;
+    }
+
+    .leader-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .leader-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #9da3c6;
+      letter-spacing: 0.08em;
+    }
+
+    .leader-card-subtitle {
+      font-size: 0.75rem;
+      color: #6f7390;
+    }
+
+    a.player-link {
+      color: #4fd1c5;
+      text-decoration: none;
+    }
+
+    a.player-link:hover {
+      text-decoration: underline;
+    }
+
+    .badge-team {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #222742;
+      color: #d0d4f5;
+      margin-left: 4px;
+    }
+
+    .small {
+      font-size: 0.7rem;
+      color: #9da3c6;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #f56565;
+      font-size: 0.9rem;
+    }
+
+    .loading {
+      margin-top: 10px;
+      color: #9da3c6;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #9da3c6;
+      text-align: center;
+    }
+
+    footer a {
+      color: #4fd1c5;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header + nav -->
+    <div class="header-row">
+      <h1>Prospect League</h1>
+      <div class="nav-right">
+        <div class="nav-tabs">
+    <a class="nav-tab active" href="index.html">Home</a>
+    <a class="nav-tab" href="records.html">Player Records</a>
+    <a class="nav-tab" href="teams.html">Team Records</a>
+    <a class="nav-tab" href="versus.html">Versus</a>
+    <a class="nav-tab" href="games.html">Game Log</a>
+</div>
+        <!-- Season selector -->
+        <div>
+          <select id="season-select" class="season-select">
+            <option value="">All seasons</option>
+          </select>
+        </div>
+
+        <div class="search-container">
+          <input
+            id="player-search"
+            type="text"
+            placeholder="Search players (min 5 chars)…"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top stat cards -->
+    <div class="cards-row" id="top-cards">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="layout">
+      <!-- Left: Team records -->
+      <section id="team-section">
+        <h2 class="section-title">Team Records</h2>
+        <p class="section-subtitle">All teams · sorted by win percentage.</p>
+        <div class="card">
+          <div style="max-height: 420px; overflow: auto;">
+            <table id="team-records-table">
+              <thead>
+                <tr>
+                  <th>Team</th>
+                  <th>W</th>
+                  <th>L</th>
+                  <th>Win%</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="team-records-status" class="loading">Loading team records…</div>
+      </section>
+
+      <section id="player-section" class="">
+        <h2 class="section-title">League Leaders</h2>
+        <p class="section-subtitle">Career or season totals, depending on filter.</p>
+        <div class="leaders-grid" id="leaders-grid">
+        </div>
+        <div id="leaders-status" class="loading">Loading leaders…</div>
+      </section>
+    </div>
+
+    <footer>
+    </footer>
+  </div>
+
+  <script>
+var API_BASE = "https://prospect.turinglytics.com";
+let currentSeason = "regular_only"; // "" means all seasons / career
+
+function setupTabs() {
+  const tabs = document.querySelectorAll(".nav-tab");
+  const teamSection = document.getElementById("team-section");
+  const playerSection = document.getElementById("player-section");
+
+  function setActive(targetId) {
+    tabs.forEach((t) => {
+      t.classList.toggle("active", t.dataset.target === targetId);
+    });
+
+    teamSection.classList.remove("hidden");
+    playerSection.classList.remove("hidden");
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setActive(tab.dataset.target);
+    });
+  });
+
+  setActive("team-section");
+}
+
+function setupSearch() {
+  const input = document.getElementById("player-search");
+  const resultsBox = document.getElementById("search-results");
+  let searchTimeout = null;
+
+  function hideResults() {
+    resultsBox.style.display = "none";
+    resultsBox.innerHTML = "";
+  }
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim();
+    clearTimeout(searchTimeout);
+
+    if (q.length < 2) {
+      hideResults();
+      return;
+    }
+
+    searchTimeout = setTimeout(async () => {
+      try {
+        const [playersResp, teamsResp] = await Promise.all([
+          fetch(`${API_BASE}/api/search_players?q=${encodeURIComponent(q)}`, {
+            headers: { "ngrok-skip-browser-warning": "1" },
+          }),
+          fetch(`${API_BASE}/api/search_teams?q=${encodeURIComponent(q)}`, {
+            headers: { "ngrok-skip-browser-warning": "1" },
+          }),
+        ]);
+        const players = playersResp.ok ? await playersResp.json() : [];
+        const teams = teamsResp.ok ? await teamsResp.json() : [];
+        resultsBox.innerHTML = "";
+
+        if (!players.length && !teams.length) {
+          resultsBox.innerHTML =
+            '<div class="search-no-results">No matches found.</div>';
+          resultsBox.style.display = "block";
+          return;
+        }
+
+        teams.forEach((teamName) => {
+          const div = document.createElement("div");
+          div.className = "search-result-item search-result-team";
+          div.innerHTML = `
+            <span class="search-player-name">${teamName}</span>
+            <span class="search-player-team">Team</span>
+          `;
+          div.addEventListener("click", () => {
+            window.location.href = `teams.html?team=${encodeURIComponent(teamName)}`;
+          });
+          resultsBox.appendChild(div);
+        });
+
+        players.forEach((p) => {
+          const div = document.createElement("div");
+          div.className = "search-result-item";
+          div.innerHTML = `
+            <span class="search-player-name">${p.player}</span>
+            <span class="search-player-team">${p.team || ""}</span>
+          `;
+          div.addEventListener("click", () => {
+            window.location.href = `player.html?player_id=${encodeURIComponent(
+              p.player_id
+            )}`;
+          });
+          resultsBox.appendChild(div);
+        });
+
+        resultsBox.style.display = "block";
+      } catch (err) {
+        console.error(err);
+        hideResults();
+      }
+    }, 300);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!resultsBox.contains(e.target) && e.target !== input) {
+      hideResults();
+    }
+  });
+}
+async function loadSeasons() {
+  const select = document.getElementById("season-select");
+  try {
+    const resp = await fetch(`${API_BASE}/api/seasons`, {
+      headers: {
+        "ngrok-skip-browser-warning": "1",
+      },
+    });
+    if (!resp.ok) {
+      throw new Error("HTTP " + resp.status);
+    }
+    const seasons = await resp.json();
+
+    select.innerHTML = "";
+
+    const regularOption = document.createElement("option");
+    regularOption.value = "regular_only";
+    regularOption.textContent = "All Regular Seasons (no World/Playoffs)";
+    select.appendChild(regularOption);
+
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "All Seasons + Postseason";
+    select.appendChild(allOption);
+
+    seasons.forEach((s) => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      select.appendChild(opt);
+    });
+
+    select.value = currentSeason;
+
+    select.addEventListener("change", () => {
+      currentSeason = select.value || "";
+      loadHomeData(currentSeason);
+    });
+  } catch (err) {
+    console.error("Failed to load seasons", err);
+  }
+}
+
+async function loadHomeData(season = "") {
+  const topCards = document.getElementById("top-cards");
+  const teamTableBody = document.querySelector("#team-records-table tbody");
+  const teamStatus = document.getElementById("team-records-status");
+  const leadersGrid = document.getElementById("leaders-grid");
+  const leadersStatus = document.getElementById("leaders-status");
+
+  try {
+    let url = `${API_BASE}/api/home`;
+    if (season) {
+      url += `?season=${encodeURIComponent(season)}`;
+    }
+
+    const response = await fetch(url, {
+      headers: {
+        "ngrok-skip-browser-warning": "1",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+    const data = await response.json();
+
+    const totals = data.totals || {};
+    topCards.innerHTML = "";
+
+    const cards = [
+      { label: "Total Games", value: totals.total_games ?? 0 },
+      { label: "Total Runs", value: totals.total_runs ?? 0 },
+      { label: "Total Home Runs", value: totals.total_home_runs ?? 0 },
+      { label: "Total Strikeouts", value: totals.total_strikeouts ?? 0 },
+    ];
+
+    cards.forEach((c) => {
+      const cardEl = document.createElement("div");
+      cardEl.className = "card";
+      cardEl.innerHTML = `
+        <div class="card-title">${c.label}</div>
+        <div class="card-value">${c.value}</div>
+      `;
+      topCards.appendChild(cardEl);
+    });
+
+    teamTableBody.innerHTML = "";
+    const teams = data.team_records || [];
+    teams.forEach((t) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="team-name">${t.team}</td>
+        <td>${t.wins}</td>
+        <td>${t.losses}</td>
+        <td class="win-pct">${Number(t.win_pct || 0).toFixed(3)}</td>
+      `;
+      teamTableBody.appendChild(tr);
+    });
+    teamStatus.textContent = teams.length ? "" : "No team data available.";
+
+    leadersGrid.innerHTML = "";
+    const leaders = data.leaders || {};
+
+    const subtitle = season
+      ? `Top 10 in ${season}`
+      : "Top 10 all-time";
+
+    function buildLeaderCard(title, subtitleText, rows, statKey, statLabel) {
+      const card = document.createElement("div");
+      card.className = "leader-card";
+      card.innerHTML = `
+        <div class="leader-card-header">
+          <div class="leader-card-title">${title}</div>
+          <div class="leader-card-subtitle">${subtitleText}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>${statLabel}</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      `;
+      const tbody = card.querySelector("tbody");
+      (rows || []).forEach((p, idx) => {
+        const tr = document.createElement("tr");
+        const val = p[statKey] ?? 0;
+        const playerLink = `player.html?player_id=${encodeURIComponent(
+          p.player_id
+        )}`;
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>
+            <a class="player-link" href="${playerLink}">
+              ${p.player}
+            </a>
+            <span class="badge-team">${p.team}</span>
+          </td>
+          <td>${val}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      return card;
+    }
+
+    leadersGrid.appendChild(
+      buildLeaderCard(
+        "Hits",
+        subtitle,
+        leaders.hits,
+        "hits",
+        "H"
+      )
+    );
+    leadersGrid.appendChild(
+      buildLeaderCard(
+        "Home Runs",
+        subtitle,
+        leaders.home_runs,
+        "home_runs",
+        "HR"
+      )
+    );
+    leadersGrid.appendChild(
+      buildLeaderCard(
+        "Strikeouts (Batting)",
+        subtitle,
+        leaders.strikeouts_batting,
+        "strikeouts",
+        "SO"
+      )
+    );
+    leadersGrid.appendChild(
+      buildLeaderCard(
+        "Strikeouts (Pitching)",
+        subtitle,
+        leaders.strikeouts_pitching,
+        "strikeouts",
+        "SO"
+      )
+    );
+
+    leadersStatus.textContent = "";
+  } catch (err) {
+    console.error(err);
+    const msg = "Error loading data from backend.";
+    teamStatus.textContent = msg;
+    leadersStatus.textContent = msg;
+    teamStatus.classList.add("error");
+    leadersStatus.classList.add("error");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupTabs();
+  setupSearch();
+  loadSeasons();
+  loadHomeData(currentSeason);
+});
+  </script>
+</body>
+</html>

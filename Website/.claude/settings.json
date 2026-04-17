@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile app.py)",
+      "Bash(sqlite3 \"c:/Users/idkco/Documents/TuringLytics/ALPB/Website/pitch.db\" \".tables\")",
+      "Bash(sqlite3 \"c:/Users/idkco/Documents/TuringLytics/ALPB/Website/pitch.db\" \"SELECT count\\(*\\) FROM sqlite_master WHERE type='table'\")",
+      "Bash(python3 -c ' *)",
+      "Bash(python -c ' *)",
+      "Bash(grep -v \"^DEBUG\\\\|^INFO\\\\|^\\\\s*$\")",
+      "Read(//c/Users/idkco/Documents/TuringLytics/ALPB/**)",
+      "Bash(node --check \"c:\\\\Users\\\\idkco\\\\Documents\\\\TuringLytics\\\\ALPB\\\\Website\\\\live.html\")",
+      "Bash(scp \"c:\\\\Users\\\\idkco\\\\Documents\\\\TuringLytics\\\\ALPB\\\\Website\\\\live.html\" root@72.61.11.67:/var/www/alpb/live.html)",
+      "Bash(ssh root@72.61.11.67 \"cat /etc/systemd/system/alpb*.service 2>/dev/null || cat /etc/systemd/system/flask*.service 2>/dev/null || systemctl list-units --type=service | grep -i 'alpb\\\\|flask\\\\|gunicorn\\\\|python'\")"
+    ]
+  }
+}

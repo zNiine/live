@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ALPB Game Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .muted {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #2c3250;
+      background: #080c18;
+      color: #f5f5f5;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #020617;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(94, 234, 212, 0.18), transparent 55%),
+                  #020617;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .table-wrapper {
+      max-height: 480px;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 118, 110, 0.25), transparent 60%),
+                  #020617;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    tbody tr:hover {
+      background: rgba(34, 197, 94, 0.08);
+      cursor: pointer;
+    }
+
+    #statusMessage {
+      min-height: 1.2em;
+    }
+
+    .error {
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header-row">
+      <div>
+        <a href="index.html"><h1>ALPB</h1></a>
+        <div class="muted">
+          Pick a date to see every ALPB game played that day and each team's record entering the game.
+        </div>
+      </div>
+      <div class="controls">
+        <input id="dateInput" type="date" class="date-input" />
+        <button id="loadBtn" class="btn">Load Games</button>
+      </div>
+    </header>
+
+    <div id="statusMessage" class="muted"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Games on Selected Date</div>
+        <div id="gamesDateLabel" class="card-subtitle"></div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Away (Record)</th>
+              <th></th>
+              <th>Home (Record)</th>
+              <th>Score</th>
+              <th>Info</th>
+            </tr>
+          </thead>
+          <tbody id="gamesBody">
+          </tbody>
+        </table>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:0.78rem;">
+        Click any row to open more details. <strong>Info:</strong> <code>Savant</code> = Baseball Savant game feed, <code>TXT</code> = local gamelog file, <code>X</code> = no extra info (yet).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = "https://alpb.turinglytics.com";
+
+    var GAMELOG_BASE = "/gamelogs";
+
+    var SAVANT_BASE = "https://baseballsavant.mlb.com/gamefeed?gamePk=";
+
+    function setStatus(msg, isError) {
+      var el = document.getElementById("statusMessage");
+      if (!el) return;
+      el.textContent = msg || "";
+      if (!msg) {
+        el.className = "muted";
+      } else {
+        el.className = isError ? "muted error" : "muted";
+      }
+    }
+
+    function formatScore(g) {
+      if (g.away_score == null || g.home_score == null) return "";
+      return g.away_score + " - " + g.home_score;
+    }
+
+
+    function seasonLabelToFolder(seasonlabel) {
+  var s = (seasonlabel || "").trim();
+  if (!s) return "";
+
+  if (s.startsWith("ALPB-")) {
+    var m = s.match(/(\d{4})$/);
+    var year = m ? m[1] : "";
+
+    if (!year) {
+      s = s.replace("- ", "-_");
+      return s.replace(/ /g, "_");
+    }
+
+    if (year === "2010" || year === "2011") {
+      return "ALPB_-_" + year;
+    } else {
+      return "ALPB-_" + year;
+    }
+  }
+
+  if (s.startsWith("Playoffs")) {
+    return s.replace(/ /g, "_");
+  }
+
+  if (s.startsWith("All Star Game")) {
+    return s.replace(/ /g, "_");
+  }
+
+  s = s.replace("- ", "-_");
+  s = s.replace(/ /g, "_");
+  return s;
+}
+
+    function buildTxtUrl(game) {
+      var folder = seasonLabelToFolder(game.seasonlabel);
+      if (!folder) return null;
+
+      var base = GAMELOG_BASE || "/";
+      if (!base.endsWith("/")) base += "/";
+
+      return base + folder + "/gamelog_" + game.gameid + ".txt";
+    }
+
+    function setupGameInfoStatus(game, cell) {
+      if (!cell) return;
+
+      if (game.gamepk) {
+        cell.textContent = "Savant";
+        cell.title = "View this game on Baseball Savant";
+        game._infoSource = "savant";
+        return;
+      }
+
+      var url = buildTxtUrl(game);
+      if (!url) {
+        cell.textContent = "X";
+        cell.title = "No additional info available yet";
+        game._infoSource = "none";
+        return;
+      }
+
+      cell.textContent = "...";
+      cell.title = "Checking for local gamelog file...";
+      game._infoSource = "checking";
+
+      fetch(url, { method: "HEAD" })
+        .then(function (resp) {
+          if (resp.ok) {
+            cell.textContent = "TXT";
+            cell.title = "Open local gamelog file";
+            game._infoSource = "txt";
+            game._txtUrl = url;
+          } else {
+            cell.textContent = "X";
+            cell.title = "No additional info available yet";
+            game._infoSource = "none";
+          }
+        })
+        .catch(function (err) {
+          console.warn("HEAD check failed for gamelog", url, err);
+          cell.textContent = "X";
+          cell.title = "No additional info available yet";
+          game._infoSource = "none";
+        });
+    }
+
+    function renderGamesTable(data) {
+      var tbody = document.getElementById("gamesBody");
+      var label = document.getElementById("gamesDateLabel");
+      if (!tbody || !label) return;
+
+      tbody.innerHTML = "";
+
+      var games = (data && data.games) || [];
+      label.textContent = data && data.date ? (data.date + " • " + (data.season || "all seasons")) : "";
+
+      if (!games.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="muted">No games found on this date.</td></tr>';
+        return;
+      }
+
+      games.forEach(function (g) {
+        var tr = document.createElement("tr");
+        tr.dataset.gameid = g.gameid;
+
+        var awayCellText = g.away;
+        if (g.away_record) {
+          awayCellText += " (" + g.away_record + ")";
+        }
+        var homeCellText = g.home;
+        if (g.home_record) {
+          homeCellText += " (" + g.home_record + ")";
+        }
+
+        tr.innerHTML = `
+          <td>${g.seasonlabel}</td>
+          <td>${awayCellText}</td>
+          <td>@</td>
+          <td>${homeCellText}</td>
+          <td>${formatScore(g)}</td>
+          <td class="info-cell">...</td>
+        `;
+
+        var infoCell = tr.querySelector(".info-cell");
+        setupGameInfoStatus(g, infoCell);
+
+        tr.addEventListener("click", function () {
+          openGameLog(g);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openGameLog(game) {
+      if (game.gamepk) {
+        var url = SAVANT_BASE + encodeURIComponent(game.gamepk);
+        window.open(url, "_blank");
+        return;
+      }
+
+      if (game._infoSource === "none") {
+        alert("No additional information available for this game yet.");
+        return;
+      }
+
+      var url = game._txtUrl || buildTxtUrl(game);
+      if (!url) {
+        alert("No additional information available for this game yet.");
+        return;
+      }
+
+      window.open(url, "_blank");
+    }
+
+    async function loadGamesForDate() {
+      var btn = document.getElementById("loadBtn");
+      var dateInput = document.getElementById("dateInput");
+
+      if (!dateInput || !dateInput.value) {
+        setStatus("Please select a date.", true);
+        return;
+      }
+
+      var dateVal = dateInput.value; // YYYY-MM-DD
+      if (btn) btn.disabled = true;
+      setStatus("Loading games...", false);
+
+      try {
+        var url = API_BASE + "/api/games_by_date?date=" + encodeURIComponent(dateVal);
+        var resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        var data = await resp.json();
+        renderGamesTable(data);
+        setStatus("", false);
+      } catch (err) {
+        console.error("Error loading games_by_date", err);
+        setStatus("Error loading games for this date.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var btn = document.getElementById("loadBtn");
+      var dateInput = document.getElementById("dateInput");
+
+      if (btn) {
+        btn.addEventListener("click", loadGamesForDate);
+      }
+      if (dateInput) {
+        dateInput.addEventListener("change", function () {
+          if (dateInput.value) {
+            loadGamesForDate();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

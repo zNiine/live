@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ALPB Park Factors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2338, #050811);
+      color: #f5f5f5;
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .title-row h1 {
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .title-row span {
+      opacity: 0.75;
+      font-size: 13px;
+    }
+    .card {
+      background: rgba(10, 15, 30, 0.96);
+      border-radius: 14px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) {
+      .filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .filter-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+    }
+    select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 13, 26, 0.96);
+      color: #f5f5f5;
+      padding: 7px 9px;
+      font-size: 13px;
+      outline: none;
+    }
+    select:focus {
+      border-color: #37e3ff;
+      box-shadow: 0 0 0 1px rgba(55, 227, 255, 0.5);
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #37e3ff, #3f88ff);
+      color: #050811;
+      font-weight: 600;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #f5f5f5;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      opacity: 0.82;
+    }
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .section-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 18px 0 4px;
+      opacity: 0.88;
+    }
+    .section-subtitle {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    thead {
+      background: radial-gradient(circle at top, rgba(64, 87, 255, 0.42), rgba(4, 8, 20, 0.96));
+    }
+    th, td {
+      padding: 7px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.85;
+      cursor: pointer;
+      user-select: none;
+    }
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.015);
+    }
+    tbody tr:hover {
+      background: rgba(55, 227, 255, 0.12);
+    }
+    .col-r {
+      text-align: right;
+    }
+    .notes {
+      margin-top: 16px;
+      font-size: 12px;
+      opacity: 0.78;
+      line-height: 1.5;
+    }
+    .notes strong {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title-row">
+      <a href="index.html"><h1>ALPB Park Factors</h1></a>
+      <span>Park Factors  (100 = league average)</span>
+    </div>
+
+    <div class="card">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <div class="filter-label">Metric</div>
+          <select id="metric-select">
+            <option value="HR" selected>Home Runs</option>
+            <option value="3B">Triples</option>
+            <option value="2B">Doubles</option>
+            <option value="1B">Singles</option>
+
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Batter Hand</div>
+          <select id="hand-select">
+            <option value="all">All</option>
+            <option value="L">Left-handed</option>
+            <option value="R">Right-handed</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Pitcher Hand</div>
+          <select id="pitcher-select">
+            <option value="all">All</option>
+            <option value="L">LHP only</option>
+            <option value="R">RHP only</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Month</div>
+          <select id="month-select">
+            <option value="all">All months</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="apply-btn" class="btn-primary">Apply Filters</button>
+        <button id="reset-btn" class="btn-secondary">Reset</button>
+      </div>
+
+      <div class="status-row">
+        <span id="status-text">Ready.</span>
+        <span id="snapshot-text" class="status-badge">
+          HR • All months • All batter hands • All pitcher hands
+        </span>
+      </div>
+
+      <div class="section-title">Park Factor Table</div>
+      <div class="section-subtitle" id="subtitle-text">
+        100 = league-average HR rate for the selected batter / pitcher handedness and month window.
+      </div>
+
+      <table id="pf-table">
+        <thead>
+          <tr>
+            <th id="th-park" data-label="Park (Home)">Park (Home)</th>
+            <th id="th-pa-park" class="col-r" data-label="PA Park">PA Park</th>
+            <th id="th-hr" class="col-r" data-label="HR">HR</th>
+            <th id="th-3b" class="col-r" data-label="3B">3B</th>
+            <th id="th-2b" class="col-r" data-label="2B">2B</th>
+            <th id="th-1b" class="col-r" data-label="1B">1B</th>
+            <th id="th-h" class="col-r" data-label="H">H</th>
+            <th id="th-metric-pct-park" class="col-r" data-label="HR% Park">HR% Park</th>
+            <th id="th-metric-elsewhere-count" class="col-r" data-label="HR Elsewhere">HR Elsewhere</th>
+            <th id="th-metric-pct-elsewhere" class="col-r" data-label="HR% Elsewhere">HR% Elsewhere</th>
+            <th id="th-metric-index" class="col-r" data-label="HR Index">HR Index</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="notes">
+        <strong>How to read this:</strong><br>
+        • Each row is a park. Filters choose which PAs go into the calculation (e.g. only LHB vs RHP, only June).<br>
+        • The <strong>Metric</strong> dropdown selects which outcome is being measured (HR, 3B, 2B, 1B).<br>
+        • <strong>[Metric]% Park</strong> is (Metric / PA) in that stadium under the current filter.<br>
+        • <strong>[Metric]% Elsewhere</strong> is the same hitters' metric rate in all other parks under the same filters.<br>
+        • <strong>[Metric] Index</strong> = 100 × (Metric% Park / Metric% Elsewhere). 135 = 35% more of that outcome than expected; 80 = 20% fewer.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = "https://alpb.turinglytics.com";
+
+    var metricSelect = document.getElementById("metric-select");
+    var handSelect = document.getElementById("hand-select");
+    var pitcherSelect = document.getElementById("pitcher-select");
+    var monthSelect = document.getElementById("month-select");
+    var applyBtn = document.getElementById("apply-btn");
+    var resetBtn = document.getElementById("reset-btn");
+    var statusText = document.getElementById("status-text");
+    var snapshotBadge = document.getElementById("snapshot-text");
+    var subtitleText = document.getElementById("subtitle-text");
+    var tableBody = document.querySelector("#pf-table tbody");
+
+    var thPark = document.getElementById("th-park");
+    var thPaPark = document.getElementById("th-pa-park");
+    var thHr = document.getElementById("th-hr");
+    var th3b = document.getElementById("th-3b");
+    var th2b = document.getElementById("th-2b");
+    var th1b = document.getElementById("th-1b");
+    var thH = document.getElementById("th-h");
+
+    var thMetricPctPark = document.getElementById("th-metric-pct-park");
+    var thMetricElsewhereCount = document.getElementById("th-metric-elsewhere-count");
+    var thMetricPctElsewhere = document.getElementById("th-metric-pct-elsewhere");
+    var thMetricIndex = document.getElementById("th-metric-index");
+
+    var currentRows = []; 
+    var sortState = { key: "metric_index", dir: "desc" };
+
+    function encodeQuery(params) {
+      var esc = encodeURIComponent;
+      var pairs = [];
+      for (var key in params) {
+        if (params[key] !== undefined && params[key] !== null && params[key] !== "") {
+          pairs.push(esc(key) + "=" + esc(params[key]));
+        }
+      }
+      if (!pairs.length) return "";
+      return "?" + pairs.join("&");
+    }
+
+    async function fetchJson(url) {
+      var resp = await fetch(url, { headers: { "ngrok-skip-browser-warning": "1" } });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    }
+
+    function formatPct(x) {
+      if (x === null || x === undefined) return "";
+      var n = Number(x);
+      if (isNaN(n)) return "";
+      return (n * 100).toFixed(1) + "%";
+    }
+
+    function formatIndex(x) {
+      if (x === null || x === undefined) return "";
+      var n = Number(x);
+      if (isNaN(n)) return "";
+      return n.toFixed(1);
+    }
+
+    function metricLabelShort(metric) {
+      if (metric === "SO") return "K";
+      return metric;
+    }
+
+    function metricFullName(metric) {
+      switch (metric) {
+        case "HR": return "home run";
+        case "3B": return "triple";
+        case "2B": return "double";
+        case "1B": return "single";
+       
+        default: return "metric";
+      }
+    }
+
+    function updateHeadersForMetric() {
+      var metric = metricSelect.value;
+      var short = metricLabelShort(metric);
+
+      thMetricPctPark.dataset.label = short + "% Park";
+      thMetricElsewhereCount.dataset.label = short + " Elsewhere";
+      thMetricPctElsewhere.dataset.label = short + "% Elsewhere";
+      thMetricIndex.dataset.label = short + " Index";
+
+      subtitleText.textContent =
+        "100 = league-average " + metricFullName(metric) + " rate for the selected batter / pitcher handedness and month window.";
+
+      updateSortIndicators();
+    }
+
+    function updateSnapshot() {
+      var metric = metricSelect.value;
+      var metricShort = metricLabelShort(metric);
+
+      var hand = handSelect.value;
+      var pHand = pitcherSelect.value;
+      var month = monthSelect.value;
+
+      var parts = [];
+
+      parts.push(metricShort);
+
+      if (month === "all") parts.push("All months");
+      else parts.push("Month " + month);
+
+      if (hand === "all") parts.push("All batter hands");
+      else if (hand === "L") parts.push("LHB only");
+      else if (hand === "R") parts.push("RHB only");
+
+      if (pHand === "all") parts.push("All pitcher hands");
+      else if (pHand === "L") parts.push("vs LHP only");
+      else if (pHand === "R") parts.push("vs RHP only");
+
+      snapshotBadge.textContent = parts.join(" • ");
+    }
+
+    function getMetricCounts(row) {
+      var metric = metricSelect.value;
+      switch (metric) {
+        case "HR":
+          return { park: row.hr_park || 0, other: row.hr_other || 0 };
+        case "3B":
+          return { park: row.triple_park || 0, other: row.triple_other || 0 };
+        case "2B":
+          return { park: row.double_park || 0, other: row.double_other || 0 };
+        case "1B":
+          return { park: row.single_park || 0, other: row.single_other || 0 };
+        default:
+          return { park: 0, other: 0 };
+      }
+    }
+
+    function updateSortIndicators() {
+      var headers = [
+        thPark,
+        thPaPark,
+        thHr,
+        th3b,
+        th2b,
+        th1b,
+        thH,
+    
+        thMetricPctPark,
+        thMetricElsewhereCount,
+        thMetricPctElsewhere,
+        thMetricIndex
+      ];
+
+      headers.forEach(function(th) {
+        var label = th.dataset.label || th.textContent.replace(/[▲▼]\s*$/, "");
+        var key = th.dataset.sortKey;
+        if (key && key === sortState.key) {
+          var arrow = sortState.dir === "asc" ? " ▲" : " ▼";
+          th.textContent = label + arrow;
+        } else {
+          th.textContent = label;
+        }
+      });
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      if (!currentRows || !currentRows.length) {
+        var tr = document.createElement("tr");
+        var td = document.createElement("td");
+        td.colSpan = 13;
+        td.textContent = "No results found.";
+        td.style.textAlign = "center";
+        tr.appendChild(td);
+        tableBody.appendChild(tr);
+        return;
+      }
+
+      var rows = currentRows.map(function (r) {
+        var paPark = Number(r.pa_park || 0);
+        var paOther = Number(r.pa_other || 0);
+        var metricCounts = getMetricCounts(r);
+        var ratePark = (paPark > 0) ? (metricCounts.park / paPark) : 0;
+        var rateOther = (paOther > 0) ? (metricCounts.other / paOther) : 0;
+        var index = (rateOther > 0) ? 100.0 * (ratePark / rateOther) : 100.0;
+
+        return Object.assign({}, r, {
+          _paPark: paPark,
+          _paOther: paOther,
+          _metricPark: metricCounts.park,
+          _metricOther: metricCounts.other,
+          _ratePark: ratePark,
+          _rateOther: rateOther,
+          _index: index
+        });
+      });
+
+      rows.sort(function (a, b) {
+        var dir = sortState.dir === "asc" ? 1 : -1;
+        var av, bv;
+
+        switch (sortState.key) {
+          case "park":
+            av = (a.team || "");
+            bv = (b.team || "");
+            return dir * av.localeCompare(bv);
+
+          case "pa_park":
+            return dir * (a._paPark - b._paPark);
+
+          case "hr":
+            return dir * ((a.hr_park || 0) - (b.hr_park || 0));
+
+          case "triple":
+            return dir * ((a.triple_park || 0) - (b.triple_park || 0));
+
+          case "double":
+            return dir * ((a.double_park || 0) - (b.double_park || 0));
+
+          case "single":
+            return dir * ((a.single_park || 0) - (b.single_park || 0));
+
+          case "hits":
+            return dir * ((a.hits_park || 0) - (b.hits_park || 0));
+
+          case "metric_rate_park":
+            return dir * (a._ratePark - b._ratePark);
+
+          case "metric_other":
+            return dir * (a._metricOther - b._metricOther);
+
+          case "metric_rate_other":
+            return dir * (a._rateOther - b._rateOther);
+
+          case "metric_index":
+          default:
+            return dir * (a._index - b._index);
+        }
+      });
+
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+
+        function addCell(text, cls) {
+          var td = document.createElement("td");
+          td.textContent = text;
+          if (cls) td.className = cls;
+          tr.appendChild(td);
+        }
+
+        addCell(r.team || "");
+        addCell(r.pa_park, "col-r");
+        addCell(r.hr_park, "col-r");
+        addCell(r.triple_park, "col-r");
+        addCell(r.double_park, "col-r");
+        addCell(r.single_park, "col-r");
+        addCell(r.hits_park, "col-r");
+        addCell(formatPct(r._ratePark), "col-r");
+        addCell(r._metricOther, "col-r");
+        addCell(formatPct(r._rateOther), "col-r");
+        addCell(formatIndex(r._index), "col-r");
+
+        tableBody.appendChild(tr);
+      });
+    }
+
+    async function loadParkFactors() {
+      try {
+        statusText.textContent = "Loading park factors...";
+        var params = {};
+        var hand = handSelect.value;
+        var pHand = pitcherSelect.value;
+        var month = monthSelect.value;
+
+        if (hand !== "all") params.batter_side = hand;
+        if (pHand !== "all") params.pitcher_side = pHand;
+        if (month !== "all") params.month = month;
+
+        var url = API_BASE + "/api/parkfactors" + encodeQuery(params);
+        var data = await fetchJson(url);
+        currentRows = data || [];
+        renderTable();
+        statusText.textContent = "Loaded " + currentRows.length + " parks.";
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Error loading data.";
+        currentRows = [];
+        renderTable();
+      }
+    }
+
+    function setSort(key) {
+      if (sortState.key === key) {
+        sortState.dir = (sortState.dir === "asc") ? "desc" : "asc";
+      } else {
+        sortState.key = key;
+        sortState.dir = (key === "park") ? "asc" : "desc";
+      }
+      updateSortIndicators();
+      renderTable();
+    }
+
+    function attachSortHandlers() {
+      thPark.dataset.sortKey = "park";
+      thPaPark.dataset.sortKey = "pa_park";
+      thHr.dataset.sortKey = "hr";
+      th3b.dataset.sortKey = "triple";
+      th2b.dataset.sortKey = "double";
+      th1b.dataset.sortKey = "single";
+      thH.dataset.sortKey = "hits";
+ 
+      thMetricPctPark.dataset.sortKey = "metric_rate_park";
+      thMetricElsewhereCount.dataset.sortKey = "metric_other";
+      thMetricPctElsewhere.dataset.sortKey = "metric_rate_other";
+      thMetricIndex.dataset.sortKey = "metric_index";
+
+      thPark.addEventListener("click", function () { setSort("park"); });
+      thPaPark.addEventListener("click", function () { setSort("pa_park"); });
+      thHr.addEventListener("click", function () { setSort("hr"); });
+      th3b.addEventListener("click", function () { setSort("triple"); });
+      th2b.addEventListener("click", function () { setSort("double"); });
+      th1b.addEventListener("click", function () { setSort("single"); });
+      thH.addEventListener("click", function () { setSort("hits"); });
+
+      thMetricPctPark.addEventListener("click", function () { setSort("metric_rate_park"); });
+      thMetricElsewhereCount.addEventListener("click", function () { setSort("metric_other"); });
+      thMetricPctElsewhere.addEventListener("click", function () { setSort("metric_rate_other"); });
+      thMetricIndex.addEventListener("click", function () { setSort("metric_index"); });
+    }
+
+    function handleApply() {
+      updateHeadersForMetric();
+      updateSnapshot();
+      loadParkFactors();
+    }
+
+    function handleReset() {
+      metricSelect.value = "HR";
+      handSelect.value = "all";
+      pitcherSelect.value = "all";
+      monthSelect.value = "all";
+      sortState = { key: "metric_index", dir: "desc" };
+      updateHeadersForMetric();
+      updateSnapshot();
+      loadParkFactors();
+    }
+
+    metricSelect.addEventListener("change", function () {
+      updateHeadersForMetric();
+      updateSnapshot();
+      renderTable();
+    });
+
+    applyBtn.addEventListener("click", handleApply);
+    resetBtn.addEventListener("click", handleReset);
+
+    window.addEventListener("load", function () {
+      attachSortHandlers();
+      updateHeadersForMetric();
+      updateSnapshot();
+      updateSortIndicators();
+      loadParkFactors();
+    });
+  </script>
+</body>
+</html>

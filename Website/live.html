@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live TrackMan — ALPB</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;overflow-x:hidden}
+header{background:#1e293b;border-bottom:1px solid #334155;padding:.5rem 1rem;display:flex;align-items:center;gap:.6rem;position:sticky;top:0;z-index:200;flex-shrink:0;flex-wrap:wrap}
+.logo{font-size:1rem;font-weight:700;color:#38bdf8;white-space:nowrap}
+.hdr-sel{background:#0f172a;border:1px solid #475569;color:#e2e8f0;padding:.3rem .55rem;border-radius:6px;font-size:.8rem;cursor:pointer;min-width:0}
+.hdr-sel:focus{outline:none;border-color:#38bdf8}
+#venueSel{width:160px}
+#sessionSel{flex:1;max-width:380px;min-width:180px}
+.btn{background:#0ea5e9;color:#fff;border:none;padding:.33rem .8rem;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:500;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#0284c7}.btn.off{background:#475569}.btn.off:hover{background:#334155}
+.btn.danger{background:#ef4444}.btn.danger:hover{background:#dc2626}
+.pill{display:flex;align-items:center;gap:.35rem;background:#0f172a;border:1px solid #334155;border-radius:20px;padding:.2rem .55rem;font-size:.7rem;color:#64748b;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#334155;flex-shrink:0}
+.dot.live{background:#22c55e;animation:pulse 2s infinite}.dot.err{background:#ef4444}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.counter{font-size:.7rem;color:#64748b;white-space:nowrap}
+
+/* Layout */
+.layout{display:flex;height:calc(100vh - 44px);overflow:hidden}
+
+/* Sidebar */
+.sidebar{width:255px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;display:flex;flex-direction:column;overflow:hidden}
+.sidebar-hdr{padding:.55rem .7rem;border-bottom:1px solid #334155;font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center}
+.sidebar-list{flex:1;overflow-y:auto;padding:.3rem;scrollbar-width:thin;scrollbar-color:#334155 transparent}
+.sb-item{padding:.35rem .55rem;border-radius:5px;cursor:pointer;border-left:3px solid transparent;margin-bottom:2px;font-size:.72rem;transition:background .1s}
+.sb-item:hover{background:#0f172a80}
+.sb-item.active{background:#0f172a;border-left-color:#38bdf8!important}
+.sb-item.pitch{border-left-color:#38bdf830}.sb-item.hit{border-left-color:#fb923c30}.sb-item.sess{border-left-color:#22c55e30}
+.sb-main{display:flex;align-items:center;gap:.35rem;color:#cbd5e1;font-weight:500;overflow:hidden}
+.sb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sb-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-sub{color:#475569;font-size:.65rem;padding-left:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-sub2{color:#4ade8099;font-size:.65rem;padding-left:.95rem}
+
+/* Main */
+.main-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.tab-bar{display:flex;align-items:center;background:#1e293b;border-bottom:1px solid #334155;padding:0 .75rem;flex-shrink:0}
+.tab-btn{padding:.6rem .85rem;font-size:.8rem;font-weight:500;color:#64748b;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:color .12s;white-space:nowrap}
+.tab-btn:hover{color:#cbd5e1}.tab-btn.active{color:#38bdf8;border-bottom-color:#38bdf8}
+.live-btn{margin-left:auto;background:#22c55e;color:#000;border:none;padding:.28rem .65rem;border-radius:5px;cursor:pointer;font-size:.72rem;font-weight:700;display:none}
+.live-btn:hover{background:#16a34a}.live-btn.show{display:block}
+.tab-content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.tab-panel{display:none;flex:1;overflow-y:auto;padding:.85rem}
+.tab-panel.active{display:flex;flex-direction:column}
+
+/* Empty state */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:#334155;flex:1}
+.empty-icon{font-size:2.8rem;margin-bottom:.75rem}.empty h2{color:#475569;font-size:1rem;margin-bottom:.3rem}.empty p{font-size:.82rem}
+
+/* Now tab */
+.now-grid{display:flex;gap:.85rem;flex-wrap:wrap;align-items:flex-start}
+.anim-panel{background:#1e293b;border-radius:10px;padding:.75rem;flex-shrink:0}
+.anim-label{font-size:.62rem;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}
+.anim-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:flex-start}
+.info-panel{flex:1;min-width:240px;background:#1e293b;border-radius:10px;padding:.85rem 1rem}
+.now-pt{font-size:1.4rem;font-weight:700;margin-bottom:.12rem}
+.now-conf{font-size:.73rem;color:#94a3b8;margin-bottom:.75rem}
+.now-players{display:flex;flex-wrap:wrap;gap:.4rem .85rem;margin-bottom:.65rem;font-size:.78rem}
+.now-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:.38rem}
+.stat{background:#0f172a;border-radius:5px;padding:.28rem .45rem}
+.stat-l{font-size:.56rem;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.stat-v{font-size:.83rem;font-weight:600;color:#f1f5f9}
+.hit-section{border-top:1px solid #334155;margin-top:.7rem;padding-top:.65rem}
+
+/* Dong */
+.dong-panel{background:#1e293b;border-radius:10px;padding:.75rem 1rem;margin-top:.75rem}
+.dong-hdr{font-size:.75rem;font-weight:600;color:#f97316;margin-bottom:.6rem}
+.dong-parks{display:flex;flex-wrap:wrap;gap:.55rem}
+.dong-card{display:flex;flex-direction:column;align-items:center;gap:.2rem;cursor:default}
+.dong-name{font-size:.58rem;color:#64748b;text-align:center;line-height:1.2;max-width:124px}
+.dong-name.hr{color:#4ade80;font-weight:600}
+
+/* Feed tab */
+#feedList{display:flex;flex-direction:column;gap:.7rem}
+.card{background:#1e293b;border-radius:10px;border-left:4px solid #334155;overflow:hidden;animation:slideIn .22s ease-out}
+.card.pitch{border-left-color:#38bdf8}.card.hit{border-left-color:#fb923c}.card.play{border-left-color:#a78bfa}.card.sess{border-left-color:#22c55e}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.card-body{display:flex}.card-info{flex:1;padding:.75rem .9rem;min-width:0}
+.card-viz{background:#0f172a;padding:.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;border-left:1px solid #1e3a5f;min-width:182px}
+.card-hdr{display:flex;align-items:center;gap:.38rem;margin-bottom:.55rem;flex-wrap:wrap}
+.badge{font-size:.6rem;font-weight:700;padding:.14rem .38rem;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0}
+.badge.pitch{background:#0c4a6e;color:#38bdf8}.badge.hit{background:#431407;color:#fb923c}
+.badge.sess{background:#14532d;color:#22c55e}.badge.mock{background:#312e81;color:#a5b4fc}
+.meta{font-size:.68rem;color:#64748b}.ts{font-size:.65rem;color:#475569;margin-left:auto}
+.pt-name{font-size:.95rem;font-weight:700;color:#f8fafc;margin-bottom:.1rem}
+.pt-conf{font-size:.68rem;color:#94a3b8;margin-bottom:.55rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:.35rem}
+.hit-divider{border-top:1px solid #334155;margin-top:.6rem;padding-top:.55rem}
+.hit-hdr{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.hit-prob{font-size:.75rem;font-weight:700;color:#fb923c}
+.sess-body{padding:.55rem .9rem}.sess-teams{font-size:.9rem;font-weight:600;color:#f1f5f9;margin-bottom:.16rem}.sess-sub{font-size:.72rem;color:#64748b}
+
+/* Stats tab */
+.stats-layout{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.85rem}
+.sc{background:#1e293b;border-radius:10px;padding:.85rem}
+.sc-title{font-size:.72rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.75rem}
+.pitcher-sel{background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:.25rem .45rem;border-radius:5px;font-size:.75rem;margin-bottom:.55rem;width:100%}
+.usage-row{display:flex;align-items:center;gap:.5rem;font-size:.77rem;margin-bottom:.42rem}
+.usage-type{width:68px;font-size:.68rem;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usage-bar-wrap{flex:1;background:#0f172a;border-radius:3px;height:11px;overflow:hidden}
+.usage-bar-fill{height:11px;border-radius:3px}
+.usage-ct{width:26px;text-align:right;color:#64748b;font-size:.68rem;flex-shrink:0}
+.usage-pct{width:33px;text-align:right;color:#94a3b8;font-size:.68rem;flex-shrink:0}
+.leader-row{display:flex;align-items:center;gap:.55rem;font-size:.78rem;margin-bottom:.4rem}
+.lr-rank{width:16px;text-align:right;color:#475569;font-size:.67rem;flex-shrink:0}
+.lr-info{flex:1;min-width:0}
+.lr-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cbd5e1}
+.lr-bar{height:3px;background:#0f172a;border-radius:2px;margin-top:.1rem}
+.lr-bar-fill{height:3px;border-radius:2px;background:#38bdf8}
+.lr-val{font-weight:600;color:#f1f5f9;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Stats sub-nav */
+.stats-subnav{display:flex;gap:.3rem;padding:.45rem .75rem;background:#1e293b;border-bottom:1px solid #334155;flex-shrink:0;flex-wrap:wrap}
+.stats-sub-btn{padding:.3rem .7rem;font-size:.72rem;font-weight:500;color:#64748b;border:none;background:#0f172a;cursor:pointer;border-radius:5px;transition:all .12s;white-space:nowrap}
+.stats-sub-btn:hover{color:#cbd5e1;background:#1e3a5f}
+.stats-sub-btn.active{color:#38bdf8;background:#1e3a5f}
+.stats-sub-panel{display:none;flex:1;overflow-y:auto;padding:.85rem}
+.stats-sub-panel.active{display:block}
+/* Stats tables */
+.stbl{border-collapse:collapse;width:100%;font-size:12px;table-layout:auto}
+.stbl thead tr{background:#1e3a5f;color:#e2e8f0}
+.stbl th{padding:.42em .6em;text-align:center;white-space:nowrap;font-weight:600;font-size:11px;letter-spacing:.02em;border:none}
+.stbl td{padding:.38em .6em;text-align:center;white-space:nowrap;border-bottom:1px solid #1e3a5f33;font-size:12px;color:#cbd5e1}
+.stbl tbody tr:nth-child(even){background:#ffffff08}
+.stbl tbody tr:hover{background:#1e3a5f55}
+.stbl tbody tr:last-child td{border-bottom:none}
+.stbl tr.all-row td{font-weight:700;background:#1e3a5f;color:#f1f5f9;border-top:2px solid #38bdf8}
+.stbl td:first-child,.stbl th:first-child{text-align:left}
+.stbl-wrap{overflow-x:auto}
+/* Matchup canvas */
+.pa-canvas-wrap{position:relative;width:300px;height:300px;flex-shrink:0;border:1px solid #334155;border-radius:8px;background:#0f172a}
+/* Spray popup */
+.spray-popup{position:fixed;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:.65rem .9rem;font-size:.76rem;color:#cbd5e1;box-shadow:0 4px 20px rgba(0,0,.6);z-index:500;min-width:175px}
+.spray-popup-close{position:absolute;top:.3rem;right:.5rem;cursor:pointer;color:#64748b;font-size:.85rem}
+/* Illustrator */
+.ill-ctrl{background:#1e293b;border-radius:8px;padding:.6rem .75rem;margin-bottom:.75rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-size:.76rem}
+.ill-ctrl label{color:#94a3b8;font-weight:500}
+.ill-sel{background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:.22rem .42rem;border-radius:5px;font-size:.74rem}
+/* Locked fields */
+.lk{color:#475569;cursor:default;font-size:.8em}
+.lk-col{color:#334155!important;cursor:default}
+/* Auth modal */
+.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:900;display:flex;align-items:center;justify-content:center}
+.auth-box{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:2rem 2.2rem;width:340px;max-width:94vw;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.auth-logo{font-size:1.25rem;font-weight:800;color:#38bdf8;text-align:center;margin-bottom:1.2rem;letter-spacing:.02em}
+.auth-tabs{display:flex;gap:0;border-bottom:1px solid #334155;margin-bottom:1.3rem}
+.auth-tab{flex:1;padding:.45rem;background:none;border:none;color:#64748b;font-size:.83rem;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;transition:color .12s}
+.auth-tab.active{color:#38bdf8;border-bottom-color:#38bdf8}
+.auth-input{width:100%;background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:.5rem .7rem;border-radius:7px;font-size:.85rem;margin-bottom:.65rem;outline:none;box-sizing:border-box;transition:border-color .15s}
+.auth-input:focus{border-color:#38bdf8}
+.auth-btn{width:100%;background:#0ea5e9;color:#fff;border:none;padding:.55rem;border-radius:7px;font-size:.88rem;font-weight:600;cursor:pointer;margin-top:.2rem;transition:background .15s}
+.auth-btn:hover{background:#0284c7}
+.auth-err{color:#f87171;font-size:.76rem;margin-top:.5rem;min-height:.9rem;text-align:center}
+.auth-note{color:#475569;font-size:.7rem;text-align:center;margin-top:1rem;line-height:1.4}
+.auth-guest{background:none;border:none;color:#475569;font-size:.72rem;cursor:pointer;margin-top:.65rem;width:100%;text-align:center;text-decoration:underline}
+.auth-guest:hover{color:#94a3b8}
+.auth-user-pill{background:#0f172a;border:1px solid #334155;border-radius:20px;padding:.22rem .65rem;font-size:.7rem;color:#94a3b8;display:flex;align-items:center;gap:.4rem;cursor:pointer;white-space:nowrap}
+.auth-user-pill:hover{border-color:#38bdf8;color:#38bdf8}
+/* Leaderboards tab */
+.lb-filters{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.85rem;padding:.55rem .65rem;background:#1e293b;border-radius:8px;border:1px solid #334155}
+.lb-scope-btns{display:flex;gap:.3rem}
+.lb-scope-btn{background:#0f172a;border:1px solid #334155;color:#64748b;padding:.28rem .7rem;border-radius:5px;cursor:pointer;font-size:.75rem;font-weight:500;transition:all .12s}
+.lb-scope-btn:hover{color:#cbd5e1;border-color:#475569}
+.lb-scope-btn.active{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
+.lb-search-inp{background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:.28rem .55rem;border-radius:5px;font-size:.78rem;width:160px}
+.lb-search-inp:focus{outline:none;border-color:#38bdf8}
+.lb-suggest{position:absolute;top:100%;left:0;right:0;background:#1e293b;border:1px solid #334155;border-radius:5px;z-index:50;max-height:180px;overflow-y:auto;margin-top:2px}
+.lb-suggest-item{padding:.35rem .6rem;font-size:.75rem;cursor:pointer;color:#cbd5e1}
+.lb-suggest-item:hover{background:#0f172a}
+.lb-2col{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.lb-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem}
+@media(max-width:900px){.lb-2col{grid-template-columns:1fr}.lb-3col{grid-template-columns:1fr}}
+.lb-col{background:#1e293b;border-radius:8px;border:1px solid #334155;overflow:hidden}
+.lb-col-hdr{padding:.5rem .75rem;font-size:.75rem;font-weight:600;color:#94a3b8;border-bottom:1px solid #334155;background:#0f172a}
+.lb-tbl{width:100%;border-collapse:collapse;font-size:.73rem}
+.lb-tbl th{padding:.35rem .55rem;text-align:left;color:#475569;font-weight:500;font-size:.67rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #1e293b;background:#0f172a;white-space:nowrap}
+.lb-tbl td{padding:.32rem .55rem;border-bottom:1px solid #1e293b20;color:#cbd5e1;white-space:nowrap}
+.lb-tbl tr:last-child td{border-bottom:none}
+.lb-tbl tr:hover td{background:#0f172a40}
+.lb-rank{color:#475569;font-size:.68rem;width:24px}.lb-rank.gold{color:#fbbf24;font-weight:700}.lb-rank.silver{color:#94a3b8;font-weight:600}.lb-rank.bronze{color:#f97316;font-weight:600}
+.lb-val{font-weight:700;color:#f1f5f9}
+.lb-badge{display:inline-block;padding:.12rem .4rem;border-radius:3px;font-size:.62rem;font-weight:700;margin-left:.3rem;vertical-align:middle}
+.lb-badge.league{background:#fbbf2430;color:#fbbf24;border:1px solid #fbbf2440}
+.lb-badge.team{background:#34d39930;color:#34d399;border:1px solid #34d39940}
+.lb-badge.personal{background:#a78bfa30;color:#a78bfa;border:1px solid #a78bfa40}
+.lb-daily-date{font-size:.72rem;color:#64748b;margin-bottom:.6rem;font-weight:500}
+/* At-bat sequence strip */
+.ab-seq{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;min-height:28px}
+.ab-chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:50px;border-radius:6px;padding:.2rem .3rem;border:1px solid #334155;background:#0f172a;text-align:center;gap:1px;cursor:default}
+.ab-chip .ac-type{font-size:.58rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;text-align:center}
+.ab-chip .ac-spd{font-size:.54rem;color:#94a3b8}
+.ab-chip .ac-result{font-size:.5rem;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;text-align:center}
+.ab-chip.latest{border-color:#38bdf8;background:#1e3a5f}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚾ Live</div>
+  <select class="hdr-sel" id="venueSel" onchange="onVenueChange()">
+    <option value="">Loading venues…</option>
+  </select>
+  <select class="hdr-sel" id="sessionSel" disabled>
+    <option value="">— pick a venue first —</option>
+  </select>
+  <button class="btn" id="connectBtn" onclick="toggle()">Watch</button>
+  <div class="pill"><div class="dot" id="dot"></div><span id="statusTxt">Disconnected</span></div>
+  <div class="hdr-right">
+    <span class="counter" id="counter"></span>
+    <button class="btn off" id="clearBtn" onclick="clearAll()" style="display:none">Clear</button>
+    <div id="authHeaderBtn" style="display:none">
+      <button class="btn" onclick="openAuthModal()" id="loginHeaderBtn" style="display:none">Login</button>
+      <button class="auth-user-pill" onclick="doLogout()" id="userHeaderBtn" style="display:none">
+        <span id="userHeaderName"></span><span style="font-size:.6rem;color:#475569">▾ logout</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-hdr">History <span id="sbCount" style="margin-left:auto;color:#334155;font-weight:400"></span></div>
+    <div class="sidebar-list" id="sbList"></div>
+  </aside>
+
+  <div class="main-wrap">
+    <nav class="tab-bar">
+      <button class="tab-btn active" id="tnow"  onclick="switchTab('now')">Now</button>
+      <button class="tab-btn"        id="tfeed" onclick="switchTab('feed')">Feed</button>
+      <button class="tab-btn"        id="tstats"       onclick="switchTab('stats')">Stats</button>
+      <button class="tab-btn"        id="tleaderboards" onclick="switchTab('leaderboards')">Leaderboards</button>
+      <button class="live-btn" id="liveBtn" onclick="goLive()">▶ Back to Live</button>
+    </nav>
+
+    <div class="tab-content">
+
+      <!-- NOW -->
+      <div class="tab-panel active" id="tab-now">
+        <div class="empty" id="nowEmpty">
+          <div class="empty-icon">🏟️</div>
+          <h2>Connect to a venue</h2>
+          <p>Live pitch animations will appear here.</p>
+        </div>
+        <div id="nowContent" style="display:none;flex-direction:column;gap:.75rem">
+          <div class="now-grid">
+            <div class="anim-panel">
+              <div class="anim-row">
+                <div>
+                  <div class="anim-label">Trajectory</div>
+                  <canvas id="sideCanvas" width="205" height="140" style="display:block;border-radius:6px"></canvas>
+                </div>
+                <div>
+                  <div class="anim-label">Catcher View</div>
+                  <canvas id="zoneCanvas" width="172" height="210" style="display:block;border-radius:6px"></canvas>
+                </div>
+              </div>
+              <div id="hitAnimWrap" style="display:none;margin-top:.6rem">
+                <div class="anim-label">Batted Ball</div>
+                <canvas id="sprayCanvas" width="195" height="195" style="display:block;border-radius:6px"></canvas>
+              </div>
+            </div>
+            <div class="info-panel" id="infoPanel">
+              <div id="nowPitchContent"></div>
+              <div id="nowHitContent"></div>
+              <div id="nowRecordBadges" style="display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem"></div>
+            </div>
+          </div>
+          <div class="dong-panel" id="dongPanel" style="display:none">
+            <div class="dong-hdr">🏠 Would It Dong?</div>
+            <div class="dong-parks" id="dongParks"></div>
+          </div>
+          <div id="atBatSeqPanel" style="background:#1e293b;border-radius:10px;padding:.6rem .85rem;display:none">
+            <div style="font-size:.62rem;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem">At-Bat Sequence</div>
+            <div class="ab-seq" id="atBatSeq"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEED -->
+      <div class="tab-panel" id="tab-feed">
+        <div class="empty" id="feedEmpty">
+          <div class="empty-icon">📡</div><h2>No events yet</h2><p>Connect to stream events.</p>
+        </div>
+        <div id="feedList"></div>
+      </div>
+
+      <!-- STATS -->
+      <div class="tab-panel" id="tab-stats" style="padding:0;overflow:hidden">
+        <div class="empty" id="statsEmpty" style="padding:.85rem">
+          <div class="empty-icon">📊</div><h2>No data yet</h2><p>Connect and watch some pitches.</p>
+        </div>
+        <div id="statsContent" style="display:none;flex-direction:column;flex:1;overflow:hidden;height:100%">
+          <div class="stats-subnav">
+            <button class="stats-sub-btn active" data-sub="overview"    onclick="switchStatsSub(this)">Overview</button>
+            <button class="stats-sub-btn"         data-sub="breakdowns" onclick="switchStatsSub(this)">Pitcher Breakdowns</button>
+            <button class="stats-sub-btn"         data-sub="batters"    onclick="switchStatsSub(this)">Batter Breakdowns</button>
+            <button class="stats-sub-btn"         data-sub="matchups"   onclick="switchStatsSub(this)">Matchups</button>
+            <button class="stats-sub-btn"         data-sub="illustrator"onclick="switchStatsSub(this)">Illustrator</button>
+          </div>
+          <!-- Overview -->
+          <div class="stats-sub-panel active" id="sp-overview">
+            <div class="stats-layout">
+              <div class="sc">
+                <div class="sc-title">Spray Chart — All Hits</div>
+                <canvas id="statsSpray" width="270" height="270" style="border-radius:6px;cursor:crosshair"></canvas>
+              </div>
+              <div class="sc">
+                <div class="sc-title">Pitch Usage</div>
+                <select class="pitcher-sel" id="pitcherSel" onchange="renderUsage()"><option value="">All Pitchers</option></select>
+                <div id="usageBars"></div>
+              </div>
+              <div class="sc"><div class="sc-title">Velocity Leaders</div><div id="veloLeaders"></div></div>
+              <div class="sc"><div class="sc-title">Exit Velocity Leaders</div><div id="evLeaders"></div></div>
+              <div class="sc"><div class="sc-title">Distance Leaders</div><div id="distLeaders"></div></div>
+              <div class="sc">
+                <div class="sc-title">Movement Chart — IVB vs HB</div>
+                <canvas id="movementChart" width="270" height="220" style="border-radius:6px;display:block"></canvas>
+              </div>
+              <div class="sc">
+                <div class="sc-title">Barrel Zone — EV vs LA</div>
+                <canvas id="barrelChart" width="270" height="220" style="border-radius:6px;display:block"></canvas>
+              </div>
+            </div>
+          </div>
+          <!-- Pitcher Breakdowns -->
+          <div class="stats-sub-panel" id="sp-breakdowns"></div>
+          <!-- Batter Breakdowns -->
+          <div class="stats-sub-panel" id="sp-batters"></div>
+          <!-- Matchups -->
+          <div class="stats-sub-panel" id="sp-matchups"></div>
+          <!-- Illustrator -->
+          <div class="stats-sub-panel" id="sp-illustrator"></div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARDS -->
+      <div class="tab-panel" id="tab-leaderboards" style="padding:.75rem;overflow-y:auto">
+        <!-- Filters bar -->
+        <div class="lb-filters">
+          <div class="lb-scope-btns">
+            <button class="lb-scope-btn active" data-scope="league"   onclick="setLbScope(this)">League</button>
+            <button class="lb-scope-btn"        data-scope="team"     onclick="setLbScope(this)">Team</button>
+            <button class="lb-scope-btn"        data-scope="personal" onclick="setLbScope(this)">Personal</button>
+            <button class="lb-scope-btn"        data-scope="daily"    onclick="setLbScope(this)">Daily</button>
+          </div>
+          <select id="lbDateRangeSel" class="hdr-sel" style="width:120px" onchange="loadLeaderboards()">
+            <option value="all">All-Time</option>
+            <option value="since_opening">Since 4/20</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="7d">Last 7 Days</option>
+          </select>
+          <select id="lbSeasonSel" class="hdr-sel" style="width:100px;display:none" onchange="loadLeaderboards()">
+            <option value="all">All-Time</option>
+          </select>
+          <input  id="lbTeamInput"   class="lb-search-inp" placeholder="Team…"   oninput="loadLeaderboards()" style="display:none">
+          <div style="position:relative;display:none" id="lbPlayerWrap">
+            <input  id="lbPlayerInput" class="lb-search-inp" placeholder="Search player…" oninput="onLbPlayerInput()" autocomplete="off">
+            <div id="lbPlayerSuggest" class="lb-suggest"></div>
+          </div>
+        </div>
+
+        <!-- Daily panel -->
+        <div id="lb-daily-panel" style="display:none">
+          <div class="lb-daily-date" id="lbDailyDate"></div>
+          <div class="lb-3col">
+            <div class="lb-col">
+              <div class="lb-col-hdr">⚾ Pitch Speed</div>
+              <table class="lb-tbl" id="lbDailyPitch"><thead><tr><th>#</th><th>MPH</th><th>Pitcher</th><th>Batter</th><th>Venue</th></tr></thead><tbody></tbody></table>
+            </div>
+            <div class="lb-col">
+              <div class="lb-col-hdr">💥 Exit Velocity</div>
+              <table class="lb-tbl" id="lbDailyEV"><thead><tr><th>#</th><th>MPH</th><th>Batter</th><th>Pitcher</th><th>Venue</th></tr></thead><tbody></tbody></table>
+            </div>
+            <div class="lb-col">
+              <div class="lb-col-hdr">📏 Distance</div>
+              <table class="lb-tbl" id="lbDailyDist"><thead><tr><th>#</th><th>ft</th><th>Batter</th><th>Pitcher</th><th>Venue</th></tr></thead><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- League / Team / Personal panel -->
+        <div id="lb-records-panel">
+          <div class="lb-2col">
+            <div class="lb-col">
+              <div class="lb-col-hdr">📏 Distance Records</div>
+              <table class="lb-tbl" id="lbDistTable">
+                <thead><tr><th>#</th><th>ft</th><th>Batter</th><th>Team</th><th>Result</th><th>Date</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="lb-col">
+              <div class="lb-col-hdr">💥 Exit Velocity Records</div>
+              <table class="lb-tbl" id="lbEVTable">
+                <thead><tr><th>#</th><th>MPH</th><th>Batter</th><th>Team</th><th>Result</th><th>Date</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// PARK DATA
+// ═══════════════════════════════════════════
+const FENCE_KEYS  = ['leftFoul','leftCenter','center','rightCenter','rightFoul'];
+const WALL_ANGLES = [-90,-45,0,45,90];
+const PARKS = {
+  "Meritus Park":               {leftFoul:346,leftCenter:366,center:400,rightCenter:380,rightFoul:325,wallHeightLeftFoul:8,wallHeightLeftCenter:22,wallHeightCenter:36,wallHeightRightCenter:26,wallHeightRightFoul:16},
+  "Wellspan Park":              {leftFoul:300,leftCenter:352,center:405,rightCenter:365,rightFoul:326,wallHeightLeftFoul:38,wallHeightLeftCenter:38,wallHeightCenter:20,wallHeightRightCenter:8,wallHeightRightFoul:8},
+  "CaroMont Health Park":       {leftFoul:315,leftCenter:361,center:400,rightCenter:367,rightFoul:325,wallHeightLeftFoul:24,wallHeightLeftCenter:24,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+  "Penn Medicine Park":         {leftFoul:320,leftCenter:409,center:400,rightCenter:363,rightFoul:300,wallHeightLeftFoul:17,wallHeightLeftCenter:17,wallHeightCenter:17,wallHeightRightCenter:17,wallHeightRightFoul:17},
+  "Fairfield Properties BallPark":{leftFoul:325,leftCenter:362,center:400,rightCenter:362,rightFoul:325,wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+  "SIUH Community Park":        {leftFoul:320,leftCenter:355,center:390,rightCenter:354,rightFoul:318,wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+  "GoMart BallPark":            {leftFoul:330,leftCenter:365,center:400,rightCenter:360,rightFoul:320,wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+  "Truist Point":               {leftFoul:336,leftCenter:363,center:400,rightCenter:366,rightFoul:339,wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+  "Legends Field":              {leftFoul:320,leftCenter:360,center:401,rightCenter:359,rightFoul:318,wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+  "Regency Furniture Stadium":  {leftFoul:310,leftCenter:355,center:400,rightCenter:362,rightFoul:325,wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+};
+const PARK_NAMES = Object.keys(PARKS);
+
+function buildWallVerts(park){
+  return WALL_ANGLES.map((deg,i)=>{
+    const r=park[FENCE_KEYS[i]];
+    return {x:Math.sin(deg*Math.PI/180)*r, y:-Math.cos(deg*Math.PI/180)*r};
+  });
+}
+function fenceDist(park,dir){
+  const rad=dir*Math.PI/180, dx=Math.sin(rad), dy=-Math.cos(rad);
+  const wall=buildWallVerts(park);
+  let minT=Infinity;
+  for(let i=0;i<wall.length-1;i++){
+    const P1=wall[i],P2=wall[i+1],sx=P2.x-P1.x,sy=P2.y-P1.y;
+    const det=dx*(-sy)-dy*(-sx);
+    if(Math.abs(det)<1e-6) continue;
+    const inv=1/det,t=(P1.x*(-sy)-P1.y*(-sx))*inv,u=(dx*P1.y-dy*P1.x)*inv;
+    if(t>0&&u>=0&&u<=1) minT=Math.min(minT,t);
+  }
+  return isFinite(minT)?minT:park.center;
+}
+function wallHAt(park,dir){
+  const heights=FENCE_KEYS.map(k=>park['wallHeight'+k[0].toUpperCase()+k.slice(1)]??8);
+  if(dir<=WALL_ANGLES[0]) return heights[0];
+  if(dir>=WALL_ANGLES[4]) return heights[4];
+  for(let i=0;i<WALL_ANGLES.length-1;i++){
+    if(dir>=WALL_ANGLES[i]&&dir<=WALL_ANGLES[i+1]){
+      const t=(dir-WALL_ANGLES[i])/(WALL_ANGLES[i+1]-WALL_ANGLES[i]);
+      return heights[i]*(1-t)+heights[i+1]*t;
+    }
+  }
+  return heights[2];
+}
+function trajH(x,ev,la){
+  const v0=ev*1.46667, th=la*Math.PI/180, vx=v0*Math.cos(th);
+  if(vx<=0) return 0;
+  const t=x/vx, vy=v0*Math.sin(th);
+  return vy*t-0.5*32.174*t*t;
+}
+function checkDong(ev,la,dir,dist){
+  return PARK_NAMES.map(name=>{
+    const p=PARKS[name], fd=fenceDist(p,dir), wh=wallHAt(p,dir), haf=trajH(fd,ev,la);
+    return {name, isHR: dist>=fd && haf>=wh, fd, wh, haf};
+  });
+}
+
+// ═══════════════════════════════════════════
+// PITCH COLORS
+// ═══════════════════════════════════════════
+const PT_COLORS={
+  'Four-Seam':'#ef4444','Fastball':'#ef4444','Sinker':'#f97316','Two-Seam':'#f97316',
+  'Cutter':'#06b6d4','Slider':'#eab308','Curveball':'#3b82f6',
+  'Changeup':'#22c55e','Splitter':'#a855f7','Knuckleball':'#ec4899',
+};
+const ptCol=t=>PT_COLORS[t]||'#94a3b8';
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+let IS_AUTH = false;
+
+// Gate helper: returns real display value for authed users, lock icon for guests
+function G(val, fmt) {
+  if (IS_AUTH) return val != null ? (fmt ? fmt(val) : String(val)) : '—';
+  return '<span class="lk" title="Login to unlock this stat">🔒</span>';
+}
+
+function openAuthModal() {
+  document.getElementById('authModal').style.display = 'flex';
+}
+function dismissAuthModal() {
+  document.getElementById('authModal').style.display = 'none';
+}
+function authSwitchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('authLoginForm').style.display = isLogin ? '' : 'none';
+  document.getElementById('authRegForm').style.display   = isLogin ? 'none' : '';
+  document.getElementById('authTabLogin').classList.toggle('active', isLogin);
+  document.getElementById('authTabReg').classList.toggle('active', !isLogin);
+  document.getElementById('authLoginErr').textContent = '';
+  document.getElementById('authRegErr').textContent = '';
+}
+
+async function doLogin() {
+  const user = document.getElementById('authLoginUser').value.trim();
+  const pass = document.getElementById('authLoginPass').value;
+  const errEl = document.getElementById('authLoginErr');
+  errEl.textContent = '';
+  if (!user || !pass) { errEl.textContent = 'Enter username and password.'; return; }
+  try {
+    const r = await fetch(`${API}/api/auth/login`, {
+      method: 'POST', credentials: 'include',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({username: user, password: pass})
+    });
+    const d = await r.json();
+    if (!r.ok) { errEl.textContent = d.error || 'Login failed.'; return; }
+    setAuthState(true, d.username);
+    dismissAuthModal();
+  } catch(e) { errEl.textContent = 'Network error.'; }
+}
+
+async function doRegister() {
+  const user = document.getElementById('authRegUser').value.trim();
+  const pass = document.getElementById('authRegPass').value;
+  const code = document.getElementById('authRegCode').value.trim().toUpperCase();
+  const errEl = document.getElementById('authRegErr');
+  errEl.textContent = '';
+  if (!user || !pass || !code) { errEl.textContent = 'All fields required.'; return; }
+  try {
+    const r = await fetch(`${API}/api/auth/register`, {
+      method: 'POST', credentials: 'include',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({username: user, password: pass, referral_code: code})
+    });
+    const d = await r.json();
+    if (!r.ok) { errEl.textContent = d.error || 'Registration failed.'; return; }
+    setAuthState(true, d.username);
+    dismissAuthModal();
+  } catch(e) { errEl.textContent = 'Network error.'; }
+}
+
+async function doLogout() {
+  await fetch(`${API}/api/auth/logout`, {method:'POST', credentials:'include'});
+  setAuthState(false, null);
+}
+
+function setAuthState(authed, username) {
+  IS_AUTH = authed;
+  document.getElementById('authHeaderBtn').style.display = '';
+  document.getElementById('loginHeaderBtn').style.display  = authed ? 'none' : '';
+  document.getElementById('userHeaderBtn').style.display   = authed ? '' : 'none';
+  if (username) document.getElementById('userHeaderName').textContent = username;
+  // Re-render current view if stats are visible
+  if (authed) renderStats();
+}
+
+async function checkAuth() {
+  try {
+    const r = await fetch(`${API}/api/auth/status`, {credentials:'include'});
+    const d = await r.json();
+    setAuthState(d.authenticated, d.username);
+    if (!d.authenticated) openAuthModal();
+  } catch(e) {
+    document.getElementById('authHeaderBtn').style.display = '';
+    document.getElementById('loginHeaderBtn').style.display = '';
+    openAuthModal();
+  }
+}
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const API=window.location.origin;
+let sse=null, plays={}, allPitches=[], allHits=[], eventCount=0, lastSeenId=0;
+let sbItems=[], isLive=true, animRaf=null;
+let atBatPitches=[], atBatBatter=null, atBatPlayId=null;
+
+const venueSel  =document.getElementById('venueSel');
+const sessionSel =document.getElementById('sessionSel');
+const connectBtn =document.getElementById('connectBtn');
+const dot        =document.getElementById('dot');
+const statusTxt  =document.getElementById('statusTxt');
+const counter    =document.getElementById('counter');
+const clearBtn   =document.getElementById('clearBtn');
+const sbList     =document.getElementById('sbList');
+const sbCount    =document.getElementById('sbCount');
+const liveBtn    =document.getElementById('liveBtn');
+const nowEmpty   =document.getElementById('nowEmpty');
+const nowContent =document.getElementById('nowContent');
+const feedEmpty  =document.getElementById('feedEmpty');
+const feedList   =document.getElementById('feedList');
+const statsEmpty =document.getElementById('statsEmpty');
+const statsContent=document.getElementById('statsContent');
+
+// ═══════════════════════════════════════════
+// VENUES + SESSIONS DROPDOWNS
+// ═══════════════════════════════════════════
+async function loadVenues(){
+  try{
+    const r=await fetch(`${API}/api/trackman/venues`);
+    if(!r.ok) return;
+    const venues=await r.json();
+    venueSel.innerHTML='<option value="">— pick a venue —</option>';
+    venues.forEach(v=>{
+      const opt=document.createElement('option');
+      opt.value=v.venue_name; opt.textContent=`${v.venue_name} (${v.event_count})`;
+      venueSel.appendChild(opt);
+    });
+    if(venues.length===1){
+      venueSel.value=venues[0].venue_name;
+      onVenueChange();
+    }
+  }catch(e){
+    venueSel.innerHTML='<option value="">Failed to load venues</option>';
+    console.warn('Venues:',e);
+  }
+}
+
+async function onVenueChange(){
+  const venue=venueSel.value;
+  sessionSel.innerHTML='<option value="">Loading sessions…</option>';
+  sessionSel.disabled=true;
+  if(!venue) return;
+  try{
+    const r=await fetch(`${API}/api/trackman/sessions?venue=${encodeURIComponent(venue)}`);
+    if(!r.ok) throw new Error('Bad response');
+    const sessions=await r.json();
+    sessionSel.innerHTML='';
+    if(!sessions.length){
+      sessionSel.innerHTML='<option value="">No sessions found</option>';
+      sessionSel.disabled=true;
+      return;
+    }
+    sessions.forEach(s=>{
+      const opt=document.createElement('option');
+      opt.value=s.session_id;
+      // Format label: date + teams + short ID
+      const ts=s.session_started_utc||s.last_event_time||'';
+      let dateStr='';
+      if(ts){
+        try{
+          const d=new Date(ts);
+          dateStr=d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+
+                  d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+        }catch{}
+      }
+      const teams=s.home_team_name&&s.away_team_name
+        ?`${s.away_team_name} @ ${s.home_team_name}`
+        :(s.game_reference||s.session_id.slice(0,8));
+      const evCt=s.event_count?` · ${s.event_count} events`:'';
+      opt.textContent=`${dateStr?dateStr+' — ':''}${teams}${evCt}`;
+      sessionSel.appendChild(opt);
+    });
+    sessionSel.disabled=false;
+    // Auto-select most recent (first)
+    if(sessions.length) sessionSel.value=sessions[0].session_id;
+  }catch(e){
+    sessionSel.innerHTML='<option value="">Failed to load sessions</option>';
+    console.warn('Sessions:',e);
+  }
+}
+
+// ═══════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════
+let activeTab='now';
+function switchTab(t){
+  activeTab=t;
+  ['now','feed','stats','leaderboards'].forEach(id=>{
+    document.getElementById('tab-'+id).classList.toggle('active',id===t);
+    const btn=document.getElementById('t'+id); if(btn) btn.classList.toggle('active',id===t);
+  });
+  if(t==='stats') renderStats();
+  if(t==='leaderboards') loadLeaderboards();
+}
+
+// ═══════════════════════════════════════════
+// CONNECTION
+// ═══════════════════════════════════════════
+async function connect(){
+  const sessionId=sessionSel.value;
+  if(!sessionId){sessionSel.focus();return;}
+  disconnect();
+  plays={};allPitches=[];allHits=[];sbItems=[];eventCount=0;lastSeenId=0;isLive=true;
+  sbList.innerHTML='';feedList.innerHTML='';
+  clearBtn.style.display='';
+  connectBtn.textContent='Disconnect';connectBtn.className='btn danger';
+  setStatus('connecting','Loading history…');
+  nowEmpty.style.display='none';nowContent.style.display='flex';
+  feedEmpty.style.display='none';
+  await loadHistory(sessionId);
+  const latest=getLatestBall();
+  if(latest) showNowEvent(latest);
+  setStatus('connecting','Connecting live…');
+  const url=`${API}/api/trackman/stream?session_id=${encodeURIComponent(sessionId)}&last_id=${lastSeenId}`;
+  sse=new EventSource(url);
+  sse.addEventListener('session_started',  e=>onSession(JSON.parse(e.data)));
+  sse.addEventListener('PlayByPlaySession',e=>{const d=JSON.parse(e.data);if(d.raw?.data?.SessionState==='Started')onSession(d);});
+  sse.addEventListener('BallDataReceived', e=>onBall(JSON.parse(e.data),false));
+  sse.addEventListener('keepalive',()=>{});
+  const selOpt=sessionSel.options[sessionSel.selectedIndex];
+  const label=selOpt?selOpt.textContent.split(' — ')[1]||selOpt.textContent:'session';
+  sse.onopen=()=>setStatus('live',`Live — ${label}`);
+  sse.onerror=()=>setStatus('err','Reconnecting…');
+}
+
+async function loadHistory(sessionId){
+  try{
+    const r=await fetch(`${API}/api/trackman/events?session_id=${encodeURIComponent(sessionId)}&limit=8000`);
+    if(!r.ok) return;
+    const {events}=await r.json();
+    if(!events||!events.length) return;
+    for(const d of events){
+      if(d.id>lastSeenId) lastSeenId=d.id;
+      const et=(d.event_type||'').split('.').pop();
+      if(et==='PlayByPlaySession') onSession(d,true);
+      else if(et==='BallDataReceived') onBall(d,true);
+    }
+    setStatus('connecting',`Loaded ${events.length} events`);
+  }catch(e){console.warn('History:',e);}
+}
+
+function disconnect(){
+  if(sse){sse.close();sse=null;}
+  setStatus('off','Disconnected');
+  connectBtn.textContent='Watch';connectBtn.className='btn';
+}
+function toggle(){sse?disconnect():connect();}
+function clearAll(){
+  feedList.innerHTML='';sbList.innerHTML='';
+  plays={};allPitches=[];allHits=[];sbItems=[];
+  eventCount=0;lastSeenId=0;isLive=true;
+  atBatPitches=[];atBatBatter=null;atBatPlayId=null;
+  const abPanel=document.getElementById('atBatSeqPanel');if(abPanel)abPanel.style.display='none';
+  counter.textContent='';
+  nowEmpty.style.display='';nowContent.style.display='none';
+  feedEmpty.style.display='';
+  liveBtn.classList.remove('show');
+}
+function setStatus(s,txt){
+  dot.className='dot'+(s==='live'?' live':s==='err'?' err':'');
+  statusTxt.textContent=txt;
+}
+function incCounter(){counter.textContent=`${++eventCount} event${eventCount===1?'':'s'}`;}
+function getLatestBall(){
+  const all=[...allPitches,...allHits];
+  if(!all.length) return null;
+  return all.reduce((a,b)=>((a.id||0)>(b.id||0)?a:b));
+}
+
+// Boot: check auth then load venues
+checkAuth().then(() => loadVenues());
+
+// ═══════════════════════════════════════════
+// EVENT HANDLERS
+// ═══════════════════════════════════════════
+function onSession(d,hist=false){
+  incCounter();
+  const gameRef=d.game_reference||d.raw?.data?.GameReference||'Game';
+  const item={id:'sess-'+(d.id||Date.now()),type:'sess',label:gameRef,sub:d.venue_name||'',event:d};
+  sbItems.push(item);
+  renderSbItem(item,hist);
+  // Feed card
+  const card=document.createElement('div');
+  card.className='card sess';
+  card.innerHTML=`<div class="sess-body">
+    <div class="card-hdr"><span class="badge sess">Session</span><span class="ts">${fmtTime(d.received_at)}</span></div>
+    <div class="sess-teams">${gameRef}</div>
+    <div class="sess-sub">${d.venue_name||''} ${d.field_name?'· '+d.field_name:''}</div>
+  </div>`;
+  feedList.prepend(card);
+}
+
+function onBall(d,hist=false){
+  if(d.id&&d.id>lastSeenId) lastSeenId=d.id;
+  const pid=d.play_id; if(!pid) return;
+  if(!plays[pid]) plays[pid]={};
+  const play=plays[pid];
+
+  if(d.ball_kind==='Pitch'){
+    play.pitch=d; allPitches.push(d); incCounter();
+    const raw=d.raw?.data||{}, rel=(raw.Pitch||{}).Release||{};
+    const spd=rel.Speed?(+rel.Speed).toFixed(1):'';
+    const pt=d.predictions?.pitch_type||'Pitch';
+    // Track at-bat sequence: reset when batter changes
+    if(!hist){
+      const batter=d.batter_name||'';
+      if(batter && batter!==atBatBatter){ atBatPitches=[]; atBatBatter=batter; atBatPlayId=pid; }
+      atBatPitches.push({pt, spd, result:null, pid});
+      renderAtBatSequence();
+    }
+    const sbId='p-'+(d.id||Date.now())+'-'+Math.random().toString(36).slice(2);
+    const item={id:sbId,type:'pitch',label:`${pt}${spd?' '+spd+' mph':''}`,sub:`${d.pitcher_name||''}${d.inning?' · Inn '+d.inning:''}`,event:d,color:ptCol(pt)};
+    sbItems.push(item); play.sbId=sbId;
+    renderSbItem(item,hist);
+    if(!play.feedCard){
+      const {card,infoEl}=buildPitchCard(d);
+      play.feedCard=card; play.feedInfoEl=infoEl; feedList.prepend(card);
+    }
+    if(!hist&&isLive) showNowEvent(d);
+  } else if(d.ball_kind==='Hit'){
+    play.hit=d; allHits.push(d); incCounter();
+    const raw=d.raw?.data||{}, launch=(raw.Hit||{}).Launch||{}, land=(raw.Hit||{}).LandingFlat||{};
+    // Stamp hit result onto last at-bat pitch chip
+    if(!hist && atBatPitches.length){
+      const pr=raw.PlayResult||'In Play';
+      const ev=launch.Speed?(+launch.Speed).toFixed(0):'';
+      atBatPitches[atBatPitches.length-1].result=`${pr}${ev?' '+ev:''}`;
+      renderAtBatSequence();
+    }
+    const ev=launch.Speed?(+launch.Speed).toFixed(0):'', dist=land.Distance?Math.round(land.Distance):'';
+    // Update sidebar item
+    if(play.sbId){
+      const idx=sbItems.findIndex(s=>s.id===play.sbId);
+      if(idx>=0){
+        sbItems[idx].sub2=`EV ${ev} mph${dist?' · '+dist+' ft':''}`;
+        sbItems[idx].event=d; // update to hit event so click animates hit
+        // Compute dong results for sidebar badge
+        const rawHit=d.raw?.data||{}, launchH=(rawHit.Hit||{}).Launch||{}, landH=(rawHit.Hit||{}).LandingFlat||{};
+        const evN=+(launchH.Speed||0), laN=+(launchH.VerticalAngle||0);
+        const bearN=+(landH.Bearing||0), distN=+(landH.Distance||0);
+        if(evN&&laN&&distN){
+          const dongResults=checkDong(evN,laN,bearN,distN);
+          const hrCt=dongResults.filter(r=>r.isHR).length;
+          sbItems[idx].dongInfo=hrCt>0?`🏠 HR in ${hrCt}/10 parks`:null;
+        }
+        const el=document.getElementById('sb-'+play.sbId);
+        if(el) el.innerHTML=sbInnerHTML(sbItems[idx]);
+      }
+    } else {
+      const sbId='h-'+(d.id||Date.now())+'-'+Math.random().toString(36).slice(2);
+      const rawHit2=d.raw?.data||{}, launchH2=(rawHit2.Hit||{}).Launch||{}, landH2=(rawHit2.Hit||{}).LandingFlat||{};
+      const evN2=+(launchH2.Speed||0), laN2=+(launchH2.VerticalAngle||0), bearN2=+(landH2.Bearing||0), distN2=+(landH2.Distance||0);
+      let dongInfo2=null;
+      if(evN2&&laN2&&distN2){const dr=checkDong(evN2,laN2,bearN2,distN2),hc=dr.filter(r=>r.isHR).length;if(hc>0)dongInfo2=`🏠 HR in ${hc}/10 parks`;}
+      const item={id:sbId,type:'hit',label:`Hit EV ${ev} mph${dist?' · '+dist+' ft':''}`,sub:d.batter_name||'',event:d,dongInfo:dongInfo2};
+      sbItems.push(item); renderSbItem(item,hist);
+    }
+    if(play.feedCard){
+      play.feedCard.classList.remove('pitch'); play.feedCard.classList.add('play');
+      appendHitToCard(play.feedInfoEl,play.feedCard,d,pid);
+    } else {
+      const {card,infoEl}=buildHitCard(d);
+      play.feedCard=card; play.feedInfoEl=infoEl; feedList.prepend(card);
+    }
+    if(!hist&&isLive) showNowEvent(d);
+    // Async record check — annotate card if it makes a leaderboard
+    if(!hist){
+      checkLiveRecord(d).then(rec=>{
+        const badges=buildRecordBadges(rec);
+        if(!badges) return;
+        // Inject into feed card
+        if(play.feedCard){
+          let badgeRow=play.feedCard.querySelector('.lb-badge-row');
+          if(!badgeRow){
+            badgeRow=document.createElement('div');
+            badgeRow.className='lb-badge-row';
+            badgeRow.style.cssText='padding:.3rem .55rem .4rem;display:flex;flex-wrap:wrap;gap:.3rem';
+            play.feedCard.appendChild(badgeRow);
+          }
+          badgeRow.innerHTML=badges;
+        }
+        // Also show in Now panel if this is the current event
+        const nowBadgeRow=document.getElementById('nowRecordBadges');
+        if(nowBadgeRow) nowBadgeRow.innerHTML=badges;
+        // Update daily records if on that tab
+        if(activeTab==='leaderboards'&&lbScope==='daily') fetchAndRenderDaily();
+      });
+    }
+  }
+  // Re-render stats tab live if it's visible
+  if(!hist && activeTab==='stats') renderStats();
+}
+
+// ═══════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════
+function sbInnerHTML(item){
+  const col=item.color||(item.type==='hit'?'#fb923c':item.type==='sess'?'#22c55e':'#38bdf8');
+  return `<div class="sb-main"><span class="sb-dot" style="background:${col}"></span><span class="sb-txt">${item.label}</span></div>`+
+    (item.sub?`<div class="sb-sub">${item.sub}</div>`:'')+
+    (item.sub2?`<div class="sb-sub2">${item.sub2}</div>`:'')+
+    (item.dongInfo?`<div class="sb-sub2" style="color:#4ade80;font-weight:600">${item.dongInfo}</div>`:'');
+}
+function renderSbItem(item,hist){
+  const el=document.createElement('div');
+  el.className='sb-item '+item.type; el.id='sb-'+item.id;
+  el.innerHTML=sbInnerHTML(item);
+  el.addEventListener('click',()=>{switchTab('now');setViewingEvent(item.event);});
+  sbList.prepend(el);
+  sbCount.textContent=sbItems.length;
+}
+function highlightSb(id){
+  document.querySelectorAll('.sb-item').forEach(el=>el.classList.remove('active'));
+  if(!id) return;
+  const el=document.getElementById('sb-'+id);
+  if(el){el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+
+// ═══════════════════════════════════════════
+// NOW VIEW
+// ═══════════════════════════════════════════
+function goLive(){
+  isLive=true; liveBtn.classList.remove('show');
+  const latest=getLatestBall();
+  if(latest) showNowEvent(latest);
+}
+function setViewingEvent(ev){
+  isLive=false; liveBtn.classList.add('show');
+  showNowEvent(ev);
+}
+function showNowEvent(d){
+  nowEmpty.style.display='none'; nowContent.style.display='flex';
+  feedEmpty.style.display='none';
+  const item=sbItems.find(s=>s.event===d||(s.event?.id&&s.event.id===d?.id));
+  if(item) highlightSb(item.id);
+  const nowBadges=document.getElementById('nowRecordBadges');
+  if(nowBadges&&d.ball_kind==='Pitch') nowBadges.innerHTML='';
+  if(d.ball_kind==='Pitch') renderNowPitch(d);
+  else if(d.ball_kind==='Hit'){
+    const pid=d.play_id, play=pid?plays[pid]:null;
+    renderNowHit(d, play?.pitch||null);
+  }
+}
+
+function renderNowPitch(d){
+  const raw=d.raw?.data||{};
+  // Support both real TrackMan shape (raw.Pitch) and Ball-wrapper shape (raw.Ball)
+  const pitch=raw.Pitch||raw.Ball||{};
+  const rel=pitch.Release||{};
+  const mov=pitch.Movement||{};
+  const nineP=pitch.NineP||{};
+  const loc=pitch.Location||pitch.Plate||{};
+  const cnt=raw.Count||{};
+  const pt=d.predictions?.pitch_type, conf=d.predictions?.pitch_type_confidence;
+  const spd=rel.Speed!=null?(+rel.Speed).toFixed(1):null;
+  const spin=(rel.SpinRate??pitch.SpinRate)!=null?Math.round(+(rel.SpinRate??pitch.SpinRate)):null;
+  // Movement: prefer Movement block; fall back to NineP.Pfxz/Pfxx (v2.1+ sends inches there directly)
+  const ivbRaw=mov.InducedVertical??mov.InducedVertBreak??nineP.Pfxz??null;
+  const ivb=ivbRaw!=null?(+ivbRaw).toFixed(1):null;
+  const hbRaw=mov.Horizontal??mov.HorzBreak??nineP.Pfxx??null;
+  const hb=hbRaw!=null?(+hbRaw).toFixed(1):null;
+  const vaaRaw=rel.VerticalAngle??pitch.VertApprAngle??null;
+  const vaa=vaaRaw!=null?(+vaaRaw).toFixed(1):null;
+  const ext=rel.Extension!=null?(+rel.Extension).toFixed(1):null;
+  const plh=loc.Height??null, pls=loc.Side??null;
+  const balls=cnt.Balls??'?', stk=cnt.Strikes??'?';
+  const col=ptCol(pt);
+
+  document.getElementById('nowPitchContent').innerHTML=`
+    ${pt?`<div class="now-pt" style="color:${col}">${pt}</div><div class="now-conf">${conf!=null?(conf*100).toFixed(1)+'% confidence':''}</div>`
+        :`<div class="now-conf" style="color:#475569;margin-bottom:.75rem">Prediction unavailable</div>`}
+    <div class="now-players">
+      ${d.pitcher_name?`<span style="color:#93c5fd">⚾ ${d.pitcher_name}</span>`:''}
+      ${d.batter_name?`<span style="color:#fcd34d">🏏 ${d.batter_name}</span>`:''}
+      ${d.inning?`<span style="color:#6b7280">Inn ${d.inning} ${d.top_bottom||''}</span>`:''}
+      <span style="color:#64748b">Count ${balls}-${stk}</span>
+    </div>
+    <div class="now-stats">
+      <div class="stat"><div class="stat-l">Speed</div><div class="stat-v">${spd??'—'} mph</div></div>
+      <div class="stat"><div class="stat-l">Spin</div><div class="stat-v">${spin??'—'} rpm</div></div>
+      <div class="stat"><div class="stat-l">IVB</div><div class="stat-v">${G(ivb,v=>v+'"')}</div></div>
+      <div class="stat"><div class="stat-l">HBreak</div><div class="stat-v">${G(hb,v=>v+'"')}</div></div>
+      <div class="stat"><div class="stat-l">VAA</div><div class="stat-v">${G(vaa,v=>v+'°')}</div></div>
+      <div class="stat"><div class="stat-l">Ext</div><div class="stat-v">${G(ext,v=>v+' ft')}</div></div>
+    </div>`;
+  document.getElementById('nowHitContent').innerHTML='';
+  document.getElementById('hitAnimWrap').style.display='none';
+  document.getElementById('dongPanel').style.display='none';
+
+  animatePitch({plh,pls,ivb:+(ivb||0),hb:+(hb||0),spd:+(spd||90),col});
+  drawSideView({spd:+(spd||90),plh:plh??2.5,ivb:+(ivb||0)});
+}
+
+function renderNowHit(d, pitchD){
+  if(pitchD) renderNowPitch(pitchD);
+  const raw=d.raw?.data||{}, hit=raw.Hit||{}, launch=hit.Launch||{}, land=hit.LandingFlat||{};
+  const ev=launch.Speed!=null?(+launch.Speed).toFixed(1):null;
+  const la=launch.VerticalAngle!=null?(+launch.VerticalAngle).toFixed(1):null;
+  const dist=land.Distance?Math.round(land.Distance):null;
+  const bearing=land.Bearing??0;
+  const hp=d.predictions?.inplay_hit_prob, op=d.predictions?.inplay_out_prob;
+
+  document.getElementById('nowHitContent').innerHTML=`
+    <div class="hit-section">
+      <div style="font-size:.75rem;font-weight:600;color:#fb923c;margin-bottom:.45rem">
+        Batted Ball${hp!=null?` <span style="color:#94a3b8;font-weight:400">${(hp*100).toFixed(1)}% hit</span>`:''}
+      </div>
+      <div class="now-players">
+        ${d.batter_name?`<span style="color:#fcd34d">🏏 ${d.batter_name}</span>`:''}
+        ${d.inning?`<span style="color:#6b7280">Inn ${d.inning} ${d.top_bottom||''}</span>`:''}
+      </div>
+      <div class="now-stats">
+        <div class="stat"><div class="stat-l">Exit Velo</div><div class="stat-v">${ev??'—'} mph</div></div>
+        <div class="stat"><div class="stat-l">Launch °</div><div class="stat-v">${G(la,v=>v+'°')}</div></div>
+        <div class="stat"><div class="stat-l">Distance</div><div class="stat-v">${dist??'—'} ft</div></div>
+      </div>
+    </div>`;
+
+  document.getElementById('hitAnimWrap').style.display='block';
+  animateHit({bearing, distFt:+(dist||0), ev:+(ev||0), la:+(la||0), hp});
+
+  if(ev&&la&&dist){
+    const results=checkDong(+ev,+la,bearing,+dist);
+    if(results.some(r=>r.isHR)){
+      document.getElementById('dongPanel').style.display='block';
+      const container=document.getElementById('dongParks');
+      container.innerHTML='';
+      results.forEach(r=>{
+        const card=document.createElement('div');
+        card.className='dong-card';
+        const cv=drawMiniPark(r,bearing,+dist);
+        const short=r.name.replace(/ (Park|Stadium|Field|Point|BallPark)$/i,'').split(' ').slice(0,2).join(' ');
+        const label=document.createElement('div');
+        label.className='dong-name'+(r.isHR?' hr':'');
+        label.textContent=short;
+        card.appendChild(cv);
+        card.appendChild(label);
+        container.appendChild(card);
+      });
+    } else {
+      document.getElementById('dongPanel').style.display='none';
+    }
+  }
+}
+
+// ═══════════════════════════════════════════
+// PITCH ANIMATION — catcher view
+// ═══════════════════════════════════════════
+function animatePitch({plh,pls,ivb,hb,spd,col}){
+  if(animRaf){cancelAnimationFrame(animRaf);animRaf=null;}
+  const cv=document.getElementById('zoneCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  const scale=39, cx=W/2, gndY=H-18;
+  const zhw=17/24, zBot=1.5, zTop=3.5;
+  const wx=s=>cx+s*scale, wy=h=>gndY-h*scale;
+  const destX=wx(-(pls??0)), destY=wy(plh??2.5);  // negate side for catcher's view
+  // Release start: slight arm-side of center, at release height
+  const startX=wx((hb||0)*0.018), startY=wy(6.0);
+  // Bezier control point — ball curves toward final location
+  const cpX=destX+(hb||0)*1.6, cpY=destY+(ivb||0)*1.0;
+  const trail=[];
+  const t0=performance.now(), DUR=460;
+
+  function frame(now){
+    const raw=Math.min((now-t0)/DUR,1);
+    const t=raw*raw; // ease-in (accelerates toward plate)
+    const bx=(1-t)*(1-t)*startX+2*(1-t)*t*cpX+t*t*destX;
+    const by=(1-t)*(1-t)*startY+2*(1-t)*t*cpY+t*t*destY;
+    trail.push({x:bx,y:by,t});
+    ctx.clearRect(0,0,W,H);
+    drawZoneBg(ctx,W,H,wx,wy,zhw,zBot,zTop,cx,gndY,scale);
+    // Trail
+    const tLen=Math.min(trail.length,20);
+    for(let i=trail.length-tLen;i<trail.length-1;i++){
+      const p=trail[i], age=(trail.length-1-i)/tLen;
+      const r=(2+p.t*3)*(1-age*0.7);
+      ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2);
+      const alpha=Math.round((1-age)*90).toString(16).padStart(2,'0');
+      ctx.fillStyle=col+alpha; ctx.fill();
+    }
+    // Ball
+    const r=2.5+t*5.5;
+    ctx.beginPath(); ctx.arc(bx,by,r+3.5,0,Math.PI*2);
+    ctx.fillStyle=col+'28'; ctx.fill();
+    ctx.beginPath(); ctx.arc(bx,by,r,0,Math.PI*2);
+    ctx.fillStyle=col; ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.fill(); ctx.stroke();
+    if(raw<1){animRaf=requestAnimationFrame(frame);}
+    else{
+      // Final state
+      ctx.clearRect(0,0,W,H);
+      drawZoneBg(ctx,W,H,wx,wy,zhw,zBot,zTop,cx,gndY,scale);
+      // Path trace
+      ctx.beginPath(); ctx.moveTo(startX,startY);
+      ctx.quadraticCurveTo(cpX,cpY,destX,destY);
+      ctx.strokeStyle=col+'44'; ctx.lineWidth=1.5;
+      ctx.setLineDash([3,4]); ctx.stroke(); ctx.setLineDash([]);
+      // Glow
+      const gr=ctx.createRadialGradient(destX,destY,0,destX,destY,20);
+      gr.addColorStop(0,col+'55'); gr.addColorStop(1,col+'00');
+      ctx.beginPath(); ctx.arc(destX,destY,20,0,Math.PI*2);
+      ctx.fillStyle=gr; ctx.fill();
+      // Final dot
+      ctx.beginPath(); ctx.arc(destX,destY,7,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.strokeStyle='#fff'; ctx.lineWidth=1.5;
+      ctx.fill(); ctx.stroke();
+      animRaf=null;
+    }
+  }
+  animRaf=requestAnimationFrame(frame);
+}
+
+function drawZoneBg(ctx,W,H,wx,wy,zhw,zBot,zTop,cx,gndY,scale){
+  const zL=wx(-zhw), zR=wx(zhw), zT=wy(zTop), zB=wy(zBot);
+  const zW=zR-zL, zH=zB-zT;
+  const c1=zL+zW/3, c2=zL+2*zW/3, r1=zT+zH/3, r2=zT+2*zH/3;
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#0c2233';
+  ctx.fillRect(zL-15,zT-15,zW+30,zH+30);
+  ctx.fillStyle='#0d2035'; ctx.fillRect(zL,zT,zW,zH);
+  ctx.strokeStyle='#1e3a5f'; ctx.lineWidth=1;
+  [[c1,zT,c1,zB],[c2,zT,c2,zB],[zL,r1,zR,r1],[zL,r2,zR,r2]].forEach(([x1,y1,x2,y2])=>{
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  });
+  ctx.strokeStyle='#3b82f6'; ctx.lineWidth=2; ctx.strokeRect(zL,zT,zW,zH);
+  ctx.strokeStyle='#1e293b'; ctx.lineWidth=1;
+  ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(cx,zT-8); ctx.lineTo(cx,gndY); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#334155'; ctx.font='8px sans-serif'; ctx.textAlign='end';
+  ctx.fillText(zTop+"'",zL-3,zT+4); ctx.fillText(zBot+"'",zL-3,zB+4);
+  ctx.fillStyle='#1e3a5f'; ctx.font='7px sans-serif';
+  ctx.textAlign='start'; ctx.fillText('3B',zL+2,zT-4);
+  ctx.textAlign='end'; ctx.fillText('1B',zR-2,zT-4);
+  const pw=zhw*scale;
+  ctx.beginPath();
+  ctx.moveTo(cx-pw,gndY); ctx.lineTo(cx+pw,gndY); ctx.lineTo(cx+pw+6,gndY+7);
+  ctx.lineTo(cx,gndY+15); ctx.lineTo(cx-pw-6,gndY+7); ctx.closePath();
+  ctx.fillStyle='#94a3b8'; ctx.globalAlpha=0.45; ctx.fill(); ctx.globalAlpha=1;
+}
+
+// ═══════════════════════════════════════════
+// SIDE VIEW — trajectory arc
+// ═══════════════════════════════════════════
+function drawSideView({spd,plh,ivb}){
+  const cv=document.getElementById('sideCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height;
+  const PL=26, PR=8, PT=8, PB=20;
+  const cW=W-PL-PR, cH=H-PT-PB;
+  const MAXH=8, PLATE=60.5;
+  const toX=d=>PL+d/PLATE*cW, toY=h=>PT+(MAXH-h)/MAXH*cH;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,H);
+  // Grid
+  ctx.strokeStyle='#1e3a5f'; ctx.lineWidth=1;
+  [1,2,3,4,5,6,7].forEach(h=>{
+    const y=toY(h);
+    ctx.beginPath(); ctx.moveTo(PL,y); ctx.lineTo(W-PR,y); ctx.stroke();
+    ctx.fillStyle='#334155'; ctx.font='7px sans-serif'; ctx.textAlign='end';
+    ctx.fillText(h+"'",PL-2,y+3);
+  });
+  ctx.strokeStyle='#1e3a5f'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(PL,toY(0)); ctx.lineTo(W-PR,toY(0)); ctx.stroke();
+  // Zone at plate
+  ctx.fillStyle='#0d203580';
+  ctx.fillRect(W-PR-5,toY(3.5),5,toY(1.5)-toY(3.5));
+  ctx.strokeStyle='#3b82f650'; ctx.lineWidth=1;
+  ctx.strokeRect(W-PR-5,toY(3.5),5,toY(1.5)-toY(3.5));
+  // Physics arc
+  const releaseH=5.7, ft=PLATE/(spd*1.46667);
+  const gravMid=0.5*32.2*Math.pow(ft*0.5,2);
+  const ivbFt=(ivb||0)/12;
+  const midY=(releaseH+plh)/2-gravMid+ivbFt*0.55;
+  const N=40, pts=[];
+  for(let i=0;i<=N;i++){
+    const t=i/N;
+    const x=(1-t)*(1-t)*0+2*(1-t)*t*30.25+t*t*60.5;
+    const h=(1-t)*(1-t)*releaseH+2*(1-t)*t*midY+t*t*plh;
+    pts.push({x,h});
+  }
+  ctx.beginPath(); ctx.moveTo(toX(pts[0].x),toY(pts[0].h));
+  for(let i=1;i<pts.length;i++) ctx.lineTo(toX(pts[i].x),toY(pts[i].h));
+  ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2; ctx.stroke();
+  // Release dot
+  ctx.beginPath(); ctx.arc(toX(0),toY(releaseH),4,0,Math.PI*2);
+  ctx.fillStyle='#38bdf8'; ctx.fill();
+  // Plate dot
+  ctx.beginPath(); ctx.arc(toX(60.5),toY(plh),5,0,Math.PI*2);
+  ctx.fillStyle='#f97316'; ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.fill(); ctx.stroke();
+  // Labels
+  ctx.fillStyle='#475569'; ctx.font='7px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('0',PL,H-3); ctx.fillText('60.5ft',W-PR,H-3);
+}
+
+// ═══════════════════════════════════════════
+// HIT ANIMATION — spray chart
+// ═══════════════════════════════════════════
+function animateHit({bearing,distFt,ev,la,hp}){
+  const cv=document.getElementById('sprayCanvas');
+  const ctx=cv.getContext('2d');
+  const S=cv.width;
+  const plate={x:S/2,y:S-13};
+  const scale=(S-20)/420;
+  function toXY(deg,ft){
+    const rad=deg*Math.PI/180,d=Math.min(ft,430)*scale;
+    return {x:plate.x+Math.sin(rad)*d,y:plate.y-Math.cos(rad)*d};
+  }
+  const dest=toXY(bearing,distFt);
+  const col=ev>100?'#ef4444':ev>90?'#f97316':ev>80?'#eab308':'#60a5fa';
+  if(animRaf){cancelAnimationFrame(animRaf);animRaf=null;}
+  const t0=performance.now(), DUR=680;
+  function frame(now){
+    const raw=Math.min((now-t0)/DUR,1);
+    const t=raw<0.5?2*raw*raw:-1+(4-2*raw)*raw;
+    ctx.clearRect(0,0,S,S);
+    drawSprayBg(ctx,S,plate,scale,toXY);
+    const cx2=plate.x+(dest.x-plate.x)*t, cy2=plate.y+(dest.y-plate.y)*t;
+    ctx.beginPath(); ctx.moveTo(plate.x,plate.y); ctx.lineTo(cx2,cy2);
+    ctx.strokeStyle=col+'55'; ctx.lineWidth=1.5; ctx.setLineDash([3,4]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(cx2,cy2,5.5,0,Math.PI*2);
+    ctx.fillStyle=col+'44'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx2,cy2,3.5,0,Math.PI*2);
+    ctx.fillStyle=col; ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.fill(); ctx.stroke();
+    if(raw<1){animRaf=requestAnimationFrame(frame);}
+    else{
+      ctx.beginPath(); ctx.arc(dest.x,dest.y,11,0,Math.PI*2);
+      ctx.fillStyle=col+'33'; ctx.fill();
+      if(distFt>0){
+        ctx.fillStyle='#f8fafc'; ctx.font='bold 8px sans-serif'; ctx.textAlign='center';
+        ctx.fillText(Math.round(distFt)+' ft',S/2,S-1);
+      }
+      animRaf=null;
+    }
+  }
+  animRaf=requestAnimationFrame(frame);
+}
+
+function drawSprayBg(ctx,S,plate,scale,toXY){
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,S,S);
+  ctx.beginPath(); ctx.moveTo(plate.x,plate.y);
+  ctx.arc(plate.x,plate.y,430*scale,-Math.PI*3/4,-Math.PI/4,false);
+  ctx.closePath(); ctx.fillStyle='#14532d'; ctx.fill();
+  ctx.beginPath(); ctx.arc(plate.x,plate.y-60*scale,95*scale,0,Math.PI*2);
+  ctx.fillStyle='#78350f'; ctx.fill();
+  ctx.beginPath(); ctx.arc(plate.x,plate.y-60*scale,68*scale,0,Math.PI*2);
+  ctx.fillStyle='#166534'; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(plate.x,plate.y,395*scale,-Math.PI*3/4,-Math.PI/4,false);
+  ctx.arc(plate.x,plate.y,370*scale,-Math.PI/4,-Math.PI*3/4,true);
+  ctx.closePath(); ctx.fillStyle='#92400e44'; ctx.fill();
+  ctx.beginPath(); ctx.arc(plate.x,plate.y,395*scale,-Math.PI*3/4,-Math.PI/4,false);
+  ctx.strokeStyle='#4ade8055'; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle='#ffffff44'; ctx.lineWidth=1.5; ctx.setLineDash([4,4]);
+  const lf=toXY(-45,410), rf=toXY(45,410);
+  ctx.beginPath(); ctx.moveTo(plate.x,plate.y); ctx.lineTo(lf.x,lf.y);
+  ctx.moveTo(plate.x,plate.y); ctx.lineTo(rf.x,rf.y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#fbbf2466';
+  [[45,127],[0,127],[-45,127]].forEach(([a,d])=>{const p=toXY(a,d);ctx.fillRect(p.x-3,p.y-3,6,6);});
+  ctx.fillStyle='#fff'; ctx.fillRect(plate.x-3,plate.y-3,6,6);
+}
+
+// ═══════════════════════════════════════════
+// MINI PARK CANVAS
+// ═══════════════════════════════════════════
+function drawMiniPark(result,bearing,distFt){
+  const W=124,H=108;
+  const cv=document.createElement('canvas');
+  cv.width=W; cv.height=H;
+  const ctx=cv.getContext('2d');
+  const park=PARKS[result.name];
+  const plate={x:W/2,y:H-9};
+
+  // Scale: fit largest fence distance into available height
+  const maxDist=Math.max(park.leftFoul,park.leftCenter,park.center,park.rightCenter,park.rightFoul);
+  const scale=(H-20)/maxDist;
+
+  // Coordinate helper — bearing system: 0=CF, ±45=foul lines
+  function xy(deg,ft){
+    const r=deg*Math.PI/180;
+    return {x:plate.x+Math.sin(r)*ft*scale, y:plate.y-Math.cos(r)*ft*scale};
+  }
+
+  // Map 5 fence key points to display angles (-45=LF foul, -22.5=LC, 0=CF, 22.5=RC, 45=RF foul)
+  const DA=[-45,-22.5,0,22.5,45];
+  const WHK=['wallHeightLeftFoul','wallHeightLeftCenter','wallHeightCenter','wallHeightRightCenter','wallHeightRightFoul'];
+  const fp=FENCE_KEYS.map((k,i)=>({p:xy(DA[i],park[k]),d:park[k],wh:park[WHK[i]]??8}));
+
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,H);
+
+  // Fair territory fill via dense linear interpolation between 5 fence key points
+  ctx.beginPath(); ctx.moveTo(plate.x,plate.y);
+  for(let deg=-45;deg<=45;deg+=1){
+    const t=(deg+45)/90*4, i=Math.min(3,Math.floor(t)), f=t-i;
+    const p=xy(deg, fp[i].d*(1-f)+fp[i+1].d*f);
+    ctx.lineTo(p.x,p.y);
+  }
+  ctx.closePath();
+  ctx.fillStyle=result.isHR?'#14532d55':'#0d1a0d30'; ctx.fill();
+
+  // Infield dirt circle
+  const dirtR=80*scale;
+  ctx.beginPath(); ctx.arc(plate.x,plate.y-dirtR*0.78,dirtR*0.68,0,Math.PI*2);
+  ctx.fillStyle='#1a0e0840'; ctx.fill();
+
+  // Bases
+  [[45,127],[0,127],[-45,127]].forEach(([a,d])=>{
+    const p=xy(a,d); ctx.fillStyle='#fbbf2455';
+    ctx.fillRect(p.x-2,p.y-2,4,4);
+  });
+  ctx.fillStyle='#fbbf2455'; ctx.fillRect(plate.x-2,plate.y-2,4,4);
+
+  // Smooth fence via Catmull-Rom → Bezier, segments colored by wall height
+  const pts=fp.map(f=>f.p);
+  const segs=pts.slice(0,-1).map((_,i)=>{
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    return {
+      cp1:{x:p1.x+(p2.x-p0.x)/6, y:p1.y+(p2.y-p0.y)/6},
+      cp2:{x:p2.x-(p3.x-p1.x)/6, y:p2.y-(p3.y-p1.y)/6},
+      end:p2
+    };
+  });
+  segs.forEach((s,i)=>{
+    const wh=(fp[i].wh+fp[i+1].wh)/2;
+    // Wall height color: red=tall(25+ft), orange=medium(15+), gray=short
+    const wallCol=result.isHR?'#4ade80': wh>=25?'#ef4444': wh>=15?'#f97316': '#64748b';
+    const lw=result.isHR?2: wh>=20?2.5: 1.5;
+    ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y);
+    ctx.bezierCurveTo(s.cp1.x,s.cp1.y,s.cp2.x,s.cp2.y,s.end.x,s.end.y);
+    ctx.strokeStyle=wallCol; ctx.lineWidth=lw; ctx.stroke();
+  });
+
+  // Foul lines
+  ctx.strokeStyle='#ffffff22'; ctx.lineWidth=1; ctx.setLineDash([2,3]);
+  ctx.beginPath();
+  ctx.moveTo(plate.x,plate.y); ctx.lineTo(fp[0].p.x,fp[0].p.y);
+  ctx.moveTo(plate.x,plate.y); ctx.lineTo(fp[4].p.x,fp[4].p.y);
+  ctx.stroke(); ctx.setLineDash([]);
+
+  // Distance labels at LF foul, CF, RF foul
+  ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.font='6px sans-serif';
+  [[0,'#94a3b8'],[2,'#e2e8f0'],[4,'#94a3b8']].forEach(([i,col])=>{
+    ctx.fillStyle=col;
+    if(i===2) ctx.font='bold 6.5px sans-serif';
+    ctx.fillText(fp[i].d, fp[i].p.x, fp[i].p.y-2);
+    ctx.font='6px sans-serif';
+  });
+  ctx.textBaseline='alphabetic';
+
+  // Landing spot
+  if(distFt>0){
+    const clampedBearing=Math.max(-60,Math.min(60,bearing));
+    const pos=xy(clampedBearing,distFt);
+    if(pos.y>0&&pos.y<H){
+      ctx.beginPath(); ctx.arc(pos.x,pos.y,5,0,Math.PI*2);
+      ctx.fillStyle=result.isHR?'#4ade8044':'#f8717144'; ctx.fill();
+      ctx.beginPath(); ctx.arc(pos.x,pos.y,3,0,Math.PI*2);
+      ctx.fillStyle=result.isHR?'#4ade80':'#f87171';
+      ctx.strokeStyle='#ffffffaa'; ctx.lineWidth=0.8; ctx.fill(); ctx.stroke();
+    }
+  }
+
+  // HR badge
+  if(result.isHR){
+    ctx.fillStyle='#4ade80'; ctx.font='bold 7.5px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('HR',W/2,9);
+  }
+
+  cv.style.borderRadius='5px';
+  return cv;
+}
+
+// ═══════════════════════════════════════════
+// FEED TAB — card builders (preserved)
+// ═══════════════════════════════════════════
+function buildPitchCard(d){
+  const raw=d.raw?.data||{}, pitch=raw.Pitch||{};
+  const rel=pitch.Release||{}, mov=pitch.Movement||{}, loc=pitch.Location||{}, cnt=raw.Count||{};
+  const pt=d.predictions?.pitch_type, conf=d.predictions?.pitch_type_confidence;
+  const spd=fmt1(rel.Speed), spin=rel.SpinRate?Math.round(rel.SpinRate):'—';
+  const ivb=fmt1(mov.InducedVertical), hb=fmt1(mov.Horizontal);
+  const vaa=fmt1(rel.VerticalAngle), ext=fmt1(rel.Extension);
+  const balls=cnt.Balls??'?', stk=cnt.Strikes??'?';
+  const plh=loc.Height??null, pls=loc.Side??null;
+  const card=document.createElement('div'); card.className='card pitch';
+  const vizId='viz-'+(d.id||Math.random());
+  card.innerHTML=`<div class="card-body">
+    <div class="card-info">
+      <div class="card-hdr">
+        <span class="badge pitch">Pitch</span>
+        ${raw._mock?'<span class="badge mock">mock</span>':''}
+        <span class="meta">${d.venue_name||''}</span>
+        <span class="ts">${fmtTime(d.received_at)}</span>
+      </div>
+      ${(d.pitcher_name||d.batter_name)?`<div style="display:flex;gap:.9rem;margin-bottom:.28rem;font-size:.77rem">
+        ${d.pitcher_name?`<span style="color:#93c5fd">⚾ ${d.pitcher_name}</span>`:''}
+        ${d.batter_name?`<span style="color:#fcd34d">🏏 ${d.batter_name}</span>`:''}
+        ${d.inning?`<span style="color:#6b7280">Inn ${d.inning} ${d.top_bottom||''}</span>`:''}
+      </div>`:''}
+      ${pt?`<div class="pt-name">${pt}</div><div class="pt-conf">${conf!=null?(conf*100).toFixed(1)+'% confidence':''}</div>`
+          :`<div class="pt-conf" style="color:#475569">Prediction unavailable</div>`}
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-l">Speed</div><div class="stat-v">${spd} mph</div></div>
+        <div class="stat"><div class="stat-l">Spin</div><div class="stat-v">${spin} rpm</div></div>
+        <div class="stat"><div class="stat-l">IVB</div><div class="stat-v">${G(ivb!=null&&ivb!=='—'?ivb:null,v=>v+'"')}</div></div>
+        <div class="stat"><div class="stat-l">HBreak</div><div class="stat-v">${G(hb!=null&&hb!=='—'?hb:null,v=>v+'"')}</div></div>
+        <div class="stat"><div class="stat-l">VAA</div><div class="stat-v">${G(vaa!=null&&vaa!=='—'?vaa:null,v=>v+'°')}</div></div>
+        <div class="stat"><div class="stat-l">Ext</div><div class="stat-v">${G(ext!=null&&ext!=='—'?ext:null,v=>v+' ft')}</div></div>
+        <div class="stat"><div class="stat-l">Count</div><div class="stat-v">${balls}-${stk}</div></div>
+      </div>
+    </div>
+    <div class="card-viz" id="${vizId}">
+      ${strikeSVG(plh,pls)}
+      <div style="font-size:.6rem;color:#475569;text-align:center">${plh!=null?`H:${plh.toFixed(2)} S:${(pls||0).toFixed(2)}`:'no location'}</div>
+    </div>
+  </div>`;
+  return {card,infoEl:card.querySelector('.card-info')};
+}
+
+function appendHitToCard(infoEl,card,d,pid){
+  const raw=d.raw?.data||{}, hit=raw.Hit||{}, launch=hit.Launch||{}, land=hit.LandingFlat||{};
+  const ev=fmt1(launch.Speed), la=fmt1(launch.VerticalAngle);
+  const dist=land.Distance?Math.round(land.Distance):'—';
+  const bearing=land.Bearing??0;
+  const hp=d.predictions?.inplay_hit_prob, op=d.predictions?.inplay_out_prob;
+  const sec=document.createElement('div'); sec.className='hit-divider';
+  sec.innerHTML=`<div class="hit-hdr"><span class="badge hit">Hit</span>
+    ${hp!=null?`<span class="hit-prob">${(hp*100).toFixed(1)}% hit / ${(op*100).toFixed(1)}% out</span>`:''}</div>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-l">Exit Velo</div><div class="stat-v">${ev} mph</div></div>
+      <div class="stat"><div class="stat-l">Launch °</div><div class="stat-v">${G(la!=null&&la!=='—'?la:null,v=>v+'°')}</div></div>
+      <div class="stat"><div class="stat-l">Distance</div><div class="stat-v">${dist} ft</div></div>
+    </div>`;
+  infoEl.appendChild(sec);
+  const vizEl=card.querySelector('#viz-'+(d.id||''))||card.querySelector('.card-viz');
+  if(vizEl){const w=document.createElement('div');w.style.marginTop='.3rem';w.appendChild(sprayCv(bearing,land.Distance||0,hp));vizEl.appendChild(w);}
+}
+
+function buildHitCard(d){
+  const raw=d.raw?.data||{}, hit=raw.Hit||{}, launch=hit.Launch||{}, land=hit.LandingFlat||{};
+  const ev=fmt1(launch.Speed), la=fmt1(launch.VerticalAngle);
+  const dist=land.Distance?Math.round(land.Distance):'—', bearing=land.Bearing??0;
+  const hp=d.predictions?.inplay_hit_prob, op=d.predictions?.inplay_out_prob;
+  const card=document.createElement('div'); card.className='card hit';
+  const vizId='viz-'+(d.id||Math.random());
+  card.innerHTML=`<div class="card-body">
+    <div class="card-info">
+      <div class="card-hdr"><span class="badge hit">Hit</span>${raw._mock?'<span class="badge mock">mock</span>':''}
+        <span class="meta">${d.venue_name||''}</span><span class="ts">${fmtTime(d.received_at)}</span>
+      </div>
+      ${(d.pitcher_name||d.batter_name)?`<div style="display:flex;gap:.9rem;margin-bottom:.28rem;font-size:.77rem">
+        ${d.pitcher_name?`<span style="color:#93c5fd">⚾ ${d.pitcher_name}</span>`:''}
+        ${d.batter_name?`<span style="color:#fcd34d">🏏 ${d.batter_name}</span>`:''}
+        ${d.inning?`<span style="color:#6b7280">Inn ${d.inning} ${d.top_bottom||''}</span>`:''}
+      </div>`:''}
+      ${hp!=null?`<div class="pt-name">${(hp*100).toFixed(1)}% hit</div><div class="pt-conf">${(op*100).toFixed(1)}% out</div>`:''}
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-l">Exit Velo</div><div class="stat-v">${ev} mph</div></div>
+        <div class="stat"><div class="stat-l">Launch °</div><div class="stat-v">${G(la!=null&&la!=='—'?la:null,v=>v+'°')}</div></div>
+        <div class="stat"><div class="stat-l">Distance</div><div class="stat-v">${dist} ft</div></div>
+      </div>
+    </div>
+    <div class="card-viz" id="${vizId}"></div>
+  </div>`;
+  card.querySelector('#'+vizId).appendChild(sprayCv(bearing,land.Distance||0,hp));
+  return {card,infoEl:card.querySelector('.card-info')};
+}
+
+// ─── Strike zone SVG (feed cards) ──────────────
+function strikeSVG(plh,pls){
+  const W=172,H=210,scale=39,cx=W/2,gndY=H-18;
+  const zhw=17/24,zBot=1.5,zTop=3.5;
+  const wx=s=>cx+s*scale,wy=h=>gndY-h*scale;
+  const zL=wx(-zhw),zR=wx(zhw),zT=wy(zTop),zB=wy(zBot);
+  const zW=zR-zL,zH=zB-zT,c1=zL+zW/3,c2=zL+2*zW/3,r1=zT+zH/3,r2=zT+2*zH/3;
+  let dot='';
+  if(plh!=null&&pls!=null){
+    const dx=wx(pls),dy=wy(plh);
+    const inZ=Math.abs(pls)<=zhw+0.1&&plh>=zBot-0.12&&plh<=zTop+0.12;
+    const edge=!inZ&&Math.abs(pls)<=zhw+0.25&&plh>=zBot-0.25&&plh<=zTop+0.25;
+    const col=inZ?'#f97316':edge?'#facc15':'#60a5fa';
+    dot=`<circle cx="${dx}" cy="${dy}" r="12" fill="${col}30"/><circle cx="${dx}" cy="${dy}" r="5" fill="${col}" stroke="white" stroke-width="1.5"/>`;
+  }
+  const pw=zhw*scale, pts=`${cx-pw},${gndY} ${cx+pw},${gndY} ${cx+pw+6},${gndY+7} ${cx},${gndY+15} ${cx-pw-6},${gndY+7}`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <rect x="${zL-14}" y="${zT-14}" width="${zW+28}" height="${zH+28}" fill="#0c2233" rx="4"/>
+  <rect x="${zL}" y="${zT}" width="${zW}" height="${zH}" fill="#0d2035"/>
+  <line x1="${c1}" y1="${zT}" x2="${c1}" y2="${zB}" stroke="#1e3a5f" stroke-width="1"/>
+  <line x1="${c2}" y1="${zT}" x2="${c2}" y2="${zB}" stroke="#1e3a5f" stroke-width="1"/>
+  <line x1="${zL}" y1="${r1}" x2="${zR}" y2="${r1}" stroke="#1e3a5f" stroke-width="1"/>
+  <line x1="${zL}" y1="${r2}" x2="${zR}" y2="${r2}" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="${zL}" y="${zT}" width="${zW}" height="${zH}" fill="none" stroke="#3b82f6" stroke-width="2" rx="1"/>
+  <line x1="${cx}" y1="${zT-8}" x2="${cx}" y2="${gndY}" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4"/>
+  <text x="${zL-3}" y="${zT+4}" font-size="8" fill="#334155" text-anchor="end">${zTop}'</text>
+  <text x="${zL-3}" y="${zB+4}" font-size="8" fill="#334155" text-anchor="end">${zBot}'</text>
+  <text x="${zL+2}" y="${zT-4}" font-size="7" fill="#1e3a5f">3B</text>
+  <text x="${zR-8}" y="${zT-4}" font-size="7" fill="#1e3a5f">1B</text>
+  <polygon points="${pts}" fill="#94a3b8" opacity=".45"/>
+  ${dot}</svg>`;
+}
+
+// ─── Spray canvas (feed cards) ─────────────────
+function sprayCv(bearing,distFt,hp){
+  const S=172, cv=document.createElement('canvas');
+  cv.width=cv.height=S;
+  const ctx=cv.getContext('2d'), plate={x:S/2,y:S-13};
+  const scale=(S-20)/420;
+  function toXY(deg,ft){const rad=deg*Math.PI/180,d=Math.min(ft,430)*scale;return {x:plate.x+Math.sin(rad)*d,y:plate.y-Math.cos(rad)*d};}
+  drawSprayBg(ctx,S,plate,scale,toXY);
+  if(distFt>0){
+    const pos=toXY(bearing,distFt);
+    const col=hp==null?'#60a5fa':hp>0.5?'#4ade80':'#f87171';
+    ctx.beginPath();ctx.arc(pos.x,pos.y,9,0,Math.PI*2);ctx.fillStyle=col+'44';ctx.fill();
+    ctx.beginPath();ctx.moveTo(plate.x,plate.y);ctx.lineTo(pos.x,pos.y);
+    ctx.strokeStyle=col+'55';ctx.lineWidth=1.2;ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(pos.x,pos.y,4.5,0,Math.PI*2);
+    ctx.fillStyle=col;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f8fafc';ctx.font='bold 8px sans-serif';ctx.textAlign='center';
+    ctx.fillText(Math.round(distFt)+' ft',S/2,S-1);
+  }
+  return cv;
+}
+
+// ═══════════════════════════════════════════
+// STATS TAB
+// ═══════════════════════════════════════════
+let activeStatsSub='overview';
+function switchStatsSub(btn){
+  const sub=btn.dataset.sub;
+  activeStatsSub=sub;
+  document.querySelectorAll('.stats-sub-btn').forEach(b=>b.classList.toggle('active',b.dataset.sub===sub));
+  document.querySelectorAll('.stats-sub-panel').forEach(p=>p.classList.toggle('active',p.id==='sp-'+sub));
+  if(sub==='overview'){renderStatsOverview();}
+  else if(sub==='breakdowns') renderPitcherBreakdowns();
+  else if(sub==='batters') renderBatterBreakdowns();
+  else if(sub==='matchups') renderMatchupsView();
+  else if(sub==='illustrator') renderIllustratorView();
+}
+function renderStats(){
+  const has=allPitches.length||allHits.length;
+  statsEmpty.style.display=has?'none':'';
+  statsContent.style.display=has?'flex':'none';
+  if(!has) return;
+  if(activeStatsSub==='overview') renderStatsOverview();
+  else if(activeStatsSub==='breakdowns') renderPitcherBreakdowns();
+  else if(activeStatsSub==='batters') renderBatterBreakdowns();
+  else if(activeStatsSub==='matchups') renderMatchupsView();
+  else if(activeStatsSub==='illustrator') renderIllustratorView();
+}
+function renderStatsOverview(){
+  renderStatsSpray();
+  const sel=document.getElementById('pitcherSel');
+  const cur=sel.value;
+  const pitchers=new Set(allPitches.map(d=>d.pitcher_name).filter(Boolean));
+  sel.innerHTML='<option value="">All Pitchers</option>';
+  [...pitchers].sort().forEach(n=>{
+    const o=document.createElement('option');
+    o.value=n;o.textContent=n;if(n===cur)o.selected=true;
+    sel.appendChild(o);
+  });
+  renderUsage();
+  renderLeaders();
+  renderMovementChart();
+  renderBarrelChart();
+}
+
+let statsSprayDots=[];
+function renderStatsSpray(){
+  statsSprayDots=[];
+  const cv=document.getElementById('statsSpray');
+  const ctx=cv.getContext('2d'), S=cv.width;
+  const plate={x:S/2,y:S-13};
+  const scale=(S-20)/420;
+  function toXY(deg,ft){const rad=deg*Math.PI/180,d=Math.min(ft,430)*scale;return {x:plate.x+Math.sin(rad)*d,y:plate.y-Math.cos(rad)*d};}
+  ctx.clearRect(0,0,S,S);
+  drawSprayBg(ctx,S,plate,scale,toXY);
+  allHits.forEach(d=>{
+    const raw=d.raw?.data||{}, land=(raw.Hit||{}).LandingFlat||{}, launch=(raw.Hit||{}).Launch||{};
+    const dist=land.Distance||0, bearing=land.Bearing??0, ev=launch.Speed||0;
+    if(!dist) return;
+    const pos=toXY(bearing,dist);
+    const col=ev>100?'#ef4444':ev>90?'#f97316':ev>80?'#eab308':'#60a5fa';
+    ctx.beginPath();ctx.arc(pos.x,pos.y,5,0,Math.PI*2);
+    ctx.fillStyle=col+'cc';ctx.strokeStyle='#fff2';ctx.lineWidth=0.5;ctx.fill();ctx.stroke();
+    statsSprayDots.push({x:pos.x,y:pos.y,r:8,d,ev:+ev,dist:+dist,bearing:+bearing,launch,land});
+  });
+  [{c:'#ef4444',l:'100+'},{c:'#f97316',l:'90-99'},{c:'#eab308',l:'80-89'},{c:'#60a5fa',l:'<80'}].forEach((item,i)=>{
+    const lx=5,ly=5+i*13;
+    ctx.beginPath();ctx.arc(lx+4,ly+4,4,0,Math.PI*2);ctx.fillStyle=item.c;ctx.fill();
+    ctx.fillStyle='#94a3b8';ctx.font='7px sans-serif';ctx.textAlign='left';ctx.fillText(item.l,lx+11,ly+8);
+  });
+  cv.onclick=(e)=>{
+    const rect=cv.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)*(S/rect.width), my=(e.clientY-rect.top)*(S/rect.height);
+    const hit=statsSprayDots.find(dot=>Math.hypot(dot.x-mx,dot.y-my)<=dot.r);
+    if(hit) showSprayPopup(e,hit);
+  };
+}
+function showSprayPopup(e,info){
+  document.getElementById('sprayPopup')?.remove();
+  const d=info.d, la=info.launch?.VerticalAngle!=null?(+info.launch.VerticalAngle).toFixed(1):'–';
+  const raw=d.raw?.data||{}, pr=raw.PlayResult||'';
+  const popup=document.createElement('div');
+  popup.id='sprayPopup'; popup.className='spray-popup';
+  popup.style.left=(e.clientX+12)+'px'; popup.style.top=(e.clientY-10)+'px';
+  popup.innerHTML=`<span class="spray-popup-close" onclick="document.getElementById('sprayPopup')?.remove()">✕</span>
+    ${d.batter_name?`<div style="font-weight:700;color:#fcd34d;margin-bottom:.3rem">${d.batter_name}</div>`:''}
+    ${d.pitcher_name?`<div style="color:#93c5fd;font-size:.7rem;margin-bottom:.25rem">vs ${d.pitcher_name}</div>`:''}
+    ${d.inning?`<div style="color:#64748b;font-size:.67rem;margin-bottom:.4rem">Inn ${d.inning} ${d.top_bottom||''}</div>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.22rem .55rem">
+      <div><span style="color:#64748b">EV</span> <b style="color:#fb923c">${info.ev?info.ev.toFixed(1)+' mph':'–'}</b></div>
+      <div><span style="color:#64748b">LA</span> <b>${G(la&&la!=='–'?la:null,v=>v+'°')}</b></div>
+      <div><span style="color:#64748b">Dist</span> <b>${info.dist?Math.round(info.dist)+' ft':'–'}</b></div>
+      <div><span style="color:#64748b">Dir</span> <b>${info.bearing!=null?info.bearing.toFixed(0)+'°':'–'}</b></div>
+      ${pr?`<div style="grid-column:1/-1"><span style="color:#64748b">Result</span> <b style="color:#4ade80">${pr}</b></div>`:''}
+    </div>`;
+  document.body.appendChild(popup);
+  setTimeout(()=>{
+    document.addEventListener('click',function rem(ev2){
+      if(!popup.contains(ev2.target)){popup.remove();document.removeEventListener('click',rem);}
+    });
+  },80);
+}
+
+// ═══════════════════════════════════════════
+// AT-BAT SEQUENCE
+// ═══════════════════════════════════════════
+function renderAtBatSequence(){
+  const panel=document.getElementById('atBatSeqPanel');
+  const seq=document.getElementById('atBatSeq');
+  if(!panel||!seq) return;
+  if(!atBatPitches.length){ panel.style.display='none'; return; }
+  panel.style.display='';
+  seq.innerHTML=atBatPitches.map((p,i)=>{
+    const col=ptCol(p.pt);
+    const isLast=i===atBatPitches.length-1;
+    const abbr=p.pt.split(/[\s-]/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||p.pt.slice(0,3).toUpperCase();
+    return `<div class="ab-chip${isLast?' latest':''}" style="border-color:${isLast?'#38bdf8':col+'55'}">
+      <span class="ac-type" style="color:${col}">${abbr}</span>
+      <span class="ac-spd">${p.spd?p.spd+' mph':''}</span>
+      <span class="ac-result">${p.result||''}</span>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// MOVEMENT CHART (IVB vs HB) — all pitches
+// ═══════════════════════════════════════════
+function renderMovementChart(){
+  const cv=document.getElementById('movementChart');
+  if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const PAD=28, cx=W/2, cy=H/2, sc=(W-PAD*2)/44;
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,H);
+  // Grid
+  ctx.strokeStyle='#1e3a5f'; ctx.lineWidth=0.5;
+  for(let v=-20;v<=20;v+=5){
+    const x=cx+v*sc, y=cy-v*sc;
+    ctx.beginPath();ctx.moveTo(x,PAD);ctx.lineTo(x,H-PAD);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(PAD,y);ctx.lineTo(W-PAD,y);ctx.stroke();
+    ctx.fillStyle='#334155';ctx.font='7px sans-serif';
+    ctx.textAlign='center';ctx.fillText(v,x,H-PAD+8);
+    ctx.textAlign='right';ctx.fillText(v,PAD-2,y+3);
+  }
+  ctx.strokeStyle='#475569';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx,PAD);ctx.lineTo(cx,H-PAD);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(PAD,cy);ctx.lineTo(W-PAD,cy);ctx.stroke();
+  ctx.fillStyle='#64748b';ctx.font='8px sans-serif';
+  ctx.textAlign='center';ctx.fillText('HB →',W-PAD+10,cy+3);
+  ctx.fillText('IVB',cx,PAD-5);
+  if(!allPitches.length){
+    ctx.fillStyle='#334155';ctx.font='11px sans-serif';ctx.textAlign='center';
+    ctx.fillText('No pitch data yet',cx,cy);return;
+  }
+  const rows=buildAllRows();
+  rows.forEach(r=>{
+    if(r.InducedVertBreak==null||r.HorzBreak==null)return;
+    const col=ptCol(r.AutoPitchType||'');
+    ctx.beginPath();ctx.arc(cx+r.HorzBreak*sc,cy-r.InducedVertBreak*sc,2.5,0,Math.PI*2);
+    ctx.fillStyle=col+'55';ctx.fill();
+  });
+  // Centroids per type
+  const groups={};
+  rows.forEach(r=>{
+    if(r.InducedVertBreak==null||r.HorzBreak==null)return;
+    const t=r.AutoPitchType||'Unknown';
+    if(!groups[t]){groups[t]={ivbs:[],hbs:[]};}
+    groups[t].ivbs.push(+r.InducedVertBreak);groups[t].hbs.push(+r.HorzBreak);
+  });
+  Object.entries(groups).forEach(([pt,{ivbs,hbs}])=>{
+    if(!ivbs.length)return;
+    const col=ptCol(pt);
+    const ai=ivbs.reduce((a,b)=>a+b,0)/ivbs.length, ah=hbs.reduce((a,b)=>a+b,0)/hbs.length;
+    ctx.beginPath();ctx.arc(cx+ah*sc,cy-ai*sc,7,0,Math.PI*2);
+    ctx.fillStyle=col;ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 7px sans-serif';ctx.textAlign='center';
+    ctx.fillText(pt.split(/[\s-]/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),cx+ah*sc,cy-ai*sc+2.5);
+  });
+}
+
+// ═══════════════════════════════════════════
+// BARREL ZONE CHART (EV vs LA)
+// ═══════════════════════════════════════════
+function renderBarrelChart(){
+  const cv=document.getElementById('barrelChart');
+  if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const PAD=30;
+  // Axis ranges: EV 50–120 mph, LA -30 to 60 deg
+  const evMin=50,evMax=120,laMin=-30,laMax=60;
+  const toX=la=>PAD+(la-laMin)/(laMax-laMin)*(W-PAD*2);
+  const toY=ev=>H-PAD-(ev-evMin)/(evMax-evMin)*(H-PAD*2);
+  ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);
+  // Grid lines + labels
+  ctx.strokeStyle='#1e3a5f';ctx.lineWidth=0.5;
+  [50,60,70,80,90,100,110,120].forEach(ev=>{
+    const y=toY(ev);
+    ctx.beginPath();ctx.moveTo(PAD,y);ctx.lineTo(W-PAD,y);ctx.stroke();
+    ctx.fillStyle='#334155';ctx.font='7px sans-serif';ctx.textAlign='right';
+    ctx.fillText(ev,PAD-3,y+2.5);
+  });
+  [-30,-20,-10,0,10,20,30,40,50,60].forEach(la=>{
+    const x=toX(la);
+    ctx.beginPath();ctx.moveTo(x,PAD);ctx.lineTo(x,H-PAD);ctx.stroke();
+    ctx.fillStyle='#334155';ctx.font='7px sans-serif';ctx.textAlign='center';
+    ctx.fillText(la,x,H-PAD+9);
+  });
+  ctx.strokeStyle='#475569';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(toX(0),PAD);ctx.lineTo(toX(0),H-PAD);ctx.stroke();
+  ctx.fillStyle='#64748b';ctx.font='8px sans-serif';
+  ctx.textAlign='center';ctx.fillText('LA (°)',W/2,H-2);
+  ctx.save();ctx.translate(10,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('EV (mph)',0,0);ctx.restore();
+  // Barrel zone shading: EV>=98, LA 8-50 (expanding with EV)
+  ctx.save();
+  ctx.beginPath();
+  // Approximate barrel polygon: at EV=98 LA 26-30, expanding linearly
+  // For display: shade region EV>=98, LA ~8 to 50
+  ctx.fillStyle='#22c55e18';
+  const brlPts=[[98,8],[98,50],[120,8],[120,50]];
+  const bx1=toX(8),bx2=toX(50),by1=toY(120),by2=toY(98);
+  ctx.fillRect(bx1,by1,bx2-bx1,by2-by1);
+  ctx.strokeStyle='#22c55e44';ctx.lineWidth=1;ctx.lineJoin='round';
+  ctx.strokeRect(bx1,by1,bx2-bx1,by2-by1);
+  ctx.restore();
+  ctx.fillStyle='#22c55e55';ctx.font='7px sans-serif';ctx.textAlign='left';
+  ctx.fillText('Barrel',bx1+2,by1+9);
+  if(!allHits.length){
+    ctx.fillStyle='#334155';ctx.font='11px sans-serif';ctx.textAlign='center';
+    ctx.fillText('No hit data yet',W/2,(H-PAD*2)/2+PAD);return;
+  }
+  allHits.forEach(d=>{
+    const raw=d.raw?.data||{};
+    const launch=(raw.Hit||{}).Launch||{};
+    const ev=+(launch.Speed||0), la=+(launch.VerticalAngle||0);
+    if(!ev) return;
+    const x=toX(la), y=toY(Math.max(evMin,Math.min(evMax,ev)));
+    const isBarrel=ev>=98&&la>=8&&la<=50;
+    const col=isBarrel?'#22c55e':ev>=95?'#f97316':ev>=85?'#eab308':'#60a5fa';
+    ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);
+    ctx.fillStyle=col+'bb';ctx.fill();
+  });
+}
+
+function renderUsage(){
+  const sel=document.getElementById('pitcherSel').value;
+  const pitches=sel?allPitches.filter(d=>d.pitcher_name===sel):allPitches;
+  const counts={};
+  pitches.forEach(d=>{const t=d.predictions?.pitch_type||'Unknown';counts[t]=(counts[t]||0)+1;});
+  const total=pitches.length||1;
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('usageBars').innerHTML=sorted.map(([type,ct])=>{
+    const pct=(ct/total*100).toFixed(0), col=ptCol(type);
+    return `<div class="usage-row">
+      <div class="usage-type" style="color:${col}">${type}</div>
+      <div class="usage-bar-wrap"><div class="usage-bar-fill" style="width:${pct}%;background:${col}"></div></div>
+      <div class="usage-ct">${ct}</div><div class="usage-pct">${pct}%</div>
+    </div>`;
+  }).join('')||'<div style="color:#475569;font-size:.78rem">No pitch data</div>';
+}
+
+function renderLeaders(){
+  // ── helper: build a clickable leader row DOM element ──────────────────────
+  function makeRow(rank, name, val, valStr, barPct, barColor, subLabel, subVal, clickFn){
+    const row=document.createElement('div');
+    row.className='leader-row';
+    row.style.cssText='cursor:pointer;border-radius:5px;transition:background .1s';
+    row.onmouseenter=()=>row.style.background='#1e3a5f55';
+    row.onmouseleave=()=>row.style.background='';
+    row.innerHTML=`
+      <div class="lr-rank">${rank}</div>
+      <div class="lr-info">
+        <div class="lr-name">${name}</div>
+        <div class="lr-bar"><div class="lr-bar-fill" style="width:${barPct}%;background:${barColor}"></div></div>
+      </div>
+      <div style="text-align:right">
+        <div class="lr-val">${valStr}</div>
+        ${subLabel?`<div style="font-size:.6rem;color:${subLabel.color||'#64748b'}">${subLabel.text}</div>`:''}
+      </div>`;
+    row.addEventListener('click', clickFn);
+    return row;
+  }
+
+  // ── Velocity leaders ──────────────────────────────────────────────────────
+  const veloData=allPitches
+    .map(d=>{
+      const raw=d.raw?.data||{};
+      const pitchObj=raw.Pitch||raw.Ball||{};
+      const rel=pitchObj.Release||{}, mov=pitchObj.Movement||{}, nineP2=pitchObj.NineP||{};
+      const cnt=raw.Count||{};
+      const ivbRaw=mov.InducedVertical??mov.InducedVertBreak??nineP2.Pfxz??null;
+      const hbRaw=mov.Horizontal??mov.HorzBreak??nineP2.Pfxx??null;
+      return {
+        name:d.pitcher_name||'Unknown',
+        val:+(rel.Speed||0),
+        type:d.predictions?.pitch_type||'',
+        spin:(rel.SpinRate??pitchObj.SpinRate)?Math.round(+(rel.SpinRate??pitchObj.SpinRate)):null,
+        ivb:ivbRaw!=null?(+ivbRaw).toFixed(1):null,
+        hb:hbRaw!=null?(+hbRaw).toFixed(1):null,
+        ext:rel.Extension!=null?(+rel.Extension).toFixed(1):null,
+        balls:cnt.Balls??null, strikes:cnt.Strikes??null,
+        batter:d.batter_name||'', inning:d.inning||'', half:d.top_bottom||'',
+        _d:d
+      };
+    })
+    .filter(x=>x.val>0).sort((a,b)=>b.val-a.val).slice(0,5);
+  const mv=veloData[0]?.val||105;
+  const veloEl=document.getElementById('veloLeaders');
+  veloEl.innerHTML='';
+  if(!veloData.length){veloEl.innerHTML=noData();} else {
+    veloData.forEach((x,i)=>{
+      const row=makeRow(i+1, x.name, x.val, x.val.toFixed(1)+' mph',
+        (x.val/mv*100).toFixed(0), '#38bdf8',
+        {text:x.type, color:ptCol(x.type)},
+        null,
+        (e)=>showLeaderPopup(e,'velo',x)
+      );
+      veloEl.appendChild(row);
+    });
+  }
+
+  // ── EV leaders ────────────────────────────────────────────────────────────
+  const evData=allHits
+    .map(d=>{
+      const raw=d.raw?.data||{}, launch=(raw.Hit||{}).Launch||{}, land=(raw.Hit||{}).LandingFlat||{};
+      // grab associated pitch type from the play
+      const pitchD=d.play_id?plays[d.play_id]?.pitch:null;
+      const pitchType=pitchD?.predictions?.pitch_type||'';
+      return {
+        name:d.batter_name||'Unknown',
+        val:+(launch.Speed||0),
+        la:launch.VerticalAngle!=null?(+launch.VerticalAngle).toFixed(1):null,
+        dist:land.Distance?Math.round(+land.Distance):null,
+        bearing:land.Bearing!=null?(+land.Bearing).toFixed(0):null,
+        playResult:raw.PlayResult||'',
+        pitchType, pitcher:d.pitcher_name||'',
+        inning:d.inning||'', half:d.top_bottom||'',
+        _d:d
+      };
+    })
+    .filter(x=>x.val>0).sort((a,b)=>b.val-a.val).slice(0,5);
+  const mev=evData[0]?.val||120;
+  const evEl=document.getElementById('evLeaders');
+  evEl.innerHTML='';
+  if(!evData.length){evEl.innerHTML=noData();} else {
+    evData.forEach((x,i)=>{
+      const row=makeRow(i+1, x.name, x.val, x.val.toFixed(1)+' mph',
+        (x.val/mev*100).toFixed(0), '#fb923c',
+        x.la?{text:`LA ${x.la}°`, color:'#94a3b8'}:null,
+        null,
+        (e)=>showLeaderPopup(e,'ev',x)
+      );
+      evEl.appendChild(row);
+    });
+  }
+
+  // ── Distance leaders ──────────────────────────────────────────────────────
+  const distData=allHits
+    .map(d=>{
+      const raw=d.raw?.data||{}, launch=(raw.Hit||{}).Launch||{}, land=(raw.Hit||{}).LandingFlat||{};
+      const pitchD=d.play_id?plays[d.play_id]?.pitch:null;
+      const pitchType=pitchD?.predictions?.pitch_type||'';
+      return {
+        name:d.batter_name||'Unknown',
+        val:Math.round(+(land.Distance||0)),
+        ev:launch.Speed?(+launch.Speed).toFixed(1):null,
+        la:launch.VerticalAngle!=null?(+launch.VerticalAngle).toFixed(1):null,
+        bearing:land.Bearing!=null?(+land.Bearing).toFixed(0):null,
+        playResult:raw.PlayResult||'',
+        pitchType, pitcher:d.pitcher_name||'',
+        inning:d.inning||'', half:d.top_bottom||'',
+        _d:d
+      };
+    })
+    .filter(x=>x.val>0).sort((a,b)=>b.val-a.val).slice(0,5);
+  const md=distData[0]?.val||450;
+  const distEl=document.getElementById('distLeaders');
+  distEl.innerHTML='';
+  if(!distData.length){distEl.innerHTML=noData();} else {
+    distData.forEach((x,i)=>{
+      const row=makeRow(i+1, x.name, x.val, x.val+' ft',
+        (x.val/md*100).toFixed(0), '#a855f7',
+        x.ev?{text:`EV ${x.ev}`, color:'#64748b'}:null,
+        null,
+        (e)=>showLeaderPopup(e,'dist',x)
+      );
+      distEl.appendChild(row);
+    });
+  }
+}
+
+function showLeaderPopup(e, kind, x){
+  document.getElementById('leaderPopup')?.remove();
+  const popup=document.createElement('div');
+  popup.id='leaderPopup'; popup.className='spray-popup';
+  // Position: prefer right of click, flip left if near right edge
+  const px=Math.min(e.clientX+14, window.innerWidth-210);
+  popup.style.left=px+'px'; popup.style.top=(e.clientY-16)+'px';
+
+  let rows='';
+  if(kind==='velo'){
+    // Pitch context
+    rows+=x.batter?`<div style="color:#fcd34d;font-size:.7rem;margin-bottom:.25rem">vs ${x.batter}</div>`:'';
+    rows+=x.inning?`<div style="color:#64748b;font-size:.67rem;margin-bottom:.4rem">Inn ${x.inning} ${x.half}</div>`:'';
+    rows+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:.22rem .55rem">
+      <div><span style="color:#64748b">Velo</span> <b style="color:#38bdf8">${x.val.toFixed(1)} mph</b></div>
+      <div><span style="color:#64748b">Type</span> <b style="color:${ptCol(x.type)}">${x.type||'–'}</b></div>
+      ${x.spin?`<div><span style="color:#64748b">Spin</span> <b>${x.spin} rpm</b></div>`:''}
+      <div><span style="color:#64748b">IVB</span> <b>${G(x.ivb,v=>v+'"')}</b></div>
+      <div><span style="color:#64748b">HBreak</span> <b>${G(x.hb,v=>v+'"')}</b></div>
+      <div><span style="color:#64748b">Ext</span> <b>${G(x.ext,v=>v+' ft')}</b></div>
+      ${x.balls!=null?`<div><span style="color:#64748b">Count</span> <b>${x.balls}-${x.strikes}</b></div>`:''}
+    </div>`;
+    popup.innerHTML=`<span class="spray-popup-close" onclick="document.getElementById('leaderPopup')?.remove()">✕</span>
+      <div style="font-weight:700;color:#93c5fd;margin-bottom:.3rem">${x.name}</div>${rows}`;
+  } else {
+    // Hit context (EV or Distance)
+    rows+=x.pitcher?`<div style="color:#93c5fd;font-size:.7rem;margin-bottom:.25rem">vs ${x.pitcher}</div>`:'';
+    rows+=x.inning?`<div style="color:#64748b;font-size:.67rem;margin-bottom:.4rem">Inn ${x.inning} ${x.half}</div>`:'';
+    rows+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:.22rem .55rem">
+      ${x.ev!=null?`<div><span style="color:#64748b">EV</span> <b style="color:#fb923c">${kind==='ev'?x.val.toFixed(1):x.ev} mph</b></div>`:''}
+      ${x.la?`<div><span style="color:#64748b">LA</span> <b>${x.la}°</b></div>`:''}
+      ${x.dist!=null?`<div><span style="color:#64748b">Dist</span> <b style="color:#a855f7">${kind==='dist'?x.val:x.dist} ft</b></div>`:''}
+      ${x.bearing?`<div><span style="color:#64748b">Dir</span> <b>${x.bearing}°</b></div>`:''}
+      ${x.pitchType?`<div><span style="color:#64748b">Pitch</span> <b style="color:${ptCol(x.pitchType)}">${x.pitchType}</b></div>`:''}
+      ${x.playResult?`<div style="grid-column:1/-1"><span style="color:#64748b">Result</span> <b style="color:#4ade80">${x.playResult}</b></div>`:''}
+    </div>`;
+    popup.innerHTML=`<span class="spray-popup-close" onclick="document.getElementById('leaderPopup')?.remove()">✕</span>
+      <div style="font-weight:700;color:#fcd34d;margin-bottom:.3rem">${x.name}</div>${rows}`;
+  }
+  document.body.appendChild(popup);
+  setTimeout(()=>{
+    document.addEventListener('click',function rem(ev2){
+      if(!popup.contains(ev2.target)){popup.remove();document.removeEventListener('click',rem);}
+    });
+  },80);
+}
+function noData(){return '<div style="color:#475569;font-size:.78rem">No data yet</div>';}
+
+// ═══════════════════════════════════════════
+// PITCH ROW NORMALIZER
+// ═══════════════════════════════════════════
+function toPitchRow(d){
+  const raw=d.raw?.data||{};
+  // Support real TrackMan shape (raw.Pitch) and Ball-wrapper shape (raw.Ball)
+  const pitch=raw.Pitch||raw.Ball||{};
+  const rel=pitch.Release||{};
+  const mov=pitch.Movement||{};
+  const nineP=pitch.NineP||{};
+  const loc=pitch.Location||pitch.Plate||{};
+  const cnt=raw.Count||{}, bat=raw.Batter||{}, pit=raw.Pitcher||{}, tag=raw.TaggerBehavior||{};
+  const sf=v=>{const n=parseFloat(v);return isNaN(n)?null:n;};
+  const si=v=>{const n=parseInt(v,10);return isNaN(n)?null:n;};
+  return {
+    Pitcher:d.pitcher_name||'?', Batter:d.batter_name||'?',
+    Inning:d.inning||'', TopBottom:d.top_bottom||'',
+    AutoPitchType:d.predictions?.pitch_type||'Unknown',
+    PitchCall:raw.PitchCall||'', PlayResult:raw.PlayResult||'',
+    RelSpeed:sf(rel.Speed),
+    SpinRate:sf(rel.SpinRate??pitch.SpinRate),
+    InducedVertBreak:sf(mov.InducedVertical??mov.InducedVertBreak??nineP.Pfxz),
+    HorzBreak:sf(mov.Horizontal??mov.HorzBreak??nineP.Pfxx),
+    VertApprAngle:sf(rel.VerticalAngle??pitch.VertApprAngle),
+    HorzApprAngle:sf(rel.HorizontalAngle??pitch.HorzApprAngle),
+    Extension:sf(rel.Extension),
+    PlateLocHeight:sf(loc.Height), PlateLocSide:sf(loc.Side),
+    Balls:si(cnt.Balls), Strikes:si(cnt.Strikes), Outs:si(cnt.Outs),
+    BatterSide:bat.Side||bat.Hand||'', PitcherThrows:pit.Throws||pit.Hand||'',
+    ExitSpeed:null, Angle:null, Distance:null, Bearing:null,
+    play_id:d.play_id, PAofInning:0,
+    PitchNo:si(tag.SequenceNumber), _pitchEv:d,
+  };
+}
+function buildAllRows(){
+  const rows=[], paMap={};
+  const sorted=[...allPitches].sort((a,b)=>(a.id||0)-(b.id||0));
+  sorted.forEach(d=>{
+    const r=toPitchRow(d);
+    const pid=d.play_id;
+    if(r.Inning&&pid){
+      const key=`${r.Inning}|${r.TopBottom}`;
+      if(!paMap[key]) paMap[key]=new Map();
+      if(!paMap[key].has(pid)) paMap[key].set(pid,paMap[key].size+1);
+      r.PAofInning=paMap[key].get(pid)||1;
+    }
+    if(pid&&plays[pid]?.hit){
+      const hit=plays[pid].hit, hitRaw=hit.raw?.data||{};
+      const hitObj=hitRaw.Hit||{}, launch=hitObj.Launch||{}, land=hitObj.LandingFlat||{};
+      const sf=v=>{const n=parseFloat(v);return isNaN(n)?null:n;};
+      r.ExitSpeed=sf(launch.Speed); r.Angle=sf(launch.VerticalAngle);
+      r.Distance=sf(land.Distance); r.Bearing=sf(land.Bearing);
+      r.PlayResult=hitRaw.PlayResult||''; r._hitEv=hit;
+    }
+    rows.push(r);
+  });
+  return rows;
+}
+
+// ═══════════════════════════════════════════
+// PITCHER BREAKDOWNS
+// ═══════════════════════════════════════════
+function renderPitcherBreakdowns(){
+  const el=document.getElementById('sp-breakdowns');
+  el.innerHTML='';
+  const rows=buildAllRows();
+  if(!rows.length){el.innerHTML='<div style="color:#475569;padding:1rem">No pitch data yet.</div>';return;}
+  const Z_L=-17/24,Z_R=17/24,Z_B=1.5,Z_T=3.5;
+  const byPitcher={};
+  rows.forEach(r=>{if(!byPitcher[r.Pitcher])byPitcher[r.Pitcher]=[];byPitcher[r.Pitcher].push(r);});
+  Object.entries(byPitcher).forEach(([pitcher,arr])=>{
+    const wrapper=document.createElement('div'); wrapper.style.marginBottom='1.5em';
+    const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'–';
+    const types=[...new Set(arr.map(r=>r.AutoPitchType))];
+    // Usage card
+    const uc=document.createElement('div'); uc.className='sc'; uc.style.marginBottom='.6rem';
+    uc.innerHTML=`<div class="sc-title">${pitcher} — Usage</div>`;
+    const utw=document.createElement('div'); utw.className='stbl-wrap';
+    const ut=document.createElement('table'); ut.className='stbl';
+    const adv=IS_AUTH?`<th>Avg Horz</th><th>Avg IVB</th><th>Avg VAA</th><th>Avg HAA</th><th>Avg Ext</th>`:'<th class="lk-col">🔒 Adv</th>';
+    ut.innerHTML=`<thead><tr>
+      <th>Type</th><th>Count</th>
+      <th>MaxVelo</th><th>MinVelo</th><th>AvgVelo</th>
+      <th>MaxSpin</th><th>MinSpin</th><th>AvgSpin</th>
+      ${adv}
+      <th>Zone%</th><th>Contact%</th>
+    </tr></thead>`;
+    const utb=document.createElement('tbody');
+    const isSwing=r=>r.PitchCall==='InPlay'||r.PitchCall==='StrikeSwinging'||(r.PitchCall&&r.PitchCall.startsWith('Foul'));
+    types.forEach(type=>{
+      const sub=arr.filter(r=>r.AutoPitchType===type);
+      const vels=sub.map(r=>r.RelSpeed).filter(n=>n!==null);
+      const spins=sub.map(r=>r.SpinRate).filter(n=>n!==null);
+      const horz=sub.map(r=>r.HorzBreak).filter(n=>n!==null);
+      const ivb=sub.map(r=>r.InducedVertBreak).filter(n=>n!==null);
+      const vaa=sub.map(r=>r.VertApprAngle).filter(n=>n!==null);
+      const haa=sub.map(r=>r.HorzApprAngle).filter(n=>n!==null);
+      const ext=sub.map(r=>r.Extension).filter(n=>n!==null);
+      const inZone=sub.filter(r=>r.PlateLocSide!==null&&r.PlateLocHeight!==null&&r.PlateLocSide>=Z_L&&r.PlateLocSide<=Z_R&&r.PlateLocHeight>=Z_B&&r.PlateLocHeight<=Z_T).length;
+      const zonePct=sub.length?(inZone/sub.length*100).toFixed(1):'–';
+      const swings=sub.filter(isSwing).length;
+      const whiffs=sub.filter(r=>r.PitchCall==='StrikeSwinging').length;
+      const contactPct=swings?((1-whiffs/swings)*100).toFixed(1):'–';
+      const col=ptCol(type);
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td style="color:${col};font-weight:600">${type}</td>
+        <td>${sub.length}</td>
+        <td>${vels.length?Math.max(...vels).toFixed(1):'–'}</td>
+        <td>${vels.length?Math.min(...vels).toFixed(1):'–'}</td><td>${avg(vels)}</td>
+        <td>${spins.length?Math.round(Math.max(...spins)):'–'}</td>
+        <td>${spins.length?Math.round(Math.min(...spins)):'–'}</td>
+        <td>${spins.length?Math.round(spins.reduce((s,x)=>s+x,0)/spins.length):'–'}</td>
+        ${IS_AUTH?`<td>${avg(horz)}</td><td>${avg(ivb)}</td><td>${avg(vaa)}</td><td>${avg(haa)}</td><td>${avg(ext)}</td>`:'<td class="lk-col">🔒</td>'}
+        <td>${zonePct}%</td><td>${contactPct}%</td>`;
+      utb.appendChild(tr);
+    });
+    ut.appendChild(utb); utw.appendChild(ut); uc.appendChild(utw); wrapper.appendChild(uc);
+
+    // Arsenal movement profile — mini IVB vs HB scatter with centroids per pitch type
+    const mc=document.createElement('div'); mc.className='sc'; mc.style.marginBottom='.6rem';
+    mc.innerHTML=`<div class="sc-title">${pitcher} — Movement Profile</div>`;
+    const cvEl=document.createElement('canvas');
+    cvEl.width=270; cvEl.height=220; cvEl.style.cssText='border-radius:6px;display:block';
+    mc.appendChild(cvEl); wrapper.appendChild(mc);
+    requestAnimationFrame(()=>{
+      const ctx2=cvEl.getContext('2d'),W=cvEl.width,H=cvEl.height;
+      const PAD=26,cx=W/2,cy=H/2,sc2=(W-PAD*2)/44;
+      ctx2.fillStyle='#0f172a';ctx2.fillRect(0,0,W,H);
+      ctx2.strokeStyle='#1e3a5f';ctx2.lineWidth=0.5;
+      for(let v=-20;v<=20;v+=5){
+        const x=cx+v*sc2,y=cy-v*sc2;
+        ctx2.beginPath();ctx2.moveTo(x,PAD);ctx2.lineTo(x,H-PAD);ctx2.stroke();
+        ctx2.beginPath();ctx2.moveTo(PAD,y);ctx2.lineTo(W-PAD,y);ctx2.stroke();
+        ctx2.fillStyle='#334155';ctx2.font='7px sans-serif';
+        ctx2.textAlign='center';ctx2.fillText(v,x,H-PAD+8);
+        ctx2.textAlign='right';ctx2.fillText(v,PAD-2,y+3);
+      }
+      ctx2.strokeStyle='#475569';ctx2.lineWidth=1;
+      ctx2.beginPath();ctx2.moveTo(cx,PAD);ctx2.lineTo(cx,H-PAD);ctx2.stroke();
+      ctx2.beginPath();ctx2.moveTo(PAD,cy);ctx2.lineTo(W-PAD,cy);ctx2.stroke();
+      ctx2.fillStyle='#64748b';ctx2.font='8px sans-serif';
+      ctx2.textAlign='center';ctx2.fillText('HB',W-PAD+6,cy+3);
+      ctx2.fillText('IVB',cx,PAD-4);
+      const groups={};
+      arr.forEach(r=>{
+        if(r.InducedVertBreak==null||r.HorzBreak==null)return;
+        const t=r.AutoPitchType||'Unknown';
+        if(!groups[t])groups[t]={ivbs:[],hbs:[]};
+        groups[t].ivbs.push(+r.InducedVertBreak);
+        groups[t].hbs.push(+r.HorzBreak);
+      });
+      Object.entries(groups).forEach(([pt,{ivbs,hbs}])=>{
+        if(!ivbs.length)return;
+        const col=ptCol(pt);
+        ivbs.forEach((iv,i)=>{
+          ctx2.beginPath();ctx2.arc(cx+hbs[i]*sc2,cy-iv*sc2,2.5,0,Math.PI*2);
+          ctx2.fillStyle=col+'44';ctx2.fill();
+        });
+        const avgIvb=ivbs.reduce((a,b)=>a+b,0)/ivbs.length;
+        const avgHb=hbs.reduce((a,b)=>a+b,0)/hbs.length;
+        const px=cx+avgHb*sc2,py=cy-avgIvb*sc2;
+        ctx2.beginPath();ctx2.arc(px,py,7,0,Math.PI*2);
+        ctx2.fillStyle=col;ctx2.fill();
+        ctx2.fillStyle='#fff';ctx2.font='bold 7px sans-serif';ctx2.textAlign='center';
+        ctx2.fillText(pt.split(/[\s-]/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),px,py+2.5);
+      });
+    });
+
+    el.appendChild(wrapper);
+  });
+}
+
+// ═══════════════════════════════════════════
+// BATTER BREAKDOWNS
+// ═══════════════════════════════════════════
+function renderBatterBreakdowns(){
+  const el=document.getElementById('sp-batters');
+  el.innerHTML='';
+  const rows=buildAllRows();
+  if(!rows.length){el.innerHTML='<div style="color:#475569;padding:1rem">No data yet.</div>';return;}
+  const Z_L=-17/24,Z_R=17/24,Z_B=1.5,Z_T=3.5;
+  function computeStats(arr){
+    const total=arr.length;
+    const isSwing=r=>r.PitchCall==='InPlay'||r.PitchCall==='StrikeSwinging'||(r.PitchCall&&r.PitchCall.startsWith('Foul'));
+    const inZoneFn=r=>r.PlateLocSide!==null&&r.PlateLocHeight!==null&&r.PlateLocSide>=Z_L&&r.PlateLocSide<=Z_R&&r.PlateLocHeight>=Z_B&&r.PlateLocHeight<=Z_T;
+    const swings=arr.filter(isSwing).length;
+    const cstr=arr.filter(r=>r.PitchCall==='StrikeCalled').length;
+    const whiffs=arr.filter(r=>r.PitchCall==='StrikeSwinging').length;
+    const bbe=arr.filter(r=>r.ExitSpeed!==null).length;
+    const hits=arr.filter(r=>['Single','Double','Triple','HomeRun'].includes(r.PlayResult)).length;
+    const hr=arr.filter(r=>r.PlayResult==='HomeRun').length;
+    const evArr=arr.map(r=>r.ExitSpeed).filter(n=>n!==null);
+    const hardHit=evArr.filter(v=>v>=95).length;
+    const brls=arr.filter(r=>r.ExitSpeed!==null&&r.Angle!==null&&r.ExitSpeed>=98&&r.Angle>=26&&r.Angle<=30).length;
+    const avgEV=evArr.length?(evArr.reduce((s,x)=>s+x,0)/evArr.length).toFixed(1):'–';
+    const avgVArr=arr.map(r=>r.RelSpeed).filter(n=>n!==null);
+    const avgVelo=avgVArr.length?(avgVArr.reduce((s,x)=>s+x,0)/avgVArr.length).toFixed(1):'–';
+    const zoneRows=arr.filter(inZoneFn);
+    const outZoneRows=arr.filter(r=>r.PlateLocSide!==null&&r.PlateLocHeight!==null&&!inZoneFn(r));
+    const zonePct=total?Math.round(zoneRows.length/total*100)+'%':'–';
+    const zSwingPct=zoneRows.length?Math.round(zoneRows.filter(isSwing).length/zoneRows.length*100)+'%':'–';
+    const chasePct=outZoneRows.length?Math.round(outZoneRows.filter(isSwing).length/outZoneRows.length*100)+'%':'–';
+    const cstrWhiff=cstr+whiffs;
+    const whiffFmt=swings?`${(whiffs/swings*100).toFixed(1)}% (${whiffs}/${swings})`:'–';
+    const cswFmt=total?`${(cstrWhiff/total*100).toFixed(1)}% (${cstrWhiff}/${total})`:'–';
+    return {total,avgVelo,swings,cstr,whiffs,whiffFmt,cstrWhiff,cswFmt,bbe,hits,hr,brls,hardHit,avgEV,zonePct,zSwingPct,chasePct};
+  }
+  const byBatter={};
+  rows.forEach(r=>{if(!byBatter[r.Batter])byBatter[r.Batter]=[];byBatter[r.Batter].push(r);});
+  Object.entries(byBatter).forEach(([batter,pitches])=>{
+    const maxEV=Math.max(...pitches.map(r=>r.ExitSpeed||0));
+    const maxVelo=Math.max(...pitches.map(r=>r.RelSpeed||0));
+    const totalPitches=pitches.length;
+    const card=document.createElement('div'); card.className='sc'; card.style.marginBottom='1em';
+    card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6em">
+      <div class="sc-title" style="margin-bottom:0">${batter}</div>
+      <div style="display:flex;gap:.35em">
+        <div style="background:#0f172a;border-radius:4px;padding:.18em .45em;text-align:center;font-size:.63rem">
+          <div style="color:#64748b">Max EV</div><div style="font-weight:700;font-size:.82rem;color:#fb923c">${maxEV>0?maxEV.toFixed(1):'–'}</div></div>
+        <div style="background:#0f172a;border-radius:4px;padding:.18em .45em;text-align:center;font-size:.63rem">
+          <div style="color:#64748b">Max Velo</div><div style="font-weight:700;font-size:.82rem;color:#38bdf8">${maxVelo>0?maxVelo.toFixed(1):'–'}</div></div>
+      </div></div>`;
+    const types=[...new Set(pitches.map(r=>r.AutoPitchType))];
+    const wrap=document.createElement('div'); wrap.className='stbl-wrap';
+    const tbl=document.createElement('table'); tbl.className='stbl';
+    tbl.innerHTML=`<thead><tr>
+      <th>Pitch Type</th><th>Total</th><th>Avg Velo</th>
+      <th>BBE</th><th>Brls</th><th>Hard-Hit</th>
+      <th>Avg EV</th><th>Zone%</th><th>zSwing%</th>
+    </tr></thead>`;
+    const tbody=document.createElement('tbody');
+    types.forEach(type=>{
+      const arr=pitches.filter(r=>r.AutoPitchType===type);
+      const s=computeStats(arr);
+      const usagePct=Math.round(arr.length/totalPitches*100);
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td style="color:${ptCol(type)};font-weight:600">${type}</td>
+        <td>${usagePct}% (${arr.length})</td><td>${s.avgVelo}</td>
+        <td>${s.bbe}</td><td>${s.brls}</td><td>${s.hardHit}</td>
+        <td>${s.avgEV}</td><td>${s.zonePct}</td><td>${s.zSwingPct}</td>`;
+      tbody.appendChild(tr);
+    });
+    const allS=computeStats(pitches);
+    const allTr=document.createElement('tr'); allTr.className='all-row';
+    allTr.innerHTML=`<td>ALL</td><td>${totalPitches}</td><td>${allS.avgVelo}</td>
+      <td>${allS.bbe}</td><td>${allS.brls}</td><td>${allS.hardHit}</td>
+      <td>${allS.avgEV}</td><td>${allS.zonePct}</td><td>${allS.zSwingPct}</td>`;
+    tbody.appendChild(allTr);
+    tbl.appendChild(tbody); wrap.appendChild(tbl); card.appendChild(wrap); el.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════
+// MATCHUPS
+// ═══════════════════════════════════════════
+function renderMatchupsView(){
+  const el=document.getElementById('sp-matchups');
+  el.innerHTML='';
+  const rows=buildAllRows();
+  if(!rows.length){el.innerHTML='<div style="color:#475569;padding:1rem">No pitch data yet.</div>';return;}
+  const paMap=new Map();
+  rows.forEach(r=>{
+    if(!r.Pitcher||r.Pitcher==='?'||!r.Batter||r.Batter==='?') return;
+    const key=`${r.Inning}|${r.TopBottom}|${r.Pitcher}|${r.Batter}`;
+    if(!paMap.has(key)) paMap.set(key,{inning:r.Inning,half:r.TopBottom,pitcher:r.Pitcher,batter:r.Batter,
+      label:`Inn ${r.Inning} ${r.TopBottom||''} — ${r.Pitcher} vs ${r.Batter}`});
+  });
+  if(!paMap.size){el.innerHTML='<div style="color:#475569;padding:1rem">No matchup data available.</div>';return;}
+  const selEl=document.createElement('select'); selEl.className='pitcher-sel'; selEl.style.marginBottom='1em';
+  Array.from(paMap.values()).forEach(pa=>{const o=new Option(pa.label,JSON.stringify(pa));selEl.appendChild(o);});
+  el.appendChild(selEl);
+  const flex=document.createElement('div'); flex.style.cssText='display:flex;gap:1em;flex-wrap:wrap;align-items:flex-start';
+  const cvWrap=document.createElement('div'); cvWrap.className='pa-canvas-wrap';
+  const cv=document.createElement('canvas'); cv.style.cssText='width:100%;height:100%;display:block';
+  cvWrap.appendChild(cv); flex.appendChild(cvWrap);
+  const tableDiv=document.createElement('div'); tableDiv.style.flex='1;min-width:300px';
+  flex.appendChild(tableDiv); el.appendChild(flex);
+  // Legend
+  const legend=document.createElement('div'); legend.style.cssText='margin-top:.75rem;font-size:.7rem;display:flex;flex-wrap:wrap;gap:.35em 1em';
+  Object.entries(PT_COLORS).forEach(([type,color])=>{
+    legend.innerHTML+=`<span><span style="display:inline-block;width:9px;height:9px;background:${color};border-radius:50%;vertical-align:middle;margin-right:.2em"></span><span style="color:#94a3b8">${type}</span></span>`;
+  }); el.appendChild(legend);
+  function drawPA(pa){
+    const paRows=rows.filter(r=>r.Inning===pa.inning&&r.TopBottom===pa.half&&r.Pitcher===pa.pitcher&&r.Batter===pa.batter);
+    cv.width=cvWrap.offsetWidth||300; cv.height=cvWrap.offsetHeight||300;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,cv.width,cv.height);
+    const zone={left:-17/24,right:17/24,bottom:1.5,top:3.5};
+    const m=22, availW=cv.width-m*2, availH=cv.height-m*2;
+    const baseS=Math.min(availW/(zone.right-zone.left),availH/(zone.top-zone.bottom));
+    const scale=baseS*0.72, pixW=(zone.right-zone.left)*scale, pixH=(zone.top-zone.bottom)*scale;
+    const ox=(cv.width-pixW)/2, oy=(cv.height+pixH)/2;
+    const mapX=x=>ox+(x-zone.left)*scale, mapY=y=>oy-(y-zone.bottom)*scale;
+    ctx.fillStyle='#0d2035'; ctx.fillRect(mapX(zone.left)-14,mapY(zone.top)-14,pixW+28,pixH+28);
+    ctx.strokeStyle='#1e3a5f'; ctx.lineWidth=0.5;
+    for(let i=1;i<3;i++){
+      const x=mapX(zone.left+(zone.right-zone.left)*i/3);
+      ctx.beginPath();ctx.moveTo(x,mapY(zone.top));ctx.lineTo(x,mapY(zone.bottom));ctx.stroke();
+      const y=mapY(zone.bottom+(zone.top-zone.bottom)*i/3);
+      ctx.beginPath();ctx.moveTo(mapX(zone.left),y);ctx.lineTo(mapX(zone.right),y);ctx.stroke();
+    }
+    ctx.strokeStyle='#3b82f6'; ctx.lineWidth=2;
+    ctx.strokeRect(mapX(zone.left),mapY(zone.top),pixW,pixH);
+    paRows.forEach((r,i)=>{
+      if(r.PlateLocSide===null||r.PlateLocHeight===null) return;
+      const x=mapX(r.PlateLocSide), y=mapY(r.PlateLocHeight), col=ptCol(r.AutoPitchType);
+      ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,10,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(i+1,x,y);
+    });
+    const mvHdr=IS_AUTH?'<th>IVB</th><th>HBreak</th><th>VAA</th>':'<th class="lk-col">🔒</th>';
+    let html=`<div class="stbl-wrap"><table class="stbl"><thead><tr>
+      <th>#</th><th>Type</th><th>Velo</th><th>Spin</th>${mvHdr}<th>Result</th>
+    </tr></thead><tbody>`;
+    paRows.forEach((r,i)=>{
+      const result=r.PitchCall==='InPlay'?r.PlayResult:(r.PitchCall||'–');
+      const mvCells=IS_AUTH
+        ?`<td>${r.InducedVertBreak!==null?r.InducedVertBreak.toFixed(1):'–'}</td><td>${r.HorzBreak!==null?r.HorzBreak.toFixed(1):'–'}</td><td>${r.VertApprAngle!==null?r.VertApprAngle.toFixed(1):'–'}</td>`
+        :'<td class="lk-col">🔒</td>';
+      html+=`<tr>
+        <td style="font-weight:700;color:${ptCol(r.AutoPitchType)}">${i+1}</td>
+        <td style="color:${ptCol(r.AutoPitchType)}">${r.AutoPitchType}</td>
+        <td>${r.RelSpeed!==null?r.RelSpeed.toFixed(1):'–'}</td>
+        <td>${r.SpinRate!==null?Math.round(r.SpinRate):'–'}</td>
+        ${mvCells}
+        <td>${result}</td></tr>`;
+    });
+    tableDiv.innerHTML=html+'</tbody></table></div>';
+  }
+  selEl.onchange=()=>drawPA(JSON.parse(selEl.value));
+  selEl.selectedIndex=0;
+  requestAnimationFrame(()=>selEl.onchange());
+}
+
+// ═══════════════════════════════════════════
+// ILLUSTRATOR
+// ═══════════════════════════════════════════
+function renderIllustratorView(){
+  const el=document.getElementById('sp-illustrator');
+  el.innerHTML='';
+  const rows=buildAllRows();
+  if(!rows.length){el.innerHTML='<div style="color:#475569;padding:1rem">No data yet.</div>';return;}
+  const ctrl=document.createElement('div'); ctrl.className='ill-ctrl';
+  ctrl.innerHTML=`<label>Entity:</label>
+    <select class="ill-sel" id="illEntity"><option value="Pitcher">Pitcher</option><option value="Batter">Batter</option></select>
+    <label>Player:</label><select class="ill-sel" id="illPlayer"></select>
+    <label>View:</label>
+    <select class="ill-sel" id="illView">
+      <option value="pitchChart">Pitch Chart</option>
+      <option value="heatMap">Heat Map</option>
+      <option value="countBreakdown">Count Breakdown</option>
+    </select>`;
+  el.appendChild(ctrl);
+  const out=document.createElement('div'); out.id='illOut'; el.appendChild(out);
+  const entitySel=document.getElementById('illEntity');
+  const playerSel=document.getElementById('illPlayer');
+  const viewSel=document.getElementById('illView');
+  function populatePlayers(){
+    playerSel.innerHTML='';
+    const names=entitySel.value==='Pitcher'?[...new Set(rows.map(r=>r.Pitcher))]:[...new Set(rows.map(r=>r.Batter))];
+    names.forEach(n=>playerSel.appendChild(new Option(n,n)));
+  }
+  function drawPitchChart(pr){
+    out.innerHTML='';
+    if(!pr.length){out.innerHTML='<em style="color:#475569">No pitches found.</em>';return;}
+    const wrap=document.createElement('div'); wrap.style.cssText='display:flex;flex-wrap:wrap;gap:1em;align-items:flex-start';
+    const cvWrap=document.createElement('div'); cvWrap.style.cssText='position:relative;width:340px;height:340px;border:1px solid #334155;border-radius:8px;background:#0f172a;flex-shrink:0';
+    const cv=document.createElement('canvas'); cv.style.cssText='width:100%;height:100%';
+    cvWrap.appendChild(cv); wrap.appendChild(cvWrap);
+    const legend=document.createElement('div'); legend.style.cssText='font-size:.72rem';
+    const seen=[...new Set(pr.map(r=>r.AutoPitchType))];
+    seen.forEach(t=>{
+      const c=ptCol(t);
+      legend.innerHTML+=`<div style="margin:.28em 0;display:flex;align-items:center;gap:.35em">
+        <span style="width:9px;height:9px;background:${c};border-radius:50%;display:inline-block;flex-shrink:0"></span>
+        <span style="color:#94a3b8">${t} (${pr.filter(r=>r.AutoPitchType===t).length})</span></div>`;
+    });
+    wrap.appendChild(legend); out.appendChild(wrap);
+    requestAnimationFrame(()=>{
+      cv.width=cvWrap.offsetWidth||340; cv.height=cvWrap.offsetHeight||340;
+      const ctx=cv.getContext('2d'); ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,cv.width,cv.height);
+      const zone={left:-17/24,right:17/24,bottom:1.5,top:3.5}, m=30;
+      const availW=cv.width-m*2, availH=cv.height-m*2;
+      const baseS=Math.min(availW/(zone.right-zone.left),availH/(zone.top-zone.bottom));
+      const scale=baseS*0.75, pixW=(zone.right-zone.left)*scale, pixH=(zone.top-zone.bottom)*scale;
+      const ox=(cv.width-pixW)/2, oy=(cv.height+pixH)/2;
+      const mapX=x=>ox+(x-zone.left)*scale, mapY=y=>oy-(y-zone.bottom)*scale;
+      ctx.fillStyle='rgba(30,58,95,0.25)'; ctx.fillRect(mapX(zone.left)-scale*.5,mapY(zone.top+.5),pixW+scale,pixH+scale);
+      ctx.strokeStyle='#3b82f6'; ctx.lineWidth=2; ctx.strokeRect(mapX(zone.left),mapY(zone.top),pixW,pixH);
+      ctx.strokeStyle='#1e3a5f'; ctx.lineWidth=0.5;
+      for(let i=1;i<3;i++){
+        const x=mapX(zone.left+(zone.right-zone.left)*i/3);
+        ctx.beginPath();ctx.moveTo(x,mapY(zone.top));ctx.lineTo(x,mapY(zone.bottom));ctx.stroke();
+        const y=mapY(zone.bottom+(zone.top-zone.bottom)*i/3);
+        ctx.beginPath();ctx.moveTo(mapX(zone.left),y);ctx.lineTo(mapX(zone.right),y);ctx.stroke();
+      }
+      pr.forEach(r=>{
+        if(r.PlateLocSide===null||r.PlateLocHeight===null) return;
+        const x=mapX(r.PlateLocSide), y=mapY(r.PlateLocHeight), col=ptCol(r.AutoPitchType);
+        ctx.fillStyle=col+'cc'; ctx.strokeStyle='rgba(0,0,0,0.3)'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      });
+    });
+  }
+  function drawHeatMap(pr){
+    out.innerHTML='';
+    const pts=pr.map(r=>({x:r.PlateLocSide,y:r.PlateLocHeight})).filter(p=>p.x!==null&&p.y!==null);
+    if(!pts.length){out.innerHTML='<em style="color:#475569">No plate locations.</em>';return;}
+    const cvWrap=document.createElement('div'); cvWrap.style.cssText='width:340px;height:340px;border:1px solid #334155;border-radius:8px;background:#0f172a;position:relative';
+    const cv=document.createElement('canvas'); cv.style.cssText='width:100%;height:100%';
+    cvWrap.appendChild(cv); out.appendChild(cvWrap);
+    requestAnimationFrame(()=>{
+      cv.width=cvWrap.offsetWidth||340; cv.height=cvWrap.offsetHeight||340;
+      const ctx=cv.getContext('2d'); ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,cv.width,cv.height);
+      const zone={left:-17/24,right:17/24,bottom:1.5,top:3.5};
+      const m=30, vx=[-2,2], vy=[0.5,5];
+      const scX=(cv.width-m*2)/(vx[1]-vx[0]), scY=(cv.height-m*2)/(vy[1]-vy[0]);
+      const toX=v=>m+(v-vx[0])*scX, toY=v=>cv.height-m-(v-vy[0])*scY;
+      const W=cv.width, H=cv.height, bw=0.28;
+      const img=ctx.createImageData(W,H); const dat=img.data;
+      const dens=new Float32Array(W*H); let maxD=0;
+      for(let py=0;py<H;py++){
+        for(let px=0;px<W;px++){
+          const fx=vx[0]+(px-m)/scX, fy=vy[0]+(H-m-py)/scY;
+          let d=0; pts.forEach(p=>{const dx=(fx-p.x)/bw,dy=(fy-p.y)/bw;d+=Math.exp(-0.5*(dx*dx+dy*dy));});
+          dens[py*W+px]=d; if(d>maxD) maxD=d;
+        }
+      }
+      for(let i=0;i<dens.length;i++){
+        const t=maxD>0?dens[i]/maxD:0, idx=i*4;
+        if(t<0.25){dat[idx]=Math.round(t*4*180);dat[idx+1]=0;dat[idx+2]=0;dat[idx+3]=Math.round(t*4*200);}
+        else if(t<0.5){const s=(t-.25)*4;dat[idx]=180+Math.round(s*75);dat[idx+1]=Math.round(s*100);dat[idx+2]=0;dat[idx+3]=210;}
+        else if(t<0.75){const s=(t-.5)*4;dat[idx]=255;dat[idx+1]=100+Math.round(s*155);dat[idx+2]=Math.round(s*40);dat[idx+3]=210;}
+        else{const s=(t-.75)*4;dat[idx]=255;dat[idx+1]=255;dat[idx+2]=40+Math.round(s*215);dat[idx+3]=220;}
+      }
+      ctx.putImageData(img,0,0);
+      ctx.strokeStyle='#3b82f6cc'; ctx.lineWidth=2;
+      ctx.strokeRect(toX(zone.left),toY(zone.top),(zone.right-zone.left)*scX,(zone.bottom-zone.top)*scY);
+    });
+  }
+  function drawCountBreakdown(pr){
+    out.innerHTML='';
+    if(!pr.length){out.innerHTML='<em style="color:#475569">No data.</em>';return;}
+    const tree={};
+    pr.forEach(r=>{
+      if(r.Balls===null||r.Strikes===null) return;
+      const key=`${r.Balls}-${r.Strikes}`, type=r.AutoPitchType;
+      tree[key]=tree[key]||{}; tree[key][type]=(tree[key][type]||0)+1;
+    });
+    const maxB=3, maxS=2, boxSz=88, spX=boxSz+18, spY=boxSz+38;
+    const tiers={};
+    for(let sum=0;sum<=maxB+maxS;sum++){
+      tiers[sum]=[];
+      for(let b=0;b<=maxB;b++){const s=sum-b;if(s<0||s>maxS)continue;tiers[sum].push({b,s,dist:tree[`${b}-${s}`]||{}});}
+      tiers[sum].sort((a,b)=>b.b-a.b);
+    }
+    const maxTL=Math.max(...Object.values(tiers).map(t=>t.length));
+    const cW=maxTL*spX+boxSz, cH=(maxB+maxS+1)*spY+boxSz;
+    const posMap={};
+    for(let sum=0;sum<=maxB+maxS;sum++){
+      const tier=tiers[sum]; if(!tier.length) continue;
+      const rowW=(tier.length-1)*spX+boxSz, startX=(cW-rowW)/2;
+      tier.forEach((node,i)=>{const x=startX+i*spX,y=sum*spY;posMap[`${node.b}-${node.s}`]={x,y,cx:x+boxSz/2,cy:y+boxSz/2};});
+    }
+    const legend=document.createElement('div'); legend.style.cssText='margin-bottom:.6rem;font-size:.7rem;display:flex;flex-wrap:wrap;gap:.35em 1em';
+    const allTypes=[...new Set(pr.map(r=>r.AutoPitchType))];
+    allTypes.forEach(t=>{const c=ptCol(t);legend.innerHTML+=`<span style="display:flex;align-items:center;gap:.3em"><span style="width:9px;height:9px;background:${c};border-radius:50%;display:inline-block"></span><span style="color:#94a3b8">${t}</span></span>`;});
+    out.appendChild(legend);
+    const scroll=document.createElement('div'); scroll.style.overflow='auto'; out.appendChild(scroll);
+    const container=document.createElement('div'); container.style.cssText=`position:relative;width:${cW}px;height:${cH}px;margin:0 auto`; scroll.appendChild(container);
+    const lineCv=document.createElement('canvas'); lineCv.width=cW; lineCv.height=cH;
+    lineCv.style.cssText='position:absolute;top:0;left:0;pointer-events:none'; container.appendChild(lineCv);
+    const lc=lineCv.getContext('2d');
+    for(let sum=0;sum<=maxB+maxS-1;sum++){
+      tiers[sum].forEach(node=>{
+        const from=posMap[`${node.b}-${node.s}`]; if(!from) return;
+        const pad=boxSz/2-4;
+        if(node.b<maxB){const to=posMap[`${node.b+1}-${node.s}`];if(to){lc.strokeStyle='#4a90d9';lc.lineWidth=2;lc.setLineDash([5,3]);lc.beginPath();lc.moveTo(from.cx,from.cy+pad);lc.lineTo(to.cx,to.cy-pad);lc.stroke();lc.setLineDash([]);lc.fillStyle='#4a90d9';lc.font='bold 9px sans-serif';lc.textAlign='center';lc.fillText('B',(from.cx+to.cx)/2,(from.cy+to.cy)/2);}}
+        if(node.s<maxS){const to=posMap[`${node.b}-${node.s+1}`];if(to){lc.strokeStyle='#ef4444';lc.lineWidth=2;lc.setLineDash([5,3]);lc.beginPath();lc.moveTo(from.cx,from.cy+pad);lc.lineTo(to.cx,to.cy-pad);lc.stroke();lc.setLineDash([]);lc.fillStyle='#ef4444';lc.fillText('S',(from.cx+to.cx)/2,(from.cy+to.cy)/2);}}
+      });
+    }
+    for(let sum=0;sum<=maxB+maxS;sum++){
+      tiers[sum].forEach(node=>{
+        const pos=posMap[`${node.b}-${node.s}`]; if(!pos) return;
+        const cell=document.createElement('div'); cell.style.cssText=`position:absolute;left:${pos.x}px;top:${pos.y}px;width:${boxSz}px;height:${boxSz}px`; container.appendChild(cell);
+        const cv2=document.createElement('canvas'); cv2.width=boxSz; cv2.height=boxSz; cell.appendChild(cv2);
+        const ctx2=cv2.getContext('2d');
+        const entries=Object.entries(node.dist), total=entries.reduce((s,[,v])=>s+v,0);
+        const cx2=boxSz/2, cy2=boxSz/2, R=boxSz/2-4, iR=R*0.52;
+        if(!entries.length){ctx2.strokeStyle='#334155';ctx2.lineWidth=2;ctx2.beginPath();ctx2.arc(cx2,cy2,R,0,Math.PI*2);ctx2.stroke();}
+        else{
+          let angle=-Math.PI/2;
+          entries.forEach(([type,count])=>{const slice=count/total*Math.PI*2,col=ptCol(type);ctx2.fillStyle=col;ctx2.beginPath();ctx2.moveTo(cx2,cy2);ctx2.arc(cx2,cy2,R,angle,angle+slice);ctx2.closePath();ctx2.fill();angle+=slice;});
+          ctx2.fillStyle='#0f172a'; ctx2.beginPath(); ctx2.arc(cx2,cy2,iR,0,Math.PI*2); ctx2.fill();
+        }
+        ctx2.fillStyle='#e2e8f0'; ctx2.font='bold 10px sans-serif'; ctx2.textAlign='center'; ctx2.textBaseline='middle';
+        ctx2.fillText(`${node.b}-${node.s}`,cx2,cy2-4);
+        ctx2.fillStyle='#64748b'; ctx2.font='8px sans-serif'; ctx2.fillText(total||'',cx2,cy2+8);
+      });
+    }
+  }
+  function renderIll(){
+    const player=playerSel.value, viewType=viewSel.value;
+    if(!player){out.innerHTML='<em style="color:#475569">Select a player.</em>';return;}
+    const pr=rows.filter(r=>entitySel.value==='Pitcher'?r.Pitcher===player:r.Batter===player);
+    if(!pr.length){out.innerHTML='<em style="color:#475569">No data for this player.</em>';return;}
+    if(viewType==='pitchChart') drawPitchChart(pr);
+    else if(viewType==='heatMap') drawHeatMap(pr);
+    else if(viewType==='countBreakdown') drawCountBreakdown(pr);
+  }
+  entitySel.addEventListener('change',()=>{populatePlayers();renderIll();});
+  playerSel.addEventListener('change',renderIll);
+  viewSel.addEventListener('change',renderIll);
+  populatePlayers(); renderIll();
+}
+
+// ═══════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════
+function fmt1(v){return v!=null?(+v).toFixed(1):'—';}
+function fmtTime(ts){
+  if(!ts) return '';
+  try{return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+  catch{return ts;}
+}
+
+// ═══════════════════════════════════════════
+// LEADERBOARDS
+// ═══════════════════════════════════════════
+let lbScope='league';
+let lbSeasonsLoaded=false;
+let lbPlayerSelected='';
+let lbDailyTimer=null;
+
+async function initLeaderboardSeasons(){
+  if(lbSeasonsLoaded) return;
+  try{
+    const r=await fetch(`${API}/api/bb/years`);
+    if(!r.ok) return;
+    const years=await r.json();
+    const sel=document.getElementById('lbSeasonSel');
+    years.forEach(y=>{
+      const o=document.createElement('option'); o.value=y; o.textContent=y;
+      sel.appendChild(o);
+    });
+    lbSeasonsLoaded=true;
+  }catch(e){}
+}
+
+function setLbScope(btn){
+  document.querySelectorAll('.lb-scope-btn[data-scope]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  lbScope=btn.dataset.scope;
+  const teamInp    = document.getElementById('lbTeamInput');
+  const playerWrap = document.getElementById('lbPlayerWrap');
+  const seasonSel  = document.getElementById('lbSeasonSel');
+  const dateRangeSel = document.getElementById('lbDateRangeSel');
+  teamInp.style.display    = lbScope==='team'     ? '' : 'none';
+  playerWrap.style.display = lbScope==='personal' ? '' : 'none';
+  seasonSel.style.display  = lbScope==='personal' ? '' : 'none';
+  if(dateRangeSel) dateRangeSel.style.display = (lbScope==='league'||lbScope==='team') ? '' : 'none';
+  document.getElementById('lb-daily-panel').style.display   = lbScope==='daily' ? '' : 'none';
+  document.getElementById('lb-records-panel').style.display = lbScope==='daily' ? 'none' : '';
+  loadLeaderboards();
+}
+
+async function loadLeaderboards(){
+  await initLeaderboardSeasons();
+  if(lbScope==='daily'){ loadDailyRecords(); return; }
+
+  const season    = document.getElementById('lbSeasonSel').value||'all';
+  const dateRange = document.getElementById('lbDateRangeSel')?.value||'all';
+  const team      = document.getElementById('lbTeamInput').value.trim();
+  const player    = lbPlayerSelected || document.getElementById('lbPlayerInput')?.value.trim()||'';
+
+  const base    = `${API}/api/bb/records_leaderboard?scope=${lbScope}&season=${season}&date_range=${dateRange}`;
+  const teamQ   = team   ? `&team=${encodeURIComponent(team)}`     : '';
+  const playerQ = player ? `&player=${encodeURIComponent(player)}` : '';
+
+  try{
+    const [rEV,rDist]=await Promise.all([
+      fetch(`${base}&stat=ev${teamQ}${playerQ}`).then(r=>r.json()),
+      fetch(`${base}&stat=distance${teamQ}${playerQ}`).then(r=>r.json()),
+    ]);
+    renderLbTable('lbEVTable',  rEV.rows,   'ev');
+    renderLbTable('lbDistTable',rDist.rows, 'distance');
+  }catch(e){ console.warn('Leaderboard load error',e); }
+}
+
+function renderLbTable(tableId, rows, stat){
+  const tbody=document.querySelector(`#${tableId} tbody`);
+  if(!rows||!rows.length){ tbody.innerHTML='<tr><td colspan="6" style="color:#475569;padding:.5rem">No data</td></tr>'; return; }
+  const valKey=stat==='ev'?'ev':'distance';
+  tbody.innerHTML=rows.map((r,i)=>{
+    const rank=i+1;
+    const rankClass=rank===1?'gold':rank===2?'silver':rank===3?'bronze':'';
+    const val=r[valKey]!=null?(+r[valKey]).toFixed(1):'—';
+    const date=r.game_date?(r.game_date+'').slice(0,10):'';
+    return `<tr>
+      <td class="lb-rank ${rankClass}">${rank}</td>
+      <td class="lb-val">${val}</td>
+      <td>${r.batter||'—'}</td>
+      <td>${r.team||'—'}</td>
+      <td style="color:#64748b;font-size:.68rem">${r.result||'—'}</td>
+      <td style="color:#475569;font-size:.68rem">${date}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function loadDailyRecords(){
+  clearInterval(lbDailyTimer);
+  await fetchAndRenderDaily();
+  // refresh every 30s while on daily tab
+  lbDailyTimer=setInterval(()=>{ if(activeTab==='leaderboards'&&lbScope==='daily') fetchAndRenderDaily(); },30000);
+}
+
+async function fetchAndRenderDaily(){
+  try{
+    const r=await fetch(`${API}/api/trackman/daily_records`);
+    if(!r.ok) return;
+    const d=await r.json();
+    document.getElementById('lbDailyDate').textContent=`Today (EDT): ${d.date_edt||''}`;
+    renderDailyTable('lbDailyPitch', d.pitch_speed,   ['speed','pitcher','batter','venue'], ['MPH','Pitcher','Batter','Venue']);
+    renderDailyTable('lbDailyEV',    d.exit_velocity,  ['speed','batter','pitcher','venue'], ['MPH','Batter','Pitcher','Venue']);
+    renderDailyTable('lbDailyDist',  d.distance,       ['speed','batter','pitcher','venue'], ['ft','Batter','Pitcher','Venue']);
+  }catch(e){ console.warn('Daily records error',e); }
+}
+
+function renderDailyTable(tableId, rows, keys, _headers){
+  const tbody=document.querySelector(`#${tableId} tbody`);
+  if(!rows||!rows.length){ tbody.innerHTML='<tr><td colspan="5" style="color:#475569;padding:.5rem">No data yet today</td></tr>'; return; }
+  tbody.innerHTML=rows.map((r,i)=>{
+    const rank=i+1;
+    const rankClass=rank===1?'gold':rank===2?'silver':rank===3?'bronze':'';
+    const val=r.val!=null?(+r.val).toFixed(1):'—';
+    return `<tr>
+      <td class="lb-rank ${rankClass}">${rank}</td>
+      <td class="lb-val">${val}</td>
+      <td>${r[keys[1]]||'—'}</td>
+      <td>${r[keys[2]]||'—'}</td>
+      <td style="color:#475569;font-size:.68rem">${r[keys[3]]||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// Player autocomplete for Personal scope
+async function onLbPlayerInput(){
+  const q=document.getElementById('lbPlayerInput').value.trim();
+  lbPlayerSelected='';
+  const box=document.getElementById('lbPlayerSuggest');
+  if(q.length<2){box.innerHTML='';return;}
+  try{
+    const r=await fetch(`${API}/api/bb/batters?q=${encodeURIComponent(q)}`);
+    const names=await r.json();
+    box.innerHTML=names.slice(0,10).map(n=>`<div class="lb-suggest-item" onclick="selectLbPlayer('${n.replace(/'/g,"\\'")}')"> ${n}</div>`).join('');
+  }catch(e){box.innerHTML='';}
+}
+
+function selectLbPlayer(name){
+  lbPlayerSelected=name;
+  document.getElementById('lbPlayerInput').value=name;
+  document.getElementById('lbPlayerSuggest').innerHTML='';
+  loadLeaderboards();
+}
+
+// ── Record check: called for every live Hit event ──
+async function checkLiveRecord(d){
+  const raw=d.raw?.data||{};
+  const launch=(raw.Hit||{}).Launch||{};
+  const land  =(raw.Hit||{}).LandingFlat||{};
+  const ev    =+(launch.Speed||0);
+  const dist  =+(land.Distance||0);
+  const batter=d.batter_name||'';
+  const team  =raw.BatterTeam||raw.Team||'';
+  const year  =d.event_time?new Date(d.event_time).getFullYear():'';
+  if(!ev&&!dist) return null;
+
+  try{
+    const url=`${API}/api/bb/check_record?ev=${ev}&distance=${dist}`+
+      `&batter=${encodeURIComponent(batter)}&team=${encodeURIComponent(team)}&season=${year}`;
+    const r=await fetch(url);
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+function buildRecordBadges(rec){
+  if(!rec) return '';
+  const badges=[];
+  const leagueDist=rec.league_dist_alltime; const leagueEV=rec.league_ev_alltime;
+  const leagueDistS=rec.league_dist_season;  const leagueEVS=rec.league_ev_season;
+  const teamDist=rec.team_dist_alltime;     const teamEV=rec.team_ev_alltime;
+  const persoDist=rec.personal_dist_alltime; const persoEV=rec.personal_ev_alltime;
+
+  if(leagueEV!=null&&leagueEV<=20)   badges.push(`<span class="lb-badge league">🏆 #${leagueEV} League EV</span>`);
+  if(leagueDist!=null&&leagueDist<=20) badges.push(`<span class="lb-badge league">🏆 #${leagueDist} League Dist</span>`);
+  if(leagueEVS!=null&&leagueEVS<=20)  badges.push(`<span class="lb-badge league">📅 #${leagueEVS} Season EV</span>`);
+  if(leagueDistS!=null&&leagueDistS<=20) badges.push(`<span class="lb-badge league">📅 #${leagueDistS} Season Dist</span>`);
+  if(teamEV!=null&&teamEV<=10)        badges.push(`<span class="lb-badge team">👥 #${teamEV} Team EV</span>`);
+  if(teamDist!=null&&teamDist<=10)    badges.push(`<span class="lb-badge team">👥 #${teamDist} Team Dist</span>`);
+  if(persoEV!=null&&persoEV<=5)       badges.push(`<span class="lb-badge personal">⭐ #${persoEV} Personal EV</span>`);
+  if(persoDist!=null&&persoDist<=5)   badges.push(`<span class="lb-badge personal">⭐ #${persoDist} Personal Dist</span>`);
+  return badges.join(' ');
+}
+</script>
+
+<!-- Auth Modal -->
+<div class="auth-overlay" id="authModal" style="display:none">
+  <div class="auth-box">
+    <div class="auth-logo">⚾ ALPB Live</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="authTabLogin" onclick="authSwitchTab('login')">Login</button>
+      <button class="auth-tab" id="authTabReg" onclick="authSwitchTab('register')">Register</button>
+    </div>
+    <!-- Login -->
+    <div id="authLoginForm">
+      <input type="text" id="authLoginUser" placeholder="Username" class="auth-input" autocomplete="username" />
+      <input type="password" id="authLoginPass" placeholder="Password" class="auth-input" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" />
+      <button class="auth-btn" onclick="doLogin()">Sign In</button>
+      <div id="authLoginErr" class="auth-err"></div>
+    </div>
+    <!-- Register -->
+    <div id="authRegForm" style="display:none">
+      <input type="text" id="authRegUser" placeholder="Username (min 3 chars)" class="auth-input" autocomplete="username" />
+      <input type="password" id="authRegPass" placeholder="Password (min 6 chars)" class="auth-input" autocomplete="new-password" />
+      <input type="text" id="authRegCode" placeholder="Referral Code" class="auth-input" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')doRegister()" />
+      <button class="auth-btn" onclick="doRegister()">Create Account</button>
+      <div id="authRegErr" class="auth-err"></div>
+    </div>
+    <div class="auth-note">Need a referral code? Contact your ALPB representative.</div>
+    <button class="auth-guest" onclick="dismissAuthModal()">Continue as guest (limited stats)</button>
+  </div>
+</div>
+</body>
+</html>

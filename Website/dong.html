@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Would It Dong? – ALPB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #0b1020;
+      color: #f5f5f5;
+      padding: 20px;
+      --success: #4ade80;
+      --accent-soft: #1e293b;
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { color: inherit; text-decoration: none; font-size: 1.5rem; }
+    .nav-desktop { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nav-desktop a { color: #9da3c6; text-decoration: none; }
+    .nav-desktop a.active { color: #4fd1c5; }
+    .main-container { max-width: 1400px; margin: 0 auto; }
+    .page-title { margin-bottom: 16px; font-size: 1.75rem; }
+    .filters-panel { margin-bottom: 16px; }
+    .filters-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+    .filters-grid label { display: block; font-size: 0.8rem; color: #9da3c6; margin-bottom: 4px; }
+    .filters-grid input {
+      padding: 6px 10px; border-radius: 6px; border: 1px solid #252a40;
+      background: #151a2f; color: #f5f5f5; min-width: 160px;
+    }
+    .card { background: #151a2f; border-radius: 12px; padding: 16px; border: 1px solid #252a40; margin-bottom: 16px; }
+    .table-wrap { overflow-x: auto; }
+    .error-msg { color: #f59e0b; font-size: 0.9rem; }
+    .check { color: var(--success); font-size: 1.2em; }
+    td.park { cursor: pointer; text-align: center; }
+    td.park:hover { background: var(--accent-soft); }
+    .dong-table { min-width: 2200px; table-layout: fixed; border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    .dong-table th, .dong-table td { padding: 6px 8px; border-bottom: 1px solid #252a40; white-space: nowrap; }
+    .dong-table th { text-align: left; color: #9da3c6; }
+    .dong-table th.park, .dong-table td.park { width: 8rem; min-width: 8rem; text-align: center; }
+    .dong-table .col-date { width: 5rem; }
+    .dong-table .col-batter { width: 8rem; }
+    .dong-table .col-inning { width: 3rem; }
+    .dong-table .col-result { width: 5rem; }
+    .dong-table .col-dist { width: 4rem; }
+    .dong-table .col-exit { width: 4rem; }
+    .dong-table .col-angle { width: 4rem; }
+    .dong-table .col-details { width: 4rem; }
+    a { color: #4fd1c5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      align-items: center; justify-content: center; z-index: 1000;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-content { position: relative; background: #151a2f; border-radius: 12px; overflow: hidden; max-width: 90vw; max-height: 90vh; }
+    .modal-close { position: absolute; top: 8px; right: 12px; font-size: 1.5rem; cursor: pointer; z-index: 10; color: #f5f5f5; }
+    .modal-content iframe { width: 800px; height: 500px; border: 0; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="logo">ALPB</a>
+ 
+  </header>
+
+  <main class="main-container">
+    <h1 class="page-title">Would It Dong?</h1>
+    <div class="filters-panel">
+      <div class="filters-grid">
+        <div><label for="player-filter">Player</label><input type="text" id="player-filter" list="player-list" placeholder="Filter…" /></div>
+        <div><label for="team-filter">Team</label><input type="text" id="team-filter" list="team-list" placeholder="Filter…" /></div>
+      </div>
+      <datalist id="player-list"></datalist>
+      <datalist id="team-list"></datalist>
+    </div>
+    <p id="note" class="error-msg" style="margin-bottom:1rem;"></p>
+    <div class="card">
+      <div id="table-container" class="table-wrap">Loading…</div>
+    </div>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-content">
+      <span id="modalClose" class="modal-close" aria-label="Close">&times;</span>
+      <iframe id="animFrame" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = "https://alpb.turinglytics.com";
+
+    var teamParkMap = {
+      'LAN':'Penn Medicine Park','SMD':'Regency Furniture Stadium','YOR':'Wellspan Park',
+      'HAG_FLY':'Meritus Park','LI':'Fairfield Properties BallPark','GAS':'CaroMont Health Park',
+      'STA_YAN':'SIUH Community Park','HP':'Truist Point','LEX_LEG':'Legends Field',
+      'WES_POW':'GoMart BallPark'
+    };
+
+    var FENCE_KEYS = ['leftFoul','leftCenter','center','rightCenter','rightFoul'];
+    var WALL_ANGLES = [-90,-45,0,45,90];
+
+    var parks = {
+      default:{leftFoul:325,leftCenter:(325+400)/2,center:400,rightCenter:(400+325)/2,rightFoul:325, round:false, wallHeightLeftFoul:8,wallHeightLeftCenter:8,wallHeightCenter:8,wallHeightRightCenter:8,wallHeightRightFoul:8},
+      "Meritus Park":{leftFoul:346,leftCenter:(346+387)/2,center:400,rightCenter:(400+360)/2,rightFoul:325, round:false, wallHeightLeftFoul:8,wallHeightLeftCenter:22,wallHeightCenter:36,wallHeightRightCenter:26,wallHeightRightFoul:16},
+      "Wellspan Park":{leftFoul:300,leftCenter:(300+405)/2,center:405,rightCenter:(405+326)/2,rightFoul:326, round:false, wallHeightLeftFoul:38,wallHeightLeftCenter:38,wallHeightCenter:20,wallHeightRightCenter:8,wallHeightRightFoul:8},
+      "CaroMont Health Park":{leftFoul:315,leftCenter:361,center:400,rightCenter:367,rightFoul:325, round:false, wallHeightLeftFoul:24,wallHeightLeftCenter:24,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+      "Penn Medicine Park":{leftFoul:320,leftCenter:409,center:400,rightCenter:363,rightFoul:300, round:false, wallHeightLeftFoul:17,wallHeightLeftCenter:17,wallHeightCenter:17,wallHeightRightCenter:17,wallHeightRightFoul:17},
+      "Fairfield Properties BallPark":{leftFoul:325,leftCenter:(325+400)/2,center:400,rightCenter:(400+325)/2,rightFoul:325, round:false, wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+      "SIUH Community Park":{leftFoul:320,leftCenter:(320+390)/2,center:390,rightCenter:(390+318)/2,rightFoul:318, round:false, wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+      "GoMart BallPark":{leftFoul:330,leftCenter:(330+400)/2,center:400,rightCenter:(400+320)/2,rightFoul:320, round:false, wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+      "Truist Point":{leftFoul:336,leftCenter:363,center:400,rightCenter:366,rightFoul:339, round:false, wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+      "Legends Field":{leftFoul:320,leftCenter:(320+401)/2,center:401,rightCenter:(401+318)/2,rightFoul:318, round:false, wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12},
+      "Regency Furniture Stadium":{leftFoul:310,leftCenter:(310+400)/2,center:400,rightCenter:(400+325)/2,rightFoul:325, round:false, wallHeightLeftFoul:12,wallHeightLeftCenter:12,wallHeightCenter:12,wallHeightRightCenter:12,wallHeightRightFoul:12}
+    };
+
+    var logicParks = {};
+    Object.keys(parks).forEach(function(name){
+      logicParks[name] = Object.assign({}, parks[name]);
+    });
+
+    function buildWallVertices(park) {
+      return WALL_ANGLES.map(function(deg,i){
+        var r = park[FENCE_KEYS[i]];
+        return { x: Math.sin(deg*Math.PI/180)*r, y: -Math.cos(deg*Math.PI/180)*r };
+      });
+    }
+
+    function fenceDist(park, dirDeg) {
+      if (park.round) return park.center;
+      var rad = dirDeg*Math.PI/180, dx = Math.sin(rad), dy = -Math.cos(rad), wall = buildWallVertices(park);
+      var minT = Infinity;
+      for (var i = 0; i < wall.length-1; i++) {
+        var P1 = wall[i], P2 = wall[i+1], sx = P2.x-P1.x, sy = P2.y-P1.y, det = dx*(-sy)-dy*(-sx);
+        if (Math.abs(det) < 1e-6) continue;
+        var inv = 1/det, t = (P1.x*(-sy)-P1.y*(-sx))*inv, u = (dx*P1.y-dy*P1.x)*inv;
+        if (t > 0 && u >= 0 && u <= 1) minT = Math.min(minT, t);
+      }
+      return isFinite(minT) ? minT : park.center;
+    }
+
+    function wallHeightAt(park, dirDeg) {
+      var h = function(k){ return park['wallHeight'+k.charAt(0).toUpperCase()+k.slice(1)]; };
+      var heights = FENCE_KEYS.map(function(k){ return h(k) != null ? h(k) : 8; });
+      if (dirDeg <= WALL_ANGLES[0]) return heights[0];
+      if (dirDeg >= WALL_ANGLES[4]) return heights[4];
+      for (var i = 0; i < WALL_ANGLES.length-1; i++) {
+        if (dirDeg >= WALL_ANGLES[i] && dirDeg <= WALL_ANGLES[i+1]) {
+          var t = (dirDeg - WALL_ANGLES[i]) / (WALL_ANGLES[i+1]-WALL_ANGLES[i]);
+          return heights[i]*(1-t) + heights[i+1]*t;
+        }
+      }
+      return heights[2];
+    }
+
+    var g = 32.174;
+    function trajectoryHeight(x, exitMPH, launchDeg){
+      var v0 = exitMPH*1.46667, theta = launchDeg*Math.PI/180, vx = v0*Math.cos(theta);
+      if (vx <= 0) return 0;
+      var t = x/vx, vy = v0*Math.sin(theta);
+      return vy*t - 0.5*g*t*t;
+    }
+
+    var allHits = [];
+    var parkNames = Object.keys(parks).filter(function(n){ return n !== 'default'; });
+
+    function loadDongData() {
+      var container = document.getElementById('table-container');
+      if (!container) return;
+      container.textContent = 'Loading…';
+      var player = document.getElementById('player-filter').value.trim();
+      var team = document.getElementById('team-filter').value.trim();
+      var params = new URLSearchParams();
+      if (player) params.set('player', player);
+      if (team) params.set('team', team);
+      var url = API_BASE + '/api/dong/hits?' + params.toString();
+      fetch(url, { method: 'GET', mode: 'cors', headers: { 'Accept': 'application/json', 'ngrok-skip-browser-warning': '1' } })
+        .then(function(res) {
+          if (!res.ok) {
+            return res.text().then(function(t) {
+              throw new Error('HTTP ' + res.status + (t ? ': ' + t.slice(0, 100) : ''));
+            });
+          }
+          return res.json();
+        })
+        .then(function(data){
+          var rawRows = data && data.rows ? data.rows : [];
+          allHits = rawRows.filter(function(r){
+            var dist = +r.Distance || 0, dir = +r.Direction || 0;
+            return parkNames.some(function(p){
+              return dist >= fenceDist(logicParks[p], dir);
+            });
+          });
+          var players = {}, teams = {};
+          allHits.forEach(function(r){
+            if (r.Batter) players[r.Batter] = true;
+            if (r.BatterTeam) teams[r.BatterTeam] = true;
+          });
+          var plList = document.getElementById('player-list'), tmList = document.getElementById('team-list');
+          if (plList) { plList.innerHTML = ''; Object.keys(players).sort().forEach(function(p){ plList.appendChild(new Option(p)); }); }
+          if (tmList) { tmList.innerHTML = ''; Object.keys(teams).sort().forEach(function(t){ tmList.appendChild(new Option(t)); }); }
+          renderTable();
+          if (rawRows.length === 0) {
+            container.innerHTML = '<p class="error-msg">No batted balls found from the database (games on or after 1/1/2024). Check that the BB table has data and Distance/Direction columns are populated.</p>';
+          }
+        })
+        .catch(function(err){
+          console.error('Dong fetch error:', err);
+          container.textContent = 'Failed to load data: ' + (err && err.message ? err.message : String(err));
+          container.classList.add('error-msg');
+        });
+    }
+
+    function renderTable(){
+      var pf = document.getElementById('player-filter').value.trim().toLowerCase();
+      var tf = document.getElementById('team-filter').value.trim().toLowerCase();
+      var filtered = allHits.filter(function(r){
+        return (!pf || (r.Batter || '').toLowerCase().includes(pf))
+            && (!tf || (r.BatterTeam || '').toLowerCase().includes(tf));
+      });
+      filtered.sort(function(a,b){ return new Date(b.Date) - new Date(a.Date); });
+      var html = '<table class="dong-table"><thead><tr>'
+               + '<th class="col-date">Date</th><th class="col-batter">Batter</th><th class="col-inning">Inn</th>'
+               + '<th class="col-result">Result</th><th class="col-dist">Dist</th><th class="col-exit">Exit</th>'
+               + '<th class="col-angle">Angle</th>';
+      parkNames.forEach(function(p){ html += '<th class="park">' + p + '</th>'; });
+      html += '<th class="col-details">Details</th></tr></thead><tbody>';
+      filtered.forEach(function(r, i){
+        var dist = +r.Distance || 0, dir = +r.Direction || 0, exit = +r.ExitSpeed || 0, ang = +r.Angle || 0;
+        var actualPark = teamParkMap[r.HomeTeam] || r.HomeTeam || null;
+        var dateLink = '<a href="./Game-view.html?gameUID=' + encodeURIComponent(r.GameUID) + '">' + (r.Date || '') + '</a>';
+        var batterLink = '<a href="player.html?player_id=' + encodeURIComponent(r.Batter) + '">' + (r.Batter || '') + '</a>';
+        var detailLink = '<a href="Game-view.html?pitchUID=' + encodeURIComponent(r.PitchUID) + '">Details</a>';
+        html += '<tr>';
+        html += '<td class="col-date">' + dateLink + '</td><td class="col-batter">' + batterLink + '</td><td class="col-inning">' + (r.Inning || '') + '</td>';
+        html += '<td class="col-result">' + (r.PlayResult || '') + '</td><td class="col-dist">' + (dist ? dist.toFixed(0) : '') + '</td>';
+        html += '<td class="col-exit">' + (exit ? exit.toFixed(0) : '') + '</td><td class="col-angle">' + (ang ? ang.toFixed(0) : '') + '</td>';
+        parkNames.forEach(function(p){
+          var mark = '';
+          if (p === actualPark) {
+            if ((r.PlayResult || '').toLowerCase().indexOf('home run') >= 0 || (r.PlayResult || '').toLowerCase().indexOf('homerun') >= 0)
+              mark = '<span class="check">✓</span>';
+          } else {
+            var parkObj = logicParks[p];
+            var fDist = fenceDist(parkObj, dir);
+            var requiredHeight = wallHeightAt(parkObj, dir);
+            var heightAtFence = trajectoryHeight(fDist, exit, ang);
+            if (dist >= fDist && heightAtFence >= requiredHeight) mark = '<span class="check">✓</span>';
+          }
+          html += '<td class="park" data-index="' + i + '" data-park="' + p + '" data-pitchuid="' + (r.PitchUID || '') + '">' + mark + '</td>';
+        });
+        html += '<td class="col-details">' + detailLink + '</td></tr>';
+      });
+      html += '</tbody></table>';
+      document.getElementById('table-container').innerHTML = html;
+      attachParkClicks();
+    }
+
+    var modalOverlay = document.getElementById('modalOverlay');
+    var modalClose = document.getElementById('modalClose');
+    var animFrame = document.getElementById('animFrame');
+
+    function attachParkClicks(){
+      document.querySelectorAll('td.park').forEach(function(cell){
+        cell.addEventListener('click', function(){
+          var pitchUID = cell.dataset.pitchuid;
+          var park = cell.dataset.park;
+          animFrame.src = 'animate.html?pitchUID=' + encodeURIComponent(pitchUID) + '&park=' + encodeURIComponent(park);
+          modalOverlay.classList.add('show');
+        });
+      });
+    }
+
+    if (modalClose) modalClose.addEventListener('click', function(){ modalOverlay.classList.remove('show'); animFrame.src = ''; });
+    if (modalOverlay) modalOverlay.addEventListener('click', function(e){ if (e.target === modalOverlay){ modalOverlay.classList.remove('show'); animFrame.src = ''; } });
+
+    document.getElementById('player-filter').addEventListener('input', renderTable);
+    document.getElementById('team-filter').addEventListener('input', renderTable);
+
+    loadDongData();
+  </script>
+</body>
+</html>

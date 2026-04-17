@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Player Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050814;
+      color: #f5f5f5;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Shared header/nav styling (same vibe as index.html) */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .logo-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-link:hover {
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #151a2f;
+      border: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #9da3c6;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: #4fd1c5;
+      border-color: #4fd1c5;
+      color: #050814;
+    }
+
+    .search-container {
+      position: relative;
+      min-width: 220px;
+    }
+
+    #player-search {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #252a40;
+      background: #151a2f;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+    }
+
+    #player-search::placeholder {
+      color: #6f7390;
+    }
+
+    .search-results {
+      position: absolute;
+      top: 110%;
+      left: 0;
+      right: 0;
+      background: #151a2f;
+      border: 1px solid #252a40;
+      border-radius: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: none;
+      z-index: 50;
+    }
+
+    .search-result-item {
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-result-item:hover {
+      background: #1f243b;
+    }
+
+    .search-player-name {
+      color: #f5f5f5;
+    }
+
+    .search-player-team {
+      font-size: 0.75rem;
+      color: #9da3c6;
+      margin-left: 8px;
+    }
+
+    .search-no-results {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      color: #9da3c6;
+    }
+
+    header.player-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      background: #151a2f;
+      object-fit: cover;
+      border: 1px solid #252a40;
+    }
+
+    .placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #9da3c6;
+    }
+
+    .subtitle {
+      color: #a0a4b8;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #151a2f;
+      border: 1px solid #252a40;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      header.player-header {
+        flex-direction: column;
+      }
+    }
+
+    .card {
+      background: #151a2f;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #252a40;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9da3c6;
+      margin-bottom: 6px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .summary-label {
+      color: #9da3c6;
+      font-size: 0.8rem;
+    }
+
+    .summary-value {
+      font-weight: 600;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid #252a40;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .toggle-btn {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      border: none;
+      background: transparent;
+      color: #9da3c6;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: #2a365a;
+      color: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th,
+    td {
+      padding: 4px 6px;
+      text-align: right;
+      border-bottom: 1px solid #252a40;
+      white-space: nowrap;
+    }
+
+    th {
+      text-align: right;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9da3c6;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #14182a;
+    }
+
+    tbody tr:hover {
+      background: #1f243b;
+    }
+
+    .percentile-good {
+      color: #4fd1c5;
+      font-weight: 600;
+    }
+
+    .percentile-bad {
+      color: #f56565;
+      font-weight: 600;
+    }
+
+    .error, .loading {
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .error {
+      color: #f56565;
+    }
+
+    .loading {
+      color: #9da3c6;
+    }
+
+    #season-select-wrapper label {
+      font-size: 0.8rem;
+      color: #9da3c6;
+      margin-right: 6px;
+    }
+
+    #season-select-wrapper select {
+      background: #151a2f;
+      color: #f5f5f5;
+      border: 1px solid #252a40;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    #season-totals {
+      font-size: 0.8rem;
+      color: #d0d4f5;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    #season-totals span {
+      white-space: nowrap;
+    }
+
+    #season-summary {
+      margin-bottom: 8px;
+    }
+
+    .layout { max-width: 100%; overflow-x: hidden; }
+    .layout > section, .layout > aside { min-width: 0; }
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .dong-table-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .dong-summary-table {
+      border-collapse: collapse;
+      font-size: 0.65rem;
+      width: max-content;
+    }
+    .dong-summary-table th,
+    .dong-summary-table td {
+      padding: 2px 4px;
+      white-space: nowrap;
+    }
+    #warf-fielding-container .table-wrap,
+    #warf-fielding-container table {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    #warf-fielding-container table {
+      font-size: 0.75rem;
+    }
+    #rankings-container,
+    #gamelogs-container,
+    #season-summary {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    #rankings-container table,
+    #gamelogs-container table,
+    #season-summary table {
+      font-size: 0.75rem;
+      min-width: 0;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #9da3c6;
+      text-align: center;
+    }
+
+    footer a {
+      color: #4fd1c5;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Shared header/nav -->
+    <div class="header-row">
+      <!-- ALPB logo text now clickable -->
+      <a href="index.html" class="logo-link">
+        <h1>ALPB</h1>
+      </a>
+      <div class="nav-right">
+        <div class="nav-tabs">
+          <!-- Team Stats leads back to main dashboard -->
+          <button class="nav-tab" onclick="window.location.href='index.html'">Team Stats</button>
+          <button class="nav-tab active">Player Stats</button>
+        </div>
+        <div class="search-container">
+          <input
+            id="player-search"
+            type="text"
+            placeholder="Search players (min 5 chars)…"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player header -->
+    <header class="player-header">
+      <div>
+        <img id="player-photo" class="avatar placeholder" alt="Player photo" />
+      </div>
+      <div>
+        <h2 id="player-name">Loading…</h2>
+        <p class="subtitle" id="player-subtitle"></p>
+        <div id="player-tags"></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left: stats & logs -->
+      <section>
+        <div class="card">
+          <div class="card-title">Career Rankings</div>
+          <div class="toggle-group" id="scope-toggle">
+            <button class="toggle-btn active" data-scope="league">League</button>
+            <button class="toggle-btn" data-scope="team">Team</button>
+          </div>
+          <div id="rankings-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div class="card-title">Game Logs & Season Totals</div>
+            <!-- Per-season League/Team scope toggle -->
+            <div class="toggle-group" id="season-scope-toggle">
+              <button class="toggle-btn active" data-scope="league">League</button>
+              <button class="toggle-btn" data-scope="team">Team</button>
+            </div>
+          </div>
+          <div id="season-select-wrapper" style="margin-bottom: 8px;"></div>
+          <div id="season-totals"></div>
+          <!-- NEW: season summary table (per-season rankings + streaks/highs) -->
+          <div id="season-summary"></div>
+          <div id="gamelogs-container"></div>
+        </div>
+
+        <!-- Would It Dong (2024–2026 only) -->
+        <div class="card" id="dong-card" style="display: none;">
+          <div class="card-title">Would It Dong? (2024–2026)</div>
+          <div class="section-subtitle" style="margin-bottom: 8px;"></div>
+          <div class="dong-table-scroll">
+            <div id="dong-table-container"></div>
+          </div>
+        </div>
+
+        <!-- WAR (warf_lite) & Fielding (putouts/assists) for 2024+ -->
+        <div class="card" id="warf-fielding-card" style="display: none;">
+          <div class="card-title">WAR &amp; Fielding (2024+)</div>
+          <div class="section-subtitle" style="margin-bottom: 8px;">WAR (warf_lite) and putout/assist totals with team and league rank where available.</div>
+          <div id="warf-fielding-container" class="table-wrap" style="max-width: 100%; overflow-x: auto;"></div>
+        </div>
+      </section>
+
+      <!-- Right: bio / summary -->
+      <aside>
+        <div class="card">
+          <div class="card-title">Player Summary</div>
+          <div class="summary-grid" id="summary-grid"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="status" class="loading">Loading player…</div>
+
+    <footer>
+    </footer>
+  </div>
+
+  <script>
+  var API_BASE = "https://alpb.turinglytics.com";
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function formatPercentile(p) {
+      if (p === null || p === undefined) return "-";
+      if (typeof p === "number") return p.toFixed(1) + "%";
+      return p + "%";
+    }
+
+    function createPhoto(photoPath, photoUrl) {
+  const img = document.getElementById("player-photo");
+  let src = photoPath || photoUrl || "";
+
+  if (src) {
+    src = src.replace(/\\/g, "/");
+
+    if (src.toLowerCase().includes("nophoto")) {
+      src = "";
+    }
+
+    if (src) {
+      src = src.replace(/^\/+/, "");
+
+      if (!src.toLowerCase().startsWith("player_photos/")) {
+        src = "player_photos/" + src;
+      }
+
+      src = "/" + src;  // => "/player_photos/127728_p127728.jpg"
+    }
+  }
+
+  if (src) {
+    img.src = src;
+    img.classList.remove("placeholder");
+    img.alt = "Player photo";
+  } else {
+    img.removeAttribute("src");
+    img.classList.add("placeholder");
+    img.alt = "No photo";
+  }
+}
+
+    function buildSummary(identity, profile, playerType) {
+      const grid = document.getElementById("summary-grid");
+      grid.innerHTML = "";
+
+      const items = [];
+
+      items.push(["Team", profile.profile_team || identity.team || ""]);
+      items.push(["League", profile.profile_league || ""]);
+      items.push(["Roster Position", profile.roster_position || identity.position || ""]);
+      items.push(["Profile Position", profile.profile_position || ""]);
+
+      items.push([
+        "Roster B/T",
+        profile.roster_bats_throws || "",
+      ]);
+      items.push([
+        "Profile B/T",
+        profile.profile_bats_throws || "",
+      ]);
+      items.push(["Roster Height", profile.roster_height || ""]);
+      items.push(["Roster Weight", profile.roster_weight || ""]);
+      items.push(["Profile Height", profile.profile_height || ""]);
+      items.push(["Profile Weight", profile.profile_weight || ""]);
+
+      items.push(["Birthday", profile.profile_birthday || ""]);
+      items.push(["Hometown", profile.profile_hometown || ""]);
+      items.push(["Country", profile.profile_country || ""]);
+
+      items.push([
+        "Player Type",
+        playerType === "pitcher" ? "Pitcher" : "Batter",
+      ]);
+
+      items.forEach(([label, value]) => {
+        if (value === null || value === undefined || value === "") return;
+        const div = document.createElement("div");
+        div.innerHTML = `
+          <div class="summary-label">${label}</div>
+          <div class="summary-value">${value}</div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function buildRankings(statLabels, leagueStats, teamStats, initialScope) {
+      const container = document.getElementById("rankings-container");
+
+      function render(scope) {
+        const stats = scope === "league" ? leagueStats : teamStats;
+        container.innerHTML = "";
+
+        const table = document.createElement("table");
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Stat</th>
+              <th>Total</th>
+              <th>Rank</th>
+              <th>Players</th>
+              <th>Percentile</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+        const tbody = table.querySelector("tbody");
+
+        Object.entries(statLabels).forEach(([key, label]) => {
+          const info = stats[key];
+          if (!info) return;
+          const pct = info.percentile;
+          const pctClass =
+            pct === null || pct === undefined
+              ? ""
+              : pct >= 75
+              ? "percentile-good"
+              : pct <= 25
+              ? "percentile-bad"
+              : "";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${label}</td>
+            <td>${info.value !== null && info.value !== undefined ? info.value : "-"}</td>
+            <td>${info.rank || "-"}</td>
+            <td>${info.count || "-"}</td>
+            <td class="${pctClass}">${info.percentile != null ? formatPercentile(info.percentile) : "-"}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        container.appendChild(table);
+      }
+
+      render(initialScope);
+
+      const toggleGroup = document.getElementById("scope-toggle");
+      toggleGroup.querySelectorAll(".toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleGroup.querySelectorAll(".toggle-btn").forEach((b) =>
+            b.classList.remove("active")
+          );
+          btn.classList.add("active");
+          render(btn.dataset.scope);
+        });
+      });
+    }
+
+    function normalizeLogsBySeason(rawLogsBySeason) {
+      if (!rawLogsBySeason || typeof rawLogsBySeason !== "object") return {};
+
+      const normalized = {};
+
+      Object.values(rawLogsBySeason).forEach((arr) => {
+        if (!Array.isArray(arr)) return;
+
+        arr.forEach((g) => {
+          if (!g || typeof g !== "object") return;
+
+          const lower = {};
+          Object.entries(g).forEach(([key, val]) => {
+            lower[key.toLowerCase()] = val;
+          });
+          Object.assign(g, lower); 
+
+          const season =
+            g.season ||
+            g.seasonlabel ||
+            g.season_label ||
+            g["seasonlabel"] ||
+            g["season_label"] ||
+            "Unknown";
+
+          if (!normalized[season]) {
+            normalized[season] = [];
+          }
+          normalized[season].push(g);
+        });
+      });
+
+      return normalized;
+    }
+
+    function buildGameLogs(playerType, logsBySeason, seasonSummaries, statLabels) {
+      const selectWrapper = document.getElementById("season-select-wrapper");
+      const container = document.getElementById("gamelogs-container");
+      const totalsDiv = document.getElementById("season-totals");
+      const summaryDiv = document.getElementById("season-summary");
+
+      selectWrapper.innerHTML = "";
+      container.innerHTML = "";
+      totalsDiv.innerHTML = "";
+      summaryDiv.innerHTML = "";
+
+      const seasonKeys = Object.keys(logsBySeason);
+      if (!seasonKeys.length) {
+        container.textContent = "No game logs found.";
+        return;
+      }
+
+      const seasonsInOrder = seasonKeys; 
+      let currentSeason = seasonsInOrder[0];
+      let currentSeasonScope = "league";
+
+      const label = document.createElement("label");
+      label.textContent = "Season:";
+      const select = document.createElement("select");
+
+      seasonsInOrder.forEach((season) => {
+        const opt = document.createElement("option");
+        opt.value = season;
+        opt.textContent = season;
+        select.appendChild(opt);
+      });
+
+      selectWrapper.appendChild(label);
+      selectWrapper.appendChild(select);
+
+      const seasonScopeToggle = document.getElementById("season-scope-toggle");
+      if (seasonScopeToggle) {
+        seasonScopeToggle.querySelectorAll(".toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            seasonScopeToggle.querySelectorAll(".toggle-btn").forEach((b) =>
+              b.classList.remove("active")
+            );
+            btn.classList.add("active");
+            currentSeasonScope = btn.dataset.scope;
+            renderSeason(currentSeason);
+          });
+        });
+      }
+
+      function computeSeasonMetricsBatter(games) {
+        let longestHitStreak = 0;
+        let longestRBIStreak = 0;
+        let longestHRStreak = 0;
+        let longestRunStreak = 0;
+
+        let curHit = 0;
+        let curRBI = 0;
+        let curHR = 0;
+        let curRun = 0;
+
+        let mostHits = 0;
+        let mostRBIs = 0;
+        let mostHRs = 0;
+        let mostRuns = 0;
+
+        const toNum = (x) =>
+          x === null || x === undefined || x === "" ? 0 : parseFloat(x);
+
+        games.forEach((g) => {
+          const h = toNum(g.h);
+          const rbi = toNum(g.rbi);
+          const hr = toNum(g.hr);
+          const r = toNum(g.r);
+
+          if (h > 0) {
+            curHit += 1;
+            if (curHit > longestHitStreak) longestHitStreak = curHit;
+          } else {
+            curHit = 0;
+          }
+
+          if (rbi > 0) {
+            curRBI += 1;
+            if (curRBI > longestRBIStreak) longestRBIStreak = curRBI;
+          } else {
+            curRBI = 0;
+          }
+
+          if (hr > 0) {
+            curHR += 1;
+            if (curHR > longestHRStreak) longestHRStreak = curHR;
+          } else {
+            curHR = 0;
+          }
+
+          if (r > 0) {
+            curRun += 1;
+            if (curRun > longestRunStreak) longestRunStreak = curRun;
+          } else {
+            curRun = 0;
+          }
+
+          if (h > mostHits) mostHits = h;
+          if (rbi > mostRBIs) mostRBIs = rbi;
+          if (hr > mostHRs) mostHRs = hr;
+          if (r > mostRuns) mostRuns = r;
+        });
+
+        return [
+          { label: "Longest hit streak (games)", value: longestHitStreak },
+          { label: "Longest RBI streak (games)", value: longestRBIStreak },
+          { label: "Longest HR streak (games)", value: longestHRStreak },
+          { label: "Longest run-scored streak (games)", value: longestRunStreak },
+          { label: "Most hits in a game", value: mostHits },
+          { label: "Most RBI in a game", value: mostRBIs },
+          { label: "Most HR in a game", value: mostHRs },
+          { label: "Most runs in a game", value: mostRuns },
+        ];
+      }
+
+      function computeSeasonMetricsPitcher(games) {
+        let longestWinStreak = 0;
+        let curWin = 0;
+
+        let longestScorelessStreak = 0;
+        let curScoreless = 0;
+
+        let mostKs = 0;
+        let mostIP = 0;
+        let fewestHits = null;
+
+        const toNum = (x) =>
+          x === null || x === undefined || x === "" ? 0 : parseFloat(x);
+
+        games.forEach((g) => {
+          const dec = (g.dec || "").toUpperCase().trim();
+          const so = toNum(g.so);
+          const ip = toNum(g.ip);
+          const er = toNum(g.er);
+          const h = toNum(g.h);
+
+          if (dec === "W") {
+            curWin += 1;
+            if (curWin > longestWinStreak) longestWinStreak = curWin;
+          } else {
+            curWin = 0;
+          }
+
+          if (er === 0 && ip > 0) {
+            curScoreless += 1;
+            if (curScoreless > longestScorelessStreak)
+              longestScorelessStreak = curScoreless;
+          } else {
+            curScoreless = 0;
+          }
+
+          if (so > mostKs) mostKs = so;
+          if (ip > mostIP) mostIP = ip;
+
+          if (ip > 0) {
+            if (fewestHits === null || h < fewestHits) {
+              fewestHits = h;
+            }
+          }
+        });
+
+        return [
+          { label: "Longest win streak (games)", value: longestWinStreak },
+          { label: "Longest scoreless outing streak (games)", value: longestScorelessStreak },
+          { label: "Most strikeouts in a game", value: mostKs },
+          { label: "Most innings pitched in a game", value: mostIP },
+          {
+            label: "Fewest hits allowed in a game (min 1 IP)",
+            value: fewestHits === null ? "-" : fewestHits,
+          },
+        ];
+      }
+
+      function renderSeasonSummaryTable(season, games, scope) {
+        summaryDiv.innerHTML = "";
+
+        const summary = seasonSummaries ? seasonSummaries[season] : null;
+        const scopeStats = summary
+          ? scope === "league"
+            ? summary.league_stats
+            : summary.team_stats
+          : null;
+
+        const metrics =
+          playerType === "pitcher"
+            ? computeSeasonMetricsPitcher(games)
+            : computeSeasonMetricsBatter(games);
+
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const tbody = document.createElement("tbody");
+
+        const headerRow = document.createElement("tr");
+        ["Metric", "Value", "Rank", "Players", "Percentile"].forEach((h) => {
+          const th = document.createElement("th");
+          th.textContent = h;
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+
+        if (scopeStats && statLabels) {
+          Object.entries(statLabels).forEach(([key, label]) => {
+            const info = scopeStats[key];
+            if (!info) return;
+            const pct = info.percentile;
+            const pctClass =
+              pct === null || pct === undefined
+                ? ""
+                : pct >= 75
+                ? "percentile-good"
+                : pct <= 25
+                ? "percentile-bad"
+                : "";
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${label} (season)</td>
+              <td>${info.value !== null && info.value !== undefined ? info.value : "-"}</td>
+              <td>${info.rank || "-"}</td>
+              <td>${info.count || "-"}</td>
+              <td class="${pctClass}">${info.percentile != null ? formatPercentile(info.percentile) : "-"}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        metrics.forEach((m) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${m.label}</td>
+            <td>${m.value}</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        summaryDiv.appendChild(table);
+      }
+
+      function renderSeason(season) {
+        currentSeason = season;
+        container.innerHTML = "";
+        totalsDiv.innerHTML = "";
+
+        const games = (logsBySeason[season] || []).slice();
+
+        games.sort((a, b) => {
+          const da = new Date(a.date);
+          const db = new Date(b.date);
+          if (isNaN(da) || isNaN(db)) return 0;
+          return da - db;
+        });
+
+        if (!games.length) {
+          container.textContent = "No games for this season.";
+          summaryDiv.innerHTML = "";
+          return;
+        }
+
+        if (playerType === "pitcher") {
+          let ip = 0, bf = 0, h = 0, r = 0, er = 0, bb = 0, so = 0, sv = 0;
+          games.forEach((g) => {
+            const toNum = (x) => (x === null || x === undefined || x === "" ? 0 : parseFloat(x));
+            ip += toNum(g.ip);
+            bf += toNum(g.bf);
+            h  += toNum(g.h);
+            r  += toNum(g.r);
+            er += toNum(g.er);
+            bb += toNum(g.bb);
+            so += toNum(g.so);
+            sv += toNum(g.sv);
+          });
+          totalsDiv.innerHTML = `
+            <span><strong>Season Totals:</strong></span>
+            <span>IP: ${ip.toFixed(1)}</span>
+            <span>BF: ${bf}</span>
+            <span>H: ${h}</span>
+            <span>R: ${r}</span>
+            <span>ER: ${er}</span>
+            <span>BB: ${bb}</span>
+            <span>SO: ${so}</span>
+            <span>SV: ${sv}</span>
+          `;
+        } else {
+          let ab = 0, h = 0, dbl = 0, tpl = 0, hr = 0, r = 0, rbi = 0, bb = 0, so = 0, sb = 0;
+          games.forEach((g) => {
+            const toNum = (x) => (x === null || x === undefined || x === "" ? 0 : parseFloat(x));
+            ab  += toNum(g.ab);
+            h   += toNum(g.h);
+            dbl += toNum(g["2b"]);
+            tpl += toNum(g["3b"]);
+            hr  += toNum(g.hr);
+            r   += toNum(g.r);
+            rbi += toNum(g.rbi);
+            bb  += toNum(g.bb);
+            so  += toNum(g.so);
+            sb  += toNum(g.sb);
+          });
+
+        }
+
+        renderSeasonSummaryTable(season, games, currentSeasonScope);
+
+        let headers, extract;
+        if (playerType === "pitcher") {
+          headers = [
+            "Date",
+            "Opponent",
+            "IP",
+            "BF",
+            "H",
+            "R",
+            "ER",
+            "BB",
+            "SO",
+            "SV",
+            "DEC",
+            "ERA",
+            "WHIP",
+          ];
+          extract = (g) => [
+            g.date || "",
+            g.opponent || "",
+            g.ip || "",
+            g.bf || "",
+            g.h || "",
+            g.r || "",
+            g.er || "",
+            g.bb || "",
+            g.so || "",
+            g.sv || "",
+            g.dec || "",
+            g.era || "",
+            g.whp || "",
+          ];
+        } else {
+          headers = [
+            "Date",
+            "Opponent",
+            "AB",
+            "H",
+            "2B",
+            "3B",
+            "HR",
+            "R",
+            "RBI",
+            "BB",
+            "SO",
+            "SB",
+            "AVG",
+            "OBP",
+            "OPS",
+            "SLG",
+          ];
+          extract = (g) => [
+            g.date || "",
+            g.opponent || "",
+            g.ab || "",
+            g.h || "",
+            g["2b"] || "",
+            g["3b"] || "",
+            g.hr || "",
+            g.r || "",
+            g.rbi || "",
+            g.bb || "",
+            g.so || "",
+            g.sb || "",
+            g.avg || "",
+            g.obp || "",
+            g.ops || "",
+            g.slg || "",
+          ];
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.style.overflowX = "auto";
+
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const tbody = document.createElement("tbody");
+
+        const headerRow = document.createElement("tr");
+        headers.forEach((h) => {
+          const th = document.createElement("th");
+          th.textContent = h;
+          headerRow.appendChild(th);
+        });
+        thead.appendChild(headerRow);
+
+        games.forEach((g) => {
+          const tr = document.createElement("tr");
+          const vals = extract(g);
+          vals.forEach((val) => {
+            const td = document.createElement("td");
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        wrapper.appendChild(table);
+        container.appendChild(wrapper);
+      }
+
+      renderSeason(currentSeason);
+
+      select.addEventListener("change", () => {
+        renderSeason(select.value);
+      });
+    }
+
+    function setupSearch() {
+      const input = document.getElementById("player-search");
+      const resultsBox = document.getElementById("search-results");
+      let searchTimeout = null;
+
+      function hideResults() {
+        resultsBox.style.display = "none";
+        resultsBox.innerHTML = "";
+      }
+
+      input.addEventListener("input", () => {
+        const q = input.value.trim();
+        clearTimeout(searchTimeout);
+
+        if (q.length < 2) {
+          hideResults();
+          return;
+        }
+
+        searchTimeout = setTimeout(async () => {
+          try {
+            const [playersResp, teamsResp] = await Promise.all([
+              fetch(`${API_BASE}/api/search_players?q=${encodeURIComponent(q)}`, {
+                headers: { "ngrok-skip-browser-warning": "1" },
+              }),
+              fetch(`${API_BASE}/api/search_teams?q=${encodeURIComponent(q)}`, {
+                headers: { "ngrok-skip-browser-warning": "1" },
+              }),
+            ]);
+            const players = playersResp.ok ? await playersResp.json() : [];
+            const teams = teamsResp.ok ? await teamsResp.json() : [];
+            resultsBox.innerHTML = "";
+
+            if (!players.length && !teams.length) {
+              resultsBox.innerHTML =
+                '<div class="search-no-results">No matches found.</div>';
+              resultsBox.style.display = "block";
+              return;
+            }
+
+            teams.forEach((teamName) => {
+              const div = document.createElement("div");
+              div.className = "search-result-item search-result-team";
+              div.innerHTML = `
+                <span class="search-player-name">${teamName}</span>
+                <span class="search-player-team">Team</span>
+              `;
+              div.addEventListener("click", () => {
+                window.location.href = `teams.html?team=${encodeURIComponent(teamName)}`;
+              });
+              resultsBox.appendChild(div);
+            });
+
+            players.forEach((p) => {
+              const div = document.createElement("div");
+              div.className = "search-result-item";
+              div.innerHTML = `
+                <span class="search-player-name">${p.player}</span>
+                <span class="search-player-team">${p.team || ""}</span>
+              `;
+              div.addEventListener("click", () => {
+                window.location.href = `player.html?player_id=${encodeURIComponent(
+                  p.player_id
+                )}`;
+              });
+              resultsBox.appendChild(div);
+            });
+
+            resultsBox.style.display = "block";
+          } catch (err) {
+            console.error(err);
+            hideResults();
+          }
+        }, 300);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!resultsBox.contains(e.target) && e.target !== input) {
+          hideResults();
+        }
+      });
+    }
+
+    var DONG_PARKS = {
+  "Meritus Park": {
+    leftFoul:346, leftCenter:(346+387)/2, center:400, rightCenter:(400+360)/2, rightFoul:325,
+    round:false,
+    wallHeightLeftFoul:8, wallHeightLeftCenter:22, wallHeightCenter:36, wallHeightRightCenter:26, wallHeightRightFoul:16
+  },
+
+  "Wellspan Park": {
+    leftFoul:300, leftCenter:(300+405)/2, center:405, rightCenter:(405+326)/2, rightFoul:326,
+    round:false,
+    wallHeightLeftFoul:38, wallHeightLeftCenter:38, wallHeightCenter:20, wallHeightRightCenter:10, wallHeightRightFoul:10
+  },
+
+  "CaroMont Health Park": {
+    leftFoul:315, leftCenter:361, center:400, rightCenter:367, rightFoul:325,
+    round:false,
+    wallHeightLeftFoul:24, wallHeightLeftCenter:24, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  },
+
+  "Penn Medicine Park": {
+    leftFoul:320, leftCenter:409, center:400, rightCenter:363, rightFoul:300,
+    round:false,
+    wallHeightLeftFoul:17, wallHeightLeftCenter:17, wallHeightCenter:17, wallHeightRightCenter:17, wallHeightRightFoul:17
+  },
+
+  "Fairfield Properties BallPark": {
+    leftFoul:325, leftCenter:(325+400)/2, center:400, rightCenter:(400+325)/2, rightFoul:325,
+    round:false,
+    wallHeightLeftFoul:12, wallHeightLeftCenter:12, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  },
+
+  "SIUH Community Park": {
+    leftFoul:320, leftCenter:(320+390)/2, center:390, rightCenter:(390+318)/2, rightFoul:318,
+    round:false,
+    wallHeightLeftFoul:12, wallHeightLeftCenter:12, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  },
+
+  "GoMart BallPark": {
+    leftFoul:330, leftCenter:(330+400)/2, center:400, rightCenter:(400+320)/2, rightFoul:320,
+    round:false,
+    wallHeightLeftFoul:12, wallHeightLeftCenter:12, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  },
+
+  "Truist Point": {
+    leftFoul:336, leftCenter:363, center:400, rightCenter:366, rightFoul:339,
+    round:false,
+    wallHeightLeftFoul:12, wallHeightLeftCenter:12, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  },
+
+  "Legends Field": {
+    leftFoul:320, leftCenter:(320+401)/2, center:401, rightCenter:(401+318)/2, rightFoul:318,
+    round:false,
+    wallHeightLeftFoul:12, wallHeightLeftCenter:12, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  },
+
+  "Regency Furniture Stadium": {
+    leftFoul:310, leftCenter:(310+400)/2, center:400, rightCenter:(400+325)/2, rightFoul:325,
+    round:false,
+    wallHeightLeftFoul:12, wallHeightLeftCenter:12, wallHeightCenter:12, wallHeightRightCenter:12, wallHeightRightFoul:12
+  }
+};
+    var DONG_FENCE_KEYS = ["leftFoul","leftCenter","center","rightCenter","rightFoul"];
+    var DONG_WALL_ANGLES = [-90,-45,0,45,90];
+    var G_DONG = 32.174;
+
+    function dongBuildWallVertices(park) {
+      return DONG_WALL_ANGLES.map(function(deg,i){
+        var r = park[DONG_FENCE_KEYS[i]];
+        return { x: Math.sin(deg*Math.PI/180)*r, y: -Math.cos(deg*Math.PI/180)*r };
+      });
+    }
+    function dongFenceDist(park, dirDeg) {
+      if (park.round) return park.center;
+      var rad = dirDeg*Math.PI/180, dx = Math.sin(rad), dy = -Math.cos(rad), wall = dongBuildWallVertices(park);
+      var minT = Infinity;
+      for (var i = 0; i < wall.length-1; i++) {
+        var P1 = wall[i], P2 = wall[i+1], sx = P2.x-P1.x, sy = P2.y-P1.y, det = dx*(-sy)-dy*(-sx);
+        if (Math.abs(det) < 1e-6) continue;
+        var inv = 1/det, t = (P1.x*(-sy)-P1.y*(-sx))*inv, u = (dx*P1.y-dy*P1.x)*inv;
+        if (t > 0 && u >= 0 && u <= 1) minT = Math.min(minT, t);
+      }
+      return isFinite(minT) ? minT : park.center;
+    }
+    function dongWallHeightAt(park, dirDeg) {
+      var h = function(k){ return park["wallHeight"+k.charAt(0).toUpperCase()+k.slice(1)]; };
+      var heights = DONG_FENCE_KEYS.map(function(k){ return (h(k) != null ? h(k) : 8); });
+      if (dirDeg <= DONG_WALL_ANGLES[0]) return heights[0];
+      if (dirDeg >= DONG_WALL_ANGLES[4]) return heights[4];
+      for (var i = 0; i < DONG_WALL_ANGLES.length-1; i++) {
+        if (dirDeg >= DONG_WALL_ANGLES[i] && dirDeg <= DONG_WALL_ANGLES[i+1]) {
+          var t = (dirDeg - DONG_WALL_ANGLES[i]) / (DONG_WALL_ANGLES[i+1]-DONG_WALL_ANGLES[i]);
+          return heights[i]*(1-t) + heights[i+1]*t;
+        }
+      }
+      return heights[2];
+    }
+
+    function isTrackedBattedBall(r) {
+  var dist = +(r.Distance || 0);
+  var dir = +(r.Direction || 0);
+  return dist > 0 && !isNaN(dir);
+}
+
+function dongWallHeightDistancePenalty(heightFt) {
+  if (!(heightFt > 0)) return 0;
+  return Math.max(0, (heightFt - 8) * 1.5);
+}
+
+function dongWouldDongAt(park, r) {
+  var dist = +(r.Distance || 0);
+  var dir = +(r.Direction || 0);
+  var ang = +(r.Angle || 0);
+
+  if (!isTrackedBattedBall(r)) return false;
+
+  if (!isNaN(ang) && ang < 15) return false;
+
+  var fenceDist = dongFenceDist(park, dir);
+  var wallHeight = dongWallHeightAt(park, dir);
+  var penalty = dongWallHeightDistancePenalty(wallHeight);
+
+  var requiredDist = fenceDist + penalty + 2;
+
+  return dist >= requiredDist;
+}
+
+
+
+function dongEstimatedCarry(exitMPH, launchDeg) {
+  if (!(exitMPH > 0)) return 0;
+
+
+  var carry = (exitMPH * 1.9) + (launchDeg * 4.0) - 60;
+
+  return Math.max(0, carry);
+}
+
+function isTrackedBattedBall(r) {
+  var exit = +(r.ExitSpeed || 0);
+  var ang = +(r.Angle || 0);
+  var dir = +(r.Direction || 0);
+
+  return exit > 0 && !isNaN(ang) && !isNaN(dir);
+}
+
+
+    function isHomerunResult(playResult) {
+      if (playResult == null || playResult === "") return false;
+      var t = (playResult + "").toLowerCase();
+      return t.indexOf("home run") >= 0 || t.indexOf("homerun") >= 0 || t.indexOf("hr") === 0 || /\bhr\b/.test(t);
+    }
+
+    function buildWarfFielding(warfBySeason, fieldingBySeason) {
+      var card = document.getElementById("warf-fielding-card");
+      var container = document.getElementById("warf-fielding-container");
+      if (!card || !container) return;
+      var hasWarf = Object.keys(warfBySeason).length > 0;
+      var hasFielding = Object.keys(fieldingBySeason).length > 0;
+      if (!hasWarf && !hasFielding) return;
+      card.style.display = "block";
+      var html = "";
+      if (hasWarf) {
+        html += "<table style=\"width:100%; border-collapse:collapse; font-size:0.9rem; margin-bottom:16px;\"><thead><tr><th style=\"text-align:left; padding:6px;\">Season</th><th style=\"padding:6px;\">WAR</th><th style=\"padding:6px;\">League Rank</th><th style=\"padding:6px;\">Team Rank</th></tr></thead><tbody>";
+        Object.keys(warfBySeason).sort().forEach(function(season) {
+          var w = warfBySeason[season];
+          html += "<tr><td style=\"padding:6px;\">" + season + "</td><td style=\"padding:6px;\">" + (w.value != null ? w.value : "-") + "</td><td style=\"padding:6px;\">" + (w.league_rank != null ? "#" + w.league_rank : "-") + "</td><td style=\"padding:6px;\">" + (w.team_rank != null ? "#" + w.team_rank : "-") + "</td></tr>";
+        });
+        html += "</tbody></table>";
+      }
+      if (hasFielding) {
+        html += "<table style=\"width:100%; border-collapse:collapse; font-size:0.9rem;\"><thead><tr><th style=\"text-align:left; padding:6px;\">Season</th><th style=\"padding:6px;\">PO</th><th style=\"padding:6px;\">A</th><th style=\"padding:6px;\">PO Rank (Lg/Tm)</th><th style=\"padding:6px;\">A Rank (Lg/Tm)</th></tr></thead><tbody>";
+        Object.keys(fieldingBySeason).sort().forEach(function(sid) {
+          var f = fieldingBySeason[sid];
+          var seasonLabel = (f && f.season_label) ? f.season_label : ("Season " + sid);
+          var poR = (f.league_rank_po != null ? "#" + f.league_rank_po : "-") + " / " + (f.team_rank_po != null ? "#" + f.team_rank_po : "-");
+          var aR = (f.league_rank_a != null ? "#" + f.league_rank_a : "-") + " / " + (f.team_rank_a != null ? "#" + f.team_rank_a : "-");
+          html += "<tr><td style=\"padding:6px;\">" + seasonLabel + "</td><td style=\"padding:6px;\">" + (f.po != null ? f.po : "-") + "</td><td style=\"padding:6px;\">" + (f.a != null ? f.a : "-") + "</td><td style=\"padding:6px;\">" + poR + "</td><td style=\"padding:6px;\">" + aR + "</td></tr>";
+        });
+        html += "</tbody></table>";
+      }
+      container.innerHTML = html;
+    }
+
+    function norm(r) {
+      if (!r) return r;
+      return {
+        Date: r.Date != null ? r.Date : r.date,
+        Distance: r.Distance != null ? r.Distance : r.distance,
+        Direction: r.Direction != null ? r.Direction : r.direction,
+        ExitSpeed: r.ExitSpeed != null ? r.ExitSpeed : r.exitSpeed,
+        Angle: r.Angle != null ? r.Angle : r.angle,
+        PlayResult: r.PlayResult != null ? r.PlayResult : r.playResult,
+      };
+    }
+    function getYearFromDate(d) {
+      if (d == null || d === "") return NaN;
+      var s = String(d);
+      if (s.length >= 4 && /^\d{4}/.test(s)) return parseInt(s.substring(0, 4), 10);
+      var match = s.match(/\d{4}/);
+      if (match) return parseInt(match[0], 10);
+      var y = new Date(d).getFullYear();
+      return isNaN(y) ? NaN : y;
+    }
+
+    async function loadDongTable(playerName, playerId) {
+  var card = document.getElementById("dong-card");
+  var container = document.getElementById("dong-table-container");
+  if (!card || !container) return;
+
+  card.style.display = "block";
+  container.textContent = "Loading…";
+
+  try {
+    var url = API_BASE + "/api/dong/hits?";
+    if (playerId) {
+      url += "player_id=" + encodeURIComponent(playerId);
+      if (playerName) url += "&player=" + encodeURIComponent(playerName);
+    } else {
+      url += "player=" + encodeURIComponent(playerName || "");
+    }
+
+    var resp = await fetch(url, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+
+    var data = (resp.ok ? await resp.json() : { rows: [] });
+    var rawRows = data.rows || [];
+
+    var allRows = rawRows.map(norm).filter(function(r) {
+      var y = getYearFromDate(r.Date);
+      return !isNaN(y) && y >= 2024 && y <= 2026;
+    });
+
+    var actual = allRows.filter(function(r) {
+      return isHomerunResult(r.PlayResult);
+    }).length;
+
+    // This should ideally be ALL tracked batted balls from backend.
+    // If your endpoint only returns hits, the table will still be limited.
+    var battedBallRows = allRows.filter(isTrackedBattedBall);
+
+    var byPark = {};
+    Object.keys(DONG_PARKS).forEach(function(parkName) {
+      byPark[parkName] = 0;
+    });
+
+    battedBallRows.forEach(function(r) {
+      Object.keys(DONG_PARKS).forEach(function(parkName) {
+        if (dongWouldDongAt(DONG_PARKS[parkName], r)) {
+          byPark[parkName]++;
+        }
+      });
+    });
+
+    var parkNames = Object.keys(DONG_PARKS);
+
+    var html = "<table class=\"dong-summary-table\">";
+    html += "<thead><tr>";
+    html += "<th style=\"text-align:left; padding:4px 6px;\">Actual</th>";
+    parkNames.forEach(function(p) {
+      html += "<th style=\"text-align:center; padding:4px 6px;\">" + p + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+
+    html += "<tr>";
+    html += "<td style=\"padding:4px 6px;\">" + actual + "</td>";
+    parkNames.forEach(function(p) {
+      html += "<td style=\"text-align:center; padding:4px 6px;\">" + (byPark[p] || 0) + "</td>";
+    });
+    html += "</tr>";
+
+    html += "</tbody></table>";
+
+    container.innerHTML = html;
+  } catch (e) {
+    console.error(e);
+    container.textContent = "Could not load Would It Dong data.";
+  }
+}
+
+    async function loadPlayer() {
+      const statusEl = document.getElementById("status");
+      const playerId = getQueryParam("player_id");
+
+
+      if (!playerId) {
+        statusEl.textContent = "Missing player_id in URL (?player_id=...).";
+        statusEl.className = "error";
+        return;
+      }
+
+      try {
+      
+
+        const resp = await fetch(          `${API_BASE}/api/player?player_id=${encodeURIComponent(playerId)}`
+, {
+    headers: {
+      "ngrok-skip-browser-warning": "1",
+    },
+  });
+        
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const data = await resp.json();
+
+        statusEl.textContent = "";
+        statusEl.className = "";
+
+        const {
+          player_type,
+          identity,
+          profile,
+          stat_labels,
+          league_stats,
+          team_stats,
+          game_logs_by_season,
+          season_summaries,
+        } = data;
+
+        const normalizedLogsBySeason = normalizeLogsBySeason(game_logs_by_season);
+        console.log("Seasons from backend:", Object.keys(game_logs_by_season || {}));
+        console.log("Seasons after frontend normalization:", Object.keys(normalizedLogsBySeason || {}));
+        console.log("Season summaries keys:", Object.keys(season_summaries || {}));
+
+        const name =
+          profile.profile_name || identity.player || "Unknown Player";
+        document.getElementById("player-name").textContent = name;
+
+        const subtitleParts = [];
+        if (profile.profile_team || identity.team) {
+          subtitleParts.push(profile.profile_team || identity.team);
+        }
+        if (profile.profile_league) {
+          subtitleParts.push(profile.profile_league);
+        }
+        document.getElementById("player-subtitle").textContent =
+          subtitleParts.join(" · ");
+
+        const tagsDiv = document.getElementById("player-tags");
+        tagsDiv.innerHTML = "";
+        const position =
+          profile.profile_position || identity.position || profile.roster_position || "";
+        if (position) {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = position;
+          tagsDiv.appendChild(span);
+        }
+        const bt =
+          profile.profile_bats_throws || profile.roster_bats_throws;
+        if (bt) {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = bt;
+          tagsDiv.appendChild(span);
+        }
+        if (player_type) {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = player_type === "pitcher" ? "Pitcher" : "Batter";
+          tagsDiv.appendChild(span);
+        }
+
+        createPhoto(profile.profile_photo_path, profile.profile_photo_url);
+        buildSummary(identity, profile, player_type);
+        buildRankings(stat_labels, league_stats, team_stats, "league");
+        buildGameLogs(player_type, normalizedLogsBySeason, season_summaries, stat_labels);
+        if (player_type === "batter") {
+          loadDongTable(name, playerId);
+        }
+        buildWarfFielding(data.warf_by_season || {}, data.fielding_by_season || {});
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent =
+          "Error loading player data. Is the backend running on " +
+          API_BASE +
+          "?";
+        statusEl.className = "error";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupSearch();
+      loadPlayer();
+    });
+  </script>
+</body>
+</html>

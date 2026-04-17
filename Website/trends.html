@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ALPB – Team Trends</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: #0b1020;
+      --panel-alt: #12172a;
+      --accent: #ffb32c;
+      --accent-soft: rgba(255, 179, 44, 0.14);
+      --text: #f5f5f5;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --danger: #f97373;
+      --success: #4ade80;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #000 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    header .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--panel) 0, #050816 100%);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .pill label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    select {
+      background: #020617;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%, #000 100%);
+      padding: 14px 16px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      cursor: pointer;
+      background: #020617;
+    }
+
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    th, td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 500;
+      color: #9ca3af;
+      font-size: 0.75rem;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    tbody tr:hover {
+      background: rgba(30, 64, 175, 0.4);
+    }
+
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .badge.win {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+    }
+
+    .badge.loss {
+      border-color: rgba(239, 68, 68, 0.7);
+      color: #fecaca;
+    }
+
+    .streak-active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .stat-pill {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-pill span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .loading {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>
+        <span class="dot"></span>
+        Team Trends
+      </h1>
+      <div class="subtitle">
+        League-wide team streaks and stat leaders across seasons.
+      </div>
+    </div>
+    <div class="pill">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <label for="seasonSelect">Season Scope</label>
+        <select id="seasonSelect">
+          <option value="all">All Seasons</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left: streaks & high-level -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Win / Loss Streaks</div>
+          <div class="card-subtitle">
+            Best streaks per team. * indicates an active streak.
+          </div>
+        </div>
+      </div>
+      <table id="streaksTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th>Best Win Streak</th>
+            <th>Win Window</th>
+            <th>Worst Losing Streak</th>
+            <th>Loss Window</th>
+          </tr>
+        </thead>
+        <tbody>
+        <!-- Filled by JS -->
+        </tbody>
+      </table>
+      <div id="streaksLoading" class="loading">Loading streaks…</div>
+      <div id="streaksError" class="error" style="display:none;"></div>
+    </section>
+
+    <!-- Right: stat totals (offense / pitching) -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Team Stat Leaders</div>
+          <div class="card-subtitle">
+            Aggregated totals from batters and pitchers tables.
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Offensive stats -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="stat-pill">
+              Offense: <span id="offenseStatLabel">Hits</span>
+            </span>
+            <div class="chip-row" id="offenseChips">
+              <!-- chips created by JS -->
+            </div>
+          </div>
+          <table id="offenseTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div id="offenseLoading" class="loading">Loading offensive totals…</div>
+          <div id="offenseError" class="error" style="display:none;"></div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid rgba(31,41,55,0.8); margin:4px 0 0;">
+
+        <!-- Pitching stats -->
+        <div style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="stat-pill">
+              Pitching: <span id="pitchingStatLabel">Strikeouts</span>
+            </span>
+            <div class="chip-row" id="pitchingChips">
+              <!-- chips created by JS -->
+            </div>
+          </div>
+          <table id="pitchingTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div id="pitchingLoading" class="loading">Loading pitching totals…</div>
+          <div id="pitchingError" class="error" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  var API_BASE = "https://alpb.turinglytics.com";
+
+  const OFFENSE_STATS = [
+    { key: "h", label: "Hits" },
+    { key: "hr", label: "Home Runs" },
+    { key: "r", label: "Runs" },
+    { key: "rbi", label: "RBI" },
+    { key: "bb", label: "Walks" },
+    { key: "so", label: "Strikeouts (Batting)" },
+    { key: "col_2b", label: "Doubles" },
+    { key: "col_3b", label: "Triples" },
+    { key: "ab", label: "At Bats" }
+  ];
+
+  const PITCHING_STATS = [
+    { key: "so", label: "Strikeouts" },
+    { key: "h", label: "Hits Allowed" },
+    { key: "r", label: "Runs Allowed" },
+    { key: "er", label: "Earned Runs" },
+    { key: "bb", label: "Walks Allowed" },
+    { key: "bf", label: "Batters Faced" },
+    { key: "ip", label: "Innings Pitched" }
+  ];
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initSeasonSelector();
+    initStatChips();
+  });
+
+  async function initSeasonSelector() {
+    const select = document.getElementById("seasonSelect");
+    try {
+      const res = await fetch(`${API_BASE}/api/seasons`);
+      const data = await res.json();
+      data.forEach(season => {
+        const opt = document.createElement("option");
+        opt.value = season;
+        opt.textContent = season;
+        select.appendChild(opt);
+      });
+    } catch (err) {
+      console.error("Error loading seasons", err);
+    }
+
+    select.addEventListener("change", refreshAll);
+    refreshAll();
+  }
+
+  function initStatChips() {
+    const offenseContainer = document.getElementById("offenseChips");
+    const pitchingContainer = document.getElementById("pitchingChips");
+
+    OFFENSE_STATS.forEach((stat, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip" + (idx === 0 ? " active" : "");
+      chip.textContent = stat.label;
+      chip.dataset.statKey = stat.key;
+      chip.addEventListener("click", () => {
+        document
+          .querySelectorAll("#offenseChips .chip")
+          .forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        document.getElementById("offenseStatLabel").textContent = stat.label;
+        refreshOffense();
+      });
+      offenseContainer.appendChild(chip);
+    });
+
+    PITCHING_STATS.forEach((stat, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip" + (idx === 0 ? " active" : "");
+      chip.textContent = stat.label;
+      chip.dataset.statKey = stat.key;
+      chip.addEventListener("click", () => {
+        document
+          .querySelectorAll("#pitchingChips .chip")
+          .forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        document.getElementById("pitchingStatLabel").textContent = stat.label;
+        refreshPitching();
+      });
+      pitchingContainer.appendChild(chip);
+    });
+  }
+
+  function getSelectedSeason() {
+    const select = document.getElementById("seasonSelect");
+    const val = select.value;
+    if (!val || val === "all") return null;
+    return val;
+  }
+
+  function refreshAll() {
+    refreshStreaks();
+    refreshOffense();
+    refreshPitching();
+  }
+
+  async function refreshStreaks() {
+    const tbody = document.querySelector("#streaksTable tbody");
+    const loading = document.getElementById("streaksLoading");
+    const errEl = document.getElementById("streaksError");
+    tbody.innerHTML = "";
+    loading.style.display = "block";
+    errEl.style.display = "none";
+    errEl.textContent = "";
+
+    const season = getSelectedSeason();
+    const params = new URLSearchParams();
+    if (season) params.set("season", season);
+
+    try {
+      const res = await fetch(`${API_BASE}/api/teams/streaks?` + params.toString());
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rows = data.rows || [];
+
+      rows.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+
+        const winStreakText = row.best_win_streak
+          ? row.best_win_streak + (row.best_win_active ? "*" : "")
+          : "";
+        const lossStreakText = row.best_loss_streak
+          ? row.best_loss_streak + (row.best_loss_active ? "*" : "")
+          : "";
+
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${row.team || ""}</td>
+          <td class="${row.best_win_active ? "streak-active" : ""}">
+            ${winStreakText || "-"}
+          </td>
+          <td class="muted">
+            ${
+              row.best_win_start && row.best_win_end
+                ? `${row.best_win_start} – ${row.best_win_end}`
+                : ""
+            }
+          </td>
+          <td class="${row.best_loss_active ? "streak-active" : ""}">
+            ${lossStreakText || "-"}
+          </td>
+          <td class="muted">
+            ${
+              row.best_loss_start && row.best_loss_end
+                ? `${row.best_loss_start} – ${row.best_loss_end}`
+                : ""
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="6" class="muted">No streak data for this scope.</td>`;
+        tbody.appendChild(tr);
+      }
+    } catch (err) {
+      console.error("Error loading streaks", err);
+      errEl.textContent = "Failed to load streaks.";
+      errEl.style.display = "block";
+    } finally {
+      loading.style.display = "none";
+    }
+  }
+
+  async function refreshOffense() {
+    const tbody = document.querySelector("#offenseTable tbody");
+    const loading = document.getElementById("offenseLoading");
+    const errEl = document.getElementById("offenseError");
+    tbody.innerHTML = "";
+    loading.style.display = "block";
+    errEl.style.display = "none";
+    errEl.textContent = "";
+
+    const activeChip = document.querySelector("#offenseChips .chip.active");
+    const statKey = activeChip ? activeChip.dataset.statKey : "h";
+
+    const season = getSelectedSeason();
+    const params = new URLSearchParams();
+    params.set("source", "batting");
+    params.set("stat", statKey);
+    if (season) params.set("season", season);
+    params.set("limit", "30");
+
+    try {
+      const res = await fetch(`${API_BASE}/api/teams/stat_totals?` + params.toString());
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rows = data.rows || [];
+
+      rows.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${row.team || ""}</td>
+          <td>${formatNumber(row.value)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="3" class="muted">No offensive totals for this scope.</td>`;
+        tbody.appendChild(tr);
+      }
+    } catch (err) {
+      console.error("Error loading offense totals", err);
+      errEl.textContent = "Failed to load offensive totals.";
+      errEl.style.display = "block";
+    } finally {
+      loading.style.display = "none";
+    }
+  }
+
+  async function refreshPitching() {
+    const tbody = document.querySelector("#pitchingTable tbody");
+    const loading = document.getElementById("pitchingLoading");
+    const errEl = document.getElementById("pitchingError");
+    tbody.innerHTML = "";
+    loading.style.display = "block";
+    errEl.style.display = "none";
+    errEl.textContent = "";
+
+    const activeChip = document.querySelector("#pitchingChips .chip.active");
+    const statKey = activeChip ? activeChip.dataset.statKey : "so";
+
+    const season = getSelectedSeason();
+    const params = new URLSearchParams();
+    params.set("source", "pitching");
+    params.set("stat", statKey);
+    if (season) params.set("season", season);
+    params.set("limit", "30");
+
+    try {
+      const res = await fetch(`${API_BASE}/api/teams/stat_totals?` + params.toString());
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rows = data.rows || [];
+
+      rows.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${row.team || ""}</td>
+          <td>${formatNumber(row.value)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="3" class="muted">No pitching totals for this scope.</td>`;
+        tbody.appendChild(tr);
+      }
+    } catch (err) {
+      console.error("Error loading pitching totals", err);
+      errEl.textContent = "Failed to load pitching totals.";
+      errEl.style.display = "block";
+    } finally {
+      loading.style.display = "none";
+    }
+  }
+
+  function formatNumber(val) {
+    if (val === null || val === undefined) return "-";
+    if (typeof val === "string") {
+      const num = Number(val);
+      if (!Number.isFinite(num)) return val;
+      val = num;
+    }
+    if (val >= 1000) {
+      return val.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+    return val.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  }
+</script>
+</body>
+</html>

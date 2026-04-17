@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prospect League Team Leaderboards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .season-select,
+    .focus-team-select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #252a40;
+      background: #151a2f;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+      min-width: 160px;
+    }
+
+    .season-select:focus,
+    .focus-team-select:focus {
+      outline: none;
+      border-color: #4fd1c5;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #151a2f;
+      border: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #9da3c6;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: #4fd1c5;
+      border-color: #4fd1c5;
+      color: #050814;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+    }
+
+    .control-group label {
+      color: #9da3c6;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #252a40;
+      background: #151a2f;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+      min-width: 140px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #4fd1c5;
+    }
+
+    .card {
+      background: #151a2f;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid #252a40;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: #a0a4b8;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid #252a40;
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9da3c6;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #14182a;
+    }
+
+    tbody tr:hover {
+      background: #1f243b;
+    }
+
+    .badge-team {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #222742;
+      color: #d0d4f5;
+    }
+
+    .loading {
+      margin-top: 10px;
+      color: #9da3c6;
+      font-size: 0.9rem;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #f56565;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.6fr 1.4fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #9da3c6;
+      text-align: center;
+    }
+
+    .legend {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #9da3c6;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header-row">
+      <a href="index.html"><h1>Prospect League</h1></a>
+      <div class="nav-right">
+        <select id="season-select" class="season-select">
+          <option value="">All seasons</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="team-stats">Team Stats</button>
+      <button class="tab" data-tab="team-profile">Team Profile</button>
+      <button class="tab" data-tab="streaks">Streaks</button>
+      <button class="tab" data-tab="head-to-head">Head-to-Head</button>
+    </div>
+
+    <!-- Team Stats tab -->
+    <div id="tab-team-stats" class="">
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="team-source-select">Category</label>
+          <select id="team-source-select">
+            <option value="batting">Batting</option>
+            <option value="pitching">Pitching</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="team-stat-select">Stat</label>
+          <select id="team-stat-select">
+            <!-- Filled by JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" id="team-stats-title">Team Stat Leaders</div>
+        <div class="section-subtitle" id="team-stats-subtitle">
+          Aggregated team totals across all seasons.
+        </div>
+
+        <div style="max-height: 480px; overflow: auto; margin-top: 8px;">
+          <table>
+            <thead id="team-stats-thead"></thead>
+            <tbody id="team-stats-tbody"></tbody>
+          </table>
+        </div>
+        <div id="team-stats-status" class="loading">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Team Profile tab: best players, rankings, game logs, single-game records -->
+    <div id="tab-team-profile" class="hidden">
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="profile-team-select">Team</label>
+          <select id="profile-team-select">
+            <option value="">Select a team</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="profile-season-select">Season</label>
+          <select id="profile-season-select">
+            <option value="">Select season</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="team-profile-content" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">Best Player per Stat</div>
+            <div class="section-subtitle">Team leader in each batting stat for the selected season.</div>
+            <div style="max-height: 400px; overflow: auto;">
+              <table>
+                <thead><tr><th>Stat</th><th>Player</th><th>Total</th></tr></thead>
+                <tbody id="best-players-tbody"></tbody>
+              </table>
+            </div>
+            <div id="best-players-status" class="loading"></div>
+          </div>
+          <div class="card">
+            <div class="section-title">Team Rankings</div>
+            <div class="section-subtitle">Where this team ranks in each stat (1st, 2nd, …).</div>
+            <div style="max-height: 400px; overflow: auto;">
+              <table>
+                <thead><tr><th>Stat</th><th>Rank</th><th>Value</th></tr></thead>
+                <tbody id="team-rankings-tbody"></tbody>
+              </table>
+            </div>
+            <div id="team-rankings-status" class="loading"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">Single-Game Records</div>
+          <div class="section-subtitle">Most hits, RBI, runs, HR in a single game (team totals).</div>
+          <div style="max-height: 280px; overflow: auto;">
+            <table>
+              <thead><tr><th>Stat</th><th>Team</th><th>Date</th><th>Opponent</th><th>Value</th></tr></thead>
+              <tbody id="single-game-records-tbody"></tbody>
+            </table>
+          </div>
+          <div id="single-game-records-status" class="loading"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Game Logs (Team Totals)</div>
+          <div class="section-subtitle">Batting totals per game for the selected team and season.</div>
+          <div style="max-height: 400px; overflow: auto;">
+            <table>
+              <thead id="game-logs-thead"></thead>
+              <tbody id="game-logs-tbody"></tbody>
+            </table>
+          </div>
+          <div id="game-logs-status" class="loading"></div>
+        </div>
+      </div>
+      <div id="team-profile-placeholder" class="section-subtitle">
+        Select a team and season to view team profile.
+      </div>
+    </div>
+
+    <!-- Streaks tab -->
+    <div id="tab-streaks" class="hidden">
+      <div class="grid-2">
+        <!-- Team win/loss streaks -->
+        <div class="card">
+          <div class="section-title">Team Win / Loss Streaks</div>
+          <div class="section-subtitle">
+            Longest winning and worst losing streaks per team. * indicates an active streak.
+          </div>
+          <div style="max-height: 320px; overflow: auto; margin-top: 8px;">
+            <table>
+              <thead id="streaks-thead"></thead>
+              <tbody id="streaks-tbody"></tbody>
+            </table>
+          </div>
+          <div id="streaks-status" class="loading">Loading…</div>
+          <div class="legend">* = Active streak</div>
+        </div>
+
+        <!-- Most consecutive wins vs same opponent -->
+        <div class="card">
+          <div class="section-title">Most Consecutive Wins vs Same Opponent</div>
+          <div class="section-subtitle">
+            Directional streaks: Team A’s longest win streak vs Team B. * indicates an active streak.
+          </div>
+          <div style="max-height: 320px; overflow: auto; margin-top: 8px;">
+            <table>
+              <thead id="vs-same-thead"></thead>
+              <tbody id="vs-same-tbody"></tbody>
+            </table>
+          </div>
+          <div id="vs-same-status" class="loading">Loading…</div>
+          <div class="legend">* = Active streak</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Head-to-head tab -->
+    <div id="tab-head-to-head" class="hidden">
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="focus-team-select">Focus Team (optional)</label>
+          <select id="focus-team-select" class="focus-team-select">
+            <option value="">All teams</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Matrix first -->
+      <div class="card">
+        <div class="section-title">Head-to-Head Matrix</div>
+        <div class="section-subtitle">
+          Each cell shows Team (row) record vs Opponent (column).
+        </div>
+        <div style="max-height: 320px; overflow: auto; margin-top: 8px;">
+          <table>
+            <thead id="matrix-thead"></thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+        <div id="matrix-status" class="loading">Loading…</div>
+      </div>
+
+      <!-- Team vs opponents below -->
+      <div class="card">
+        <div class="section-title">Team vs Opponents</div>
+        <div class="section-subtitle" id="focus-team-subtitle">
+          Select a focus team to see wins, losses, runs, and full stat breakdown vs every opponent.
+        </div>
+        <div style="max-height: 320px; overflow: auto; margin-top: 8px;">
+          <table>
+            <thead id="focus-h2h-thead"></thead>
+            <tbody id="focus-h2h-tbody"></tbody>
+          </table>
+        </div>
+        <div id="focus-h2h-status" class="loading">Loading…</div>
+      </div>
+    </div>
+
+    <footer>
+    </footer>
+  </div>
+
+  <script>
+var API_BASE = "https://prospect.turinglytics.com";
+let currentSeason = "regular_only";
+let currentTeamTab = "team-stats";
+let currentTeamSource = "batting";
+let currentTeamStat = "h";
+
+const TEAM_STAT_OPTIONS = {
+  batting: [
+    { value: "h", label: "Hits" },
+    { value: "hr", label: "Home Runs" },
+    { value: "col_2b", label: "Doubles" },
+    { value: "col_3b", label: "Triples" },
+    { value: "r", label: "Runs" },
+    { value: "rbi", label: "RBI" },
+    { value: "bb", label: "Walks" },
+    { value: "sb", label: "Stolen Bases" },
+    { value: "so", label: "Strikeouts (Batting)" }
+  ],
+  pitching: [
+    { value: "so", label: "Strikeouts (Pitching)" },
+    { value: "ip", label: "Innings Pitched" },
+    { value: "h", label: "Hits Allowed" },
+    { value: "r", label: "Runs Allowed" },
+    { value: "er", label: "Earned Runs" },
+    { value: "bb", label: "Walks" }
+  ]
+};
+
+function setupSeasonSelect() {
+  const select = document.getElementById("season-select");
+  console.log("[SEASON] Initializing season select");
+  fetch(`${API_BASE}/api/seasons`, {
+    headers: { "ngrok-skip-browser-warning": "1" }
+  })
+    .then((resp) => {
+      console.log("[SEASON] /api/seasons status:", resp.status);
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    })
+    .then((seasons) => {
+      console.log("[SEASON] Seasons response:", seasons);
+      select.innerHTML = "";
+
+      const optAll = document.createElement("option");
+      optAll.value = "";
+      optAll.textContent = "All seasons";
+      select.appendChild(optAll);
+
+      const optReg = document.createElement("option");
+      optReg.value = "regular_only";
+      optReg.textContent = "All Regular Seasons (no postseason)";
+      select.appendChild(optReg);
+
+       seasons.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        select.appendChild(opt);
+      });
+
+      select.value = currentSeason;
+    })
+    .catch((err) => {
+      console.error("[SEASON] Failed to load seasons", err);
+    });
+
+  select.addEventListener("change", () => {
+    currentSeason = select.value || "";
+    console.log("[SEASON] Changed to:", currentSeason);
+    reloadCurrentTab();
+  });
+}
+
+
+function setupTabs() {
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => {
+      currentTeamTab = t.dataset.tab;
+      console.log("[TABS] Switched to tab:", currentTeamTab);
+      tabs.forEach((x) => x.classList.toggle("active", x === t));
+
+      document
+        .querySelectorAll('[id^="tab-"]')
+        .forEach((section) => section.classList.add("hidden"));
+      document
+        .getElementById(`tab-${currentTeamTab}`)
+        .classList.remove("hidden");
+
+      reloadCurrentTab();
+    });
+  });
+}
+
+function setupTeamStatControls() {
+  const sourceSelect = document.getElementById("team-source-select");
+  const statSelect = document.getElementById("team-stat-select");
+
+  function populateStatOptions() {
+    const opts = TEAM_STAT_OPTIONS[currentTeamSource] || [];
+    console.log("[TEAM STATS] Populating stat options for source:", currentTeamSource, opts);
+    statSelect.innerHTML = "";
+    opts.forEach((opt) => {
+      const o = document.createElement("option");
+      o.value = opt.value;
+      o.textContent = opt.label;
+      statSelect.appendChild(o);
+    });
+    if (opts.length) currentTeamStat = opts[0].value;
+  }
+
+  populateStatOptions();
+
+  sourceSelect.addEventListener("change", () => {
+    currentTeamSource = sourceSelect.value;
+    console.log("[TEAM STATS] Source changed:", currentTeamSource);
+    populateStatOptions();
+    if (currentTeamTab === "team-stats") loadTeamStats();
+  });
+
+  statSelect.addEventListener("change", () => {
+    currentTeamStat = statSelect.value;
+    console.log("[TEAM STATS] Stat changed:", currentTeamStat);
+    if (currentTeamTab === "team-stats") loadTeamStats();
+  });
+}
+
+function reloadCurrentTab() {
+  console.log("[RELOAD] Reloading tab:", currentTeamTab, "season:", currentSeason);
+  if (currentTeamTab === "team-stats") {
+    loadTeamStats();
+  } else if (currentTeamTab === "team-profile") {
+    loadTeamProfile();
+  } else if (currentTeamTab === "streaks") {
+    loadStreaks();
+    loadMostConsecutiveVsSame();
+  } else if (currentTeamTab === "head-to-head") {
+    loadHeadToHead();
+  }
+}
+
+let profileTeam = "";
+let profileSeason = "";
+
+function setupTeamProfile() {
+  const teamSelect = document.getElementById("profile-team-select");
+  const seasonSelect = document.getElementById("profile-season-select");
+
+  fetch(`${API_BASE}/api/teams/list`, { headers: { "ngrok-skip-browser-warning": "1" } })
+    .then((r) => r.ok ? r.json() : [])
+    .then((teams) => {
+      teamSelect.innerHTML = '<option value="">Select a team</option>';
+      (teams || []).forEach((t) => {
+        const name = typeof t === "string" ? t : t.team || t.name;
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        teamSelect.appendChild(opt);
+      });
+      var urlTeam = new URLSearchParams(window.location.search).get("team");
+      if (urlTeam) {
+        teamSelect.value = urlTeam;
+        if (teamSelect.value === urlTeam) {
+          document.querySelectorAll(".tab").forEach(function (t) {
+            t.classList.toggle("active", t.dataset.tab === "team-profile");
+          });
+          document.querySelectorAll('[id^="tab-"]').forEach(function (s) { s.classList.add("hidden"); });
+          document.getElementById("tab-team-profile").classList.remove("hidden");
+          currentTeamTab = "team-profile";
+          if (!seasonSelect.value) seasonSelect.value = "regular_only";
+          profileSeason = seasonSelect.value;
+          loadTeamProfile();
+        }
+      }
+    })
+    .catch(() => {});
+
+  fetch(`${API_BASE}/api/seasons`, { headers: { "ngrok-skip-browser-warning": "1" } })
+    .then((r) => r.ok ? r.json() : [])
+    .then((seasons) => {
+      seasonSelect.innerHTML = '<option value="">Select season</option>';
+      const reg = document.createElement("option");
+      reg.value = "regular_only";
+      reg.textContent = "All Regular Seasons";
+      seasonSelect.appendChild(reg);
+      (seasons || []).forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        seasonSelect.appendChild(opt);
+      });
+    })
+    .catch(() => {});
+
+  teamSelect.addEventListener("change", () => {
+    profileTeam = teamSelect.value || "";
+    loadTeamProfile();
+  });
+  seasonSelect.addEventListener("change", () => {
+    profileSeason = seasonSelect.value || "";
+    loadTeamProfile();
+  });
+}
+
+async function loadTeamProfile() {
+  const content = document.getElementById("team-profile-content");
+  const placeholder = document.getElementById("team-profile-placeholder");
+  const team = document.getElementById("profile-team-select").value.trim();
+  const season = document.getElementById("profile-season-select").value.trim();
+
+  if (!team || !season) {
+    content.classList.add("hidden");
+    placeholder.classList.remove("hidden");
+    return;
+  }
+  content.classList.remove("hidden");
+  placeholder.classList.add("hidden");
+
+  const seasonParam = season || "regular_only";
+  const params = (s) => new URLSearchParams({ team: team, season: s });
+  const paramsSeason = (s) => new URLSearchParams({ team: team, season: s });
+  const regOnly = season === "regular_only";
+
+  try {
+    const [bestRes, rankingsRes, recordsRes, logsRes] = await Promise.all([
+      fetch(`${API_BASE}/api/teams/best_players?${params(seasonParam)}`, {
+        headers: { "ngrok-skip-browser-warning": "1" }
+      }),
+      fetch(`${API_BASE}/api/teams/rankings?source=batting&season=${encodeURIComponent(seasonParam)}`, {
+        headers: { "ngrok-skip-browser-warning": "1" }
+      }),
+      fetch(`${API_BASE}/api/teams/single_game_records?team=${encodeURIComponent(team)}&season=${encodeURIComponent(seasonParam)}`, {
+        headers: { "ngrok-skip-browser-warning": "1" }
+      }),
+      season && season !== "regular_only"
+        ? fetch(`${API_BASE}/api/teams/game_logs?team=${encodeURIComponent(team)}&season=${encodeURIComponent(season)}${regOnly ? "&regular_only=1" : ""}`, {
+            headers: { "ngrok-skip-browser-warning": "1" }
+          })
+        : Promise.resolve({ ok: false })
+    ]);
+
+    const bestData = bestRes.ok ? await bestRes.json() : { rows: [] };
+    const rankingsData = rankingsRes.ok ? await rankingsRes.json() : { rankings: {} };
+    const recordsData = recordsRes.ok ? await recordsRes.json() : { records: {} };
+    const logsData = logsRes.ok ? await logsRes.json() : { rows: [] };
+
+    const tbodyBest = document.getElementById("best-players-tbody");
+    tbodyBest.innerHTML = "";
+    (bestData.rows || []).forEach((r) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.label || r.stat}</td>
+        <td><a href="player.html?player_id=${encodeURIComponent(r.player_id)}">${r.player}</a></td>
+        <td>${r.value != null ? Number(r.value) : ""}</td>`;
+      tbodyBest.appendChild(tr);
+    });
+
+    const rankings = rankingsData.rankings || {};
+    const statLabels = { h: "Hits", hr: "HR", col_2b: "2B", col_3b: "3B", r: "Runs", rbi: "RBI", bb: "BB", sb: "SB", so: "SO", ab: "AB" };
+    const tbodyRank = document.getElementById("team-rankings-tbody");
+    tbodyRank.innerHTML = "";
+    Object.entries(rankings).forEach(([stat, rows]) => {
+      const row = (rows || []).find((x) => x.team === team);
+      if (!row) return;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${statLabels[stat] || stat}</td><td>#${row.rank}</td><td>${row.value != null ? row.value : ""}</td>`;
+      tbodyRank.appendChild(tr);
+    });
+
+    const records = recordsData.records || {};
+    const tbodyRec = document.getElementById("single-game-records-tbody");
+    tbodyRec.innerHTML = "";
+    ["h", "rbi", "r", "hr"].forEach((key) => {
+      const label = { h: "Hits", rbi: "RBI", r: "Runs", hr: "HR" }[key];
+      const arr = records[key] || [];
+      arr.slice(0, 5).forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${label}</td>
+          <td><span class="badge-team">${r.team || ""}</span></td>
+          <td>${r.date || ""}</td>
+          <td>${r.opponent || ""}</td>
+          <td>${r.value != null ? r.value : ""}</td>`;
+        tbodyRec.appendChild(tr);
+      });
+    });
+
+    const gameLogs = logsData.rows || [];
+    const theadLogs = document.getElementById("game-logs-thead");
+    const tbodyLogs = document.getElementById("game-logs-tbody");
+    theadLogs.innerHTML = "";
+    tbodyLogs.innerHTML = "";
+    if (gameLogs.length) {
+      theadLogs.innerHTML = `<tr><th>Date</th><th>Opponent</th><th>AB</th><th>H</th><th>2B</th><th>3B</th><th>HR</th><th>R</th><th>RBI</th><th>BB</th><th>SO</th><th>SB</th></tr>`;
+      gameLogs.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.date || ""}</td>
+          <td>${r.opponent || ""}</td>
+          <td>${r.ab != null ? r.ab : ""}</td>
+          <td>${r.h != null ? r.h : ""}</td>
+          <td>${r.col_2b != null ? r.col_2b : ""}</td>
+          <td>${r.col_3b != null ? r.col_3b : ""}</td>
+          <td>${r.hr != null ? r.hr : ""}</td>
+          <td>${r.r != null ? r.r : ""}</td>
+          <td>${r.rbi != null ? r.rbi : ""}</td>
+          <td>${r.bb != null ? r.bb : ""}</td>
+          <td>${r.so != null ? r.so : ""}</td>
+          <td>${r.sb != null ? r.sb : ""}</td>`;
+        tbodyLogs.appendChild(tr);
+      });
+    }
+  } catch (e) {
+    console.error("[TEAM PROFILE] Error", e);
+  }
+}
+
+
+async function loadTeamStats() {
+  const thead = document.getElementById("team-stats-thead");
+  const tbody = document.getElementById("team-stats-tbody");
+  const status = document.getElementById("team-stats-status");
+  const title = document.getElementById("team-stats-title");
+  const subtitle = document.getElementById("team-stats-subtitle");
+
+  tbody.innerHTML = "";
+  thead.innerHTML = "";
+  status.textContent = "Loading…";
+  status.className = "loading";
+
+const seasonText =
+  !currentSeason
+    ? "across all seasons"
+    : currentSeason === "regular_only"
+      ? "across all regular seasons (no postseason)"
+      : `in ${currentSeason}`;
+  const sourceLabel =
+    currentTeamSource === "batting" ? "Batting" : "Pitching";
+  const statLabelObj =
+    (TEAM_STAT_OPTIONS[currentTeamSource] || []).find(
+      (s) => s.value === currentTeamStat
+    ) || { label: currentTeamStat };
+
+  title.textContent = `${sourceLabel} – ${statLabelObj.label}`;
+  subtitle.textContent = `Aggregated team totals ${seasonText}.`;
+
+  try {
+    const params = new URLSearchParams();
+    params.set("source", currentTeamSource);
+    params.set("stat", currentTeamStat);
+    if (currentSeason) params.set("season", currentSeason);
+
+    const url = `${API_BASE}/api/teams/stat_totals?${params.toString()}`;
+    console.log("[TEAM STATS] Fetching:", url);
+    const resp = await fetch(url, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    console.log("[TEAM STATS] Response status:", resp.status);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    console.log("[TEAM STATS] Data:", data);
+    const rows = data.rows || [];
+
+    thead.innerHTML = `
+      <tr>
+        <th>#</th>
+        <th>Team</th>
+        <th>Total</th>
+      </tr>
+    `;
+
+    rows.forEach((r, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx + 1}</td>
+        <td><span class="badge-team">${r.team}</span></td>
+        <td>${r.value ?? 0}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (!rows.length) {
+      status.textContent = "No data found for this combination.";
+      status.className = "loading";
+    } else {
+      status.textContent = "";
+      status.className = "";
+    }
+  } catch (err) {
+    console.error("[TEAM STATS] Error loading team stats", err);
+    status.textContent = "Error loading team stats.";
+    status.className = "error";
+  }
+}
+
+
+async function loadStreaks() {
+  const thead = document.getElementById("streaks-thead");
+  const tbody = document.getElementById("streaks-tbody");
+  const status = document.getElementById("streaks-status");
+
+  tbody.innerHTML = "";
+  thead.innerHTML = "";
+  status.textContent = "Loading…";
+  status.className = "loading";
+
+  try {
+    const params = new URLSearchParams();
+    if (currentSeason) params.set("season", currentSeason);
+    const url = `${API_BASE}/api/teams/streaks?${params.toString()}`;
+    console.log("[STREAKS] Fetching:", url);
+    const resp = await fetch(url, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    console.log("[STREAKS] Response status:", resp.status);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    console.log("[STREAKS] Data:", data);
+    const rows = data.rows || [];
+
+    thead.innerHTML = `
+      <tr>
+        <th>#</th>
+        <th>Team</th>
+        <th>Best Win Streak</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Worst Losing Streak</th>
+        <th>Start</th>
+        <th>End</th>
+      </tr>
+    `;
+
+    rows.forEach((r, idx) => {
+      const winStr =
+        (r.best_win_streak ?? 0) +
+        (r.best_win_active ? "*" : "");
+      const lossStr =
+        (r.best_loss_streak ?? 0) +
+        (r.best_loss_active ? "*" : "");
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx + 1}</td>
+        <td><span class="badge-team">${r.team}</span></td>
+        <td>${winStr}</td>
+        <td>${r.best_win_start || ""}</td>
+        <td>${r.best_win_end || ""}</td>
+        <td>${lossStr}</td>
+        <td>${r.best_loss_start || ""}</td>
+        <td>${r.best_loss_end || ""}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (!rows.length) {
+      status.textContent = "No streak data found.";
+      status.className = "loading";
+    } else {
+      status.textContent = "";
+      status.className = "";
+    }
+  } catch (err) {
+    console.error("[STREAKS] Error loading streaks", err);
+    status.textContent = "Error loading streaks.";
+    status.className = "error";
+  }
+}
+
+async function loadMostConsecutiveVsSame() {
+  const thead = document.getElementById("vs-same-thead");
+  const tbody = document.getElementById("vs-same-tbody");
+  const status = document.getElementById("vs-same-status");
+
+  tbody.innerHTML = "";
+  thead.innerHTML = "";
+  status.textContent = "Loading…";
+  status.className = "loading";
+
+  try {
+    const params = new URLSearchParams();
+    if (currentSeason) params.set("season", currentSeason);
+    const url = `${API_BASE}/api/teams/most_consecutive_vs_same?${params.toString()}`;
+    console.log("[VS-SAME] Fetching:", url);
+    const resp = await fetch(url, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    console.log("[VS-SAME] Response status:", resp.status);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    console.log("[VS-SAME] Data:", data);
+    const rows = data.rows || [];
+
+    thead.innerHTML = `
+      <tr>
+        <th>#</th>
+        <th>Team</th>
+        <th>Opponent</th>
+        <th>Streak (wins)</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+      </tr>
+    `;
+
+    rows.forEach((r, idx) => {
+      const streakStr =
+        (r.streak_len ?? 0) + (r.active ? "*" : "");
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx + 1}</td>
+        <td><span class="badge-team">${r.team}</span></td>
+        <td><span class="badge-team">${r.opponent}</span></td>
+        <td>${streakStr}</td>
+        <td>${r.start_date || ""}</td>
+        <td>${r.end_date || ""}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (!rows.length) {
+      status.textContent = "No consecutive vs-same-team streaks found.";
+      status.className = "loading";
+    } else {
+      status.textContent = "";
+      status.className = "";
+    }
+  } catch (err) {
+    console.error("[VS-SAME] Error loading consecutive vs-same data", err);
+    status.textContent = "Error loading consecutive vs-same data.";
+    status.className = "error";
+  }
+}
+
+
+let cachedH2H = { season: null, teams: [], records: [] };
+
+async function loadHeadToHead() {
+  const focusSelect = document.getElementById("focus-team-select");
+  const focusTbody = document.getElementById("focus-h2h-tbody");
+  const focusThead = document.getElementById("focus-h2h-thead");
+  const focusStatus = document.getElementById("focus-h2h-status");
+
+  const matrixThead = document.getElementById("matrix-thead");
+  const matrixTbody = document.getElementById("matrix-tbody");
+  const matrixStatus = document.getElementById("matrix-status");
+
+  focusTbody.innerHTML = "";
+  focusThead.innerHTML = "";
+  matrixThead.innerHTML = "";
+  matrixTbody.innerHTML = "";
+  focusStatus.textContent = "Loading…";
+  focusStatus.className = "loading";
+  matrixStatus.textContent = "Loading…";
+  matrixStatus.className = "loading";
+
+  try {
+    const params = new URLSearchParams();
+    if (currentSeason) params.set("season", currentSeason);
+    const url = `${API_BASE}/api/teams/head_to_head?${params.toString()}`;
+    console.log("[H2H] Fetching:", url);
+    const resp = await fetch(url, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    console.log("[H2H] Response status:", resp.status);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    console.log("[H2H] Raw data:", data);
+
+    cachedH2H = data;
+    const teams = data.teams || [];
+    const records = data.records || [];
+    console.log("[H2H] Parsed teams:", teams);
+    console.log("[H2H] Records count:", records.length);
+
+    const map = {};
+    records.forEach((r) => {
+      if (!map[r.team]) map[r.team] = {};
+      map[r.team][r.opponent] = r;
+    });
+    console.log("[H2H] Built map keys (teams):", Object.keys(map));
+
+    const focusSelectEl = focusSelect;
+    const previousFocus = focusSelectEl.value;
+    focusSelectEl.innerHTML = "";
+    const optAll = document.createElement("option");
+    optAll.value = "";
+    optAll.textContent = "All teams";
+    focusSelectEl.appendChild(optAll);
+    teams.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      focusSelectEl.appendChild(opt);
+    });
+    focusSelectEl.value = previousFocus || "";
+    console.log("[H2H] Focus-team select options set, current value:", focusSelectEl.value);
+
+    function renderFocusTeam() {
+      const focusTeam = focusSelectEl.value;
+      console.log("[H2H] renderFocusTeam called with:", focusTeam);
+      focusTbody.innerHTML = "";
+      focusThead.innerHTML = "";
+
+      if (!focusTeam) {
+        focusStatus.textContent = "Select a team to see vs-opponent breakdown.";
+        focusStatus.className = "loading";
+        return;
+      }
+
+      focusThead.innerHTML = `
+        <tr>
+          <th>Opponent</th>
+          <th>W</th>
+          <th>L</th>
+          <th>R For</th>
+          <th>R Against</th>
+          <th>H For</th>
+          <th>H Against</th>
+          <th>HR For</th>
+          <th>HR Against</th>
+          <th>2B For</th>
+          <th>2B Against</th>
+          <th>3B For</th>
+          <th>3B Against</th>
+          <th>SO For</th>
+          <th>SO Against</th>
+          <th>BB For</th>
+          <th>BB Against</th>
+        </tr>
+      `;
+
+      const rowMap = map[focusTeam] || {};
+      const opps = Object.keys(rowMap).sort();
+      console.log("[H2H] Opponents for focus team:", focusTeam, opps);
+
+      opps.forEach((opp) => {
+        const rec = rowMap[opp];
+        console.log("[H2H] Row for", focusTeam, "vs", opp, rec);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="badge-team">${opp}</span></td>
+          <td>${rec.wins}</td>
+          <td>${rec.losses}</td>
+          <td>${rec.runs_for}</td>
+          <td>${rec.runs_against}</td>
+          <td>${rec.hits_for ?? 0}</td>
+          <td>${rec.hits_against ?? 0}</td>
+          <td>${rec.hr_for ?? 0}</td>
+          <td>${rec.hr_against ?? 0}</td>
+          <td>${rec.doubles_for ?? 0}</td>
+          <td>${rec.doubles_against ?? 0}</td>
+          <td>${rec.triples_for ?? 0}</td>
+          <td>${rec.triples_against ?? 0}</td>
+          <td>${rec.so_for ?? 0}</td>
+          <td>${rec.so_against ?? 0}</td>
+          <td>${rec.bb_for ?? 0}</td>
+          <td>${rec.bb_against ?? 0}</td>
+        `;
+        focusTbody.appendChild(tr);
+      });
+
+      if (!opps.length) {
+        focusStatus.textContent = "No games found for this team.";
+        focusStatus.className = "loading";
+      } else {
+        focusStatus.textContent = "";
+        focusStatus.className = "";
+      }
+    }
+
+    focusSelectEl.onchange = renderFocusTeam;
+    renderFocusTeam();
+
+    matrixThead.innerHTML = "";
+    matrixTbody.innerHTML = "";
+
+    const headerRow = document.createElement("tr");
+    headerRow.innerHTML =
+      '<th>Team \\ Opponent</th>' +
+      teams.map((t) => `<th>${t}</th>`).join("");
+    matrixThead.appendChild(headerRow);
+
+    teams.forEach((rowTeam) => {
+      const tr = document.createElement("tr");
+      let rowHtml = `<td><span class="badge-team">${rowTeam}</span></td>`;
+      teams.forEach((colTeam) => {
+        if (rowTeam === colTeam) {
+          rowHtml += "<td>–</td>";
+        } else {
+          const rec = (map[rowTeam] || {})[colTeam];
+          if (!rec) {
+            rowHtml += "<td>0-0</td>";
+          } else {
+            rowHtml += `<td>${rec.wins}-${rec.losses}</td>`;
+          }
+        }
+      });
+      tr.innerHTML = rowHtml;
+      matrixTbody.appendChild(tr);
+    });
+
+    if (!teams.length) {
+      matrixStatus.textContent = "No head-to-head data found.";
+      matrixStatus.className = "loading";
+    } else {
+      matrixStatus.textContent = "";
+      matrixStatus.className = "";
+    }
+  } catch (err) {
+    console.error("[H2H] Error loading head-to-head data", err);
+    document.getElementById("focus-h2h-status").textContent =
+      "Error loading head-to-head data.";
+    document.getElementById("focus-h2h-status").className = "error";
+    document.getElementById("matrix-status").textContent =
+      "Error loading head-to-head data.";
+    document.getElementById("matrix-status").className = "error";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("[INIT] teams.html loaded");
+  setupSeasonSelect();
+  setupTabs();
+  setupTeamStatControls();
+  setupTeamProfile();
+  reloadCurrentTab();
+});
+  </script>
+</body>
+</html>

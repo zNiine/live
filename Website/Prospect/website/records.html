@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prospect League Records</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .season-select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #151a2f;
+      border: 1px solid #2c3250;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #2c3250;
+      background: #0f1424;
+      color: #c3c7f9;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #4fd1c5, #3182ce);
+      border-color: transparent;
+      color: #0b1020;
+      font-weight: 600;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      min-width: 150px;
+    }
+
+    .control-group label {
+      color: #9da3c6;
+    }
+
+    select,
+    input[type="number"] {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #2c3250;
+      background: #080c18;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #4fd1c5;
+    }
+
+    #threshold-group,
+    #span-group {
+      display: none;
+    }
+    #multi-controls {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .multi-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .multi-conditions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      color: #c3c7f9;
+    }
+
+    .inline-label {
+      font-weight: 600;
+      color: #c3c7f9;
+    }
+
+    .add-condition-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed #4fd1c5;
+      background: transparent;
+      color: #4fd1c5;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .add-condition-btn:hover {
+      background: rgba(79, 209, 197, 0.08);
+    }
+
+    .multi-conditions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .multi-condition-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .multi-condition-row select,
+    .multi-condition-row input[type="number"] {
+      flex: 0 1 140px;
+    }
+
+    .multi-compare {
+      font-size: 0.9rem;
+      padding: 0 4px;
+    }
+
+    .multi-value-input {
+      min-width: 80px;
+    }
+
+    .multi-remove-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #3b425f;
+      background: #1a1f35;
+      color: #f56565;
+      font-size: 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .multi-period-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .multi-period-options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .multi-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .multi-span-wrapper {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .multi-span-wrapper input[type="number"] {
+      width: 70px;
+    }
+
+    .multi-span-label {
+      font-size: 0.8rem;
+      color: #9da3c6;
+    }
+
+    .multi-actions-row {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .primary-button {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4fd1c5, #3182ce);
+      color: #0b1020;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .primary-button:hover {
+      filter: brightness(1.05);
+    }
+
+    .card {
+      background: #151a2f;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      border: 1px solid #252a40;
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-row h2 {
+      font-size: 1.1rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: #9da3c6;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    thead {
+      background: #1b2138;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid #252a40;
+    }
+
+    th {
+      font-weight: 600;
+      color: #c3c7f9;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(12, 18, 36, 0.7);
+    }
+
+    tbody tr:hover {
+      background: rgba(79, 209, 197, 0.08);
+    }
+
+    .badge-team {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #232947;
+      font-size: 0.75rem;
+      color: #d5d8ff;
+    }
+
+    .status-message {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #9da3c6;
+    }
+
+    .status-message.loading {
+      color: #c3c7f9;
+    }
+
+    .status-message.error {
+      color: #f56565;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #252a40;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    a.player-link {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+
+    a.player-link:hover {
+      text-decoration: underline;
+      color: #63b3ed;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 10px 10px;
+      }
+
+      th,
+      td {
+        padding: 5px 6px;
+      }
+
+      .header-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header-row">
+      <a href="index.html"><h1>Prospect League</h1></a>
+      <div class="nav-right">
+        <select id="season-select" class="season-select">
+          <option value="">All seasons</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="basic">Counting Leaders</button>
+      <button class="tab" data-tab="streaks">Streaks (Consecutive Games)</button>
+      <button class="tab" data-tab="span">N-Game Span (Open Records)</button>
+      <button class="tab" data-tab="single-season">Single-Season Records</button>
+      <button class="tab" data-tab="single-game">Single-Game Records</button>
+      <button class="tab" data-tab="multi">Multi-Stat Search</button>
+    </div>
+
+    <div class="controls-row">
+      <div class="control-group">
+        <label for="category-select">Category</label>
+        <select id="category-select">
+          <option value="batting">Batting</option>
+          <option value="pitching">Pitching</option>
+          <option value="warf_lite">WAR</option>
+          <option value="fielding">Fielding</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="position-group" style="display: none;">
+        <label for="position-select">Position</label>
+        <select id="position-select">
+          <option value="">All</option>
+          <option value="1B">1B</option>
+          <option value="2B">2B</option>
+          <option value="3B">3B</option>
+          <option value="SS">SS</option>
+          <option value="LF">LF</option>
+          <option value="CF">CF</option>
+          <option value="RF">RF</option>
+          <option value="C">C</option>
+          <option value="P">P</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="stat-group">
+        <label for="stat-select">Stat</label>
+        <select id="stat-select">
+          <!-- Filled by JS based on category -->
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="team-select">Team</label>
+        <select id="team-select">
+          <option value="">All Teams</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="threshold-group">
+        <label for="threshold-input">Min per game (for streaks)</label>
+        <input id="threshold-input" type="number" min="1" step="1" value="1" />
+      </div>
+
+      <div class="control-group" id="span-group">
+        <label for="span-input">Span length (N games)</label>
+        <input id="span-input" type="number" min="1" step="1" value="5" />
+      </div>
+    </div>
+
+    <div id="multi-controls" class="card">
+      <div class="section-title-row">
+        <div>
+          <h2>Multi-Stat Finder</h2>
+          <p class="section-subtitle">
+            Build custom combinations of stats to see who meets all your thresholds.
+            Default is full-season totals; switch to a rolling N-game window if you like.
+          </p>
+        </div>
+      </div>
+      <div class="multi-content">
+        <div class="multi-conditions-header">
+          <span class="inline-label">Conditions</span>
+          <button type="button" id="add-condition-btn" class="add-condition-btn">+ Add stat condition</button>
+        </div>
+        <div id="multi-conditions" class="multi-conditions">
+          <!-- condition rows injected by JS -->
+        </div>
+
+        <div class="multi-period-row">
+  <span class="multi-label">Over</span>
+  <div class="multi-radios">
+    <label class="multi-radio">
+      <input type="radio" name="multi-period" value="career" />
+      Whole career
+    </label>
+    <label class="multi-radio">
+      <input
+        type="radio"
+        name="multi-period"
+        value="season"
+        checked
+      />
+      Single season (default)
+    </label>
+    <label class="multi-radio">
+      <input type="radio" name="multi-period" value="rolling" />
+      Rolling window
+    </label>
+  </div>
+
+  <div id="multi-span-wrapper" class="multi-span-wrapper">
+    <div class="multi-span-input">
+      <input
+        id="multi-span-input"
+        type="number"
+        min="1"
+        step="1"
+        value="5"
+      />
+      <span class="multi-span-label">games</span>
+    </div>
+  </div>
+</div>
+
+
+        <div class="multi-actions-row">
+          <button type="button" id="multi-run-btn" class="primary-button">
+            Run Multi-Stat Search
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="leaderboard-header">
+        <div class="section-title-row">
+          <div>
+            <h2 id="lb-title">Counting Leaders</h2>
+            <p id="lb-subtitle" class="section-subtitle">
+              Career / seasonal totals across All Seasons + Postseason.
+            </p>
+          </div>
+        </div>
+      </div>
+      <table>
+        <thead id="lb-thead"></thead>
+        <tbody id="lb-tbody"></tbody>
+      </table>
+        <div id="lb-status" class="status-message"></div>
+      </div>
+    </div>
+
+    <footer>
+      Data from Pointstreak & PrestoSports · Built with TuringLytics tools.
+    </footer>
+  </div>
+
+  <script>
+var API_BASE = "https://prospect.turinglytics.com";
+
+let currentSeason = "regular_only"; 
+let currentTab = "basic";
+let currentCategory = "batting";
+let currentStat = "h";
+let currentTeam = "";
+
+const STAT_OPTIONS = {
+  batting: [
+    { value: "h", label: "Hits" },
+    { value: "hr", label: "Home Runs" },
+    { value: "col_2b", label: "Doubles" },
+    { value: "col_3b", label: "Triples" },
+    { value: "r", label: "Runs" },
+    { value: "rbi", label: "RBI" },
+    { value: "sb", label: "Stolen Bases" },
+    { value: "so", label: "Strikeouts (Batting)" },
+    { value: "avg", label: "AVG" },
+    { value: "obp", label: "OBP" },
+    { value: "slg", label: "SLG" },
+    { value: "ops", label: "OPS" }
+  ],
+  pitching: [
+    { value: "so", label: "Strikeouts (Pitching)" },
+    { value: "sv", label: "Saves" },
+    { value: "ip", label: "Innings Pitched" },
+    { value: "h", label: "Hits Allowed" },
+    { value: "r", label: "Runs Allowed" },
+    { value: "er", label: "Earned Runs" },
+    { value: "bb", label: "Walks" },
+    { value: "era", label: "ERA" },
+    { value: "whp", label: "WHIP" },
+    { value: "oavg", label: "Opp AVG" },
+    { value: "oobp", label: "Opp OBP" },
+    { value: "oslg", label: "Opp SLG" }
+  ],
+  warf_lite: [
+    { value: "warf_lite", label: "WAR" }
+  ],
+  fielding: [
+    { value: "po", label: "Putouts" },
+    { value: "a", label: "Assists" }
+  ]
+};
+
+function setupTabs() {
+  const tabs = document.querySelectorAll(".tab");
+  const thresholdGroup = document.getElementById("threshold-group");
+  const spanGroup = document.getElementById("span-group");
+  const statGroup = document.getElementById("stat-group");
+  const multiControls = document.getElementById("multi-controls");
+
+  function updateVisibility() {
+    if (thresholdGroup) {
+      thresholdGroup.style.display = currentTab === "streaks" ? "flex" : "none";
+    }
+    if (spanGroup) {
+      spanGroup.style.display = currentTab === "span" ? "flex" : "none";
+    }
+    if (statGroup) {
+      statGroup.style.display = currentTab === "multi" ? "none" : "flex";
+    }
+    if (multiControls) {
+      multiControls.style.display = currentTab === "multi" ? "block" : "none";
+    }
+  }
+
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => {
+      tabs.forEach((b) => b.classList.remove("active"));
+      t.classList.add("active");
+      currentTab = t.getAttribute("data-tab");
+      updateVisibility();
+      updateHeaderText();
+      loadLeaderboard();
+    });
+  });
+
+  updateVisibility();
+}
+
+function setupControls() {
+  const seasonSelect = document.getElementById("season-select");
+  const categorySelect = document.getElementById("category-select");
+  const statSelect = document.getElementById("stat-select");
+  const thresholdInput = document.getElementById("threshold-input");
+  const spanInput = document.getElementById("span-input");
+  const teamSelect = document.getElementById("team-select");
+
+  loadSeasons().then(() => {
+    seasonSelect.addEventListener("change", () => {
+      currentSeason = seasonSelect.value || "";
+      loadLeaderboard();
+    });
+  });
+
+  loadTeams().then(() => {
+    teamSelect.addEventListener("change", () => {
+      currentTeam = teamSelect.value || "";
+      loadLeaderboard();
+    });
+  });
+
+  function populateStatOptions() {
+    const options = STAT_OPTIONS[currentCategory] || [];
+    statSelect.innerHTML = "";
+    options.forEach((opt) => {
+      const o = document.createElement("option");
+      o.value = opt.value;
+      o.textContent = opt.label;
+      statSelect.appendChild(o);
+    });
+    currentStat = options.length ? options[0].value : "";
+  }
+
+  populateStatOptions();
+
+  const positionGroup = document.getElementById("position-group");
+  categorySelect.addEventListener("change", () => {
+    currentCategory = categorySelect.value;
+    populateStatOptions();
+    if (positionGroup) positionGroup.style.display = (currentCategory === "fielding") ? "flex" : "none";
+    if (currentCategory === "fielding") {
+      loadFieldingSeasons().then(() => loadLeaderboard());
+    } else {
+      loadSeasons().then(() => loadLeaderboard());
+    }
+  });
+  if (positionGroup) positionGroup.style.display = (currentCategory === "fielding") ? "flex" : "none";
+
+  statSelect.addEventListener("change", () => {
+    currentStat = statSelect.value;
+    loadLeaderboard();
+  });
+
+  const positionSelect = document.getElementById("position-select");
+  if (positionSelect) positionSelect.addEventListener("change", () => { loadLeaderboard(); });
+
+  thresholdInput.addEventListener("change", () => {
+    if (currentTab === "streaks") {
+      loadLeaderboard();
+    }
+  });
+
+  spanInput.addEventListener("change", () => {
+    if (currentTab === "span") {
+      loadLeaderboard();
+    }
+  });
+}
+
+function setupMultiControls() {
+  const container = document.getElementById("multi-controls");
+  if (!container) return;
+
+  const conditionsContainer = document.getElementById("multi-conditions");
+  const addBtn = document.getElementById("add-condition-btn");
+  const runBtn = document.getElementById("multi-run-btn");
+  const spanWrapper = document.getElementById("multi-span-wrapper");
+  const categorySelect = document.getElementById("category-select");
+
+  function buildStatSelect(select, selectedValue) {
+    const options = STAT_OPTIONS[currentCategory] || [];
+    select.innerHTML = "";
+    options.forEach((opt) => {
+      const o = document.createElement("option");
+      o.value = opt.value;
+      o.textContent = opt.label;
+      select.appendChild(o);
+    });
+    if (selectedValue && options.some((o) => o.value === selectedValue)) {
+      select.value = selectedValue;
+    } else if (options.length) {
+      select.value = options[0].value;
+    }
+  }
+
+  function addConditionRow() {
+    if (!conditionsContainer) return;
+
+    const row = document.createElement("div");
+    row.className = "multi-condition-row";
+
+    const statSelect = document.createElement("select");
+    statSelect.className = "multi-stat-select";
+    buildStatSelect(statSelect, null);
+
+    const compare = document.createElement("span");
+    compare.className = "multi-compare";
+    compare.textContent = "≥";
+
+    const valueInput = document.createElement("input");
+    valueInput.type = "number";
+    valueInput.min = "0";
+    valueInput.step = "1";
+    valueInput.className = "multi-value-input";
+    valueInput.placeholder = "Min value";
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.textContent = "Remove";
+    removeBtn.className = "multi-remove-btn";
+    removeBtn.addEventListener("click", () => {
+      row.remove();
+    });
+
+    row.appendChild(statSelect);
+    row.appendChild(compare);
+    row.appendChild(valueInput);
+    row.appendChild(removeBtn);
+    conditionsContainer.appendChild(row);
+  }
+
+  function refreshAllStatSelects() {
+    if (!conditionsContainer) return;
+    const selects = conditionsContainer.querySelectorAll(".multi-stat-select");
+    selects.forEach((sel) => {
+      buildStatSelect(sel, sel.value);
+    });
+  }
+
+  if (addBtn) {
+    addBtn.addEventListener("click", () => {
+      addConditionRow();
+    });
+  }
+
+  if (runBtn) {
+    runBtn.addEventListener("click", () => {
+      loadLeaderboard();
+    });
+  }
+
+  const periodRadios = document.querySelectorAll('input[name="multi-period"]');
+  function updateSpanVisibility() {
+    const mode =
+      document.querySelector('input[name="multi-period"]:checked')?.value ||
+      "season";
+    if (spanWrapper) {
+      spanWrapper.style.display = mode === "rolling" ? "flex" : "none";
+    }
+  }
+  periodRadios.forEach((r) =>
+    r.addEventListener("change", updateSpanVisibility)
+  );
+  updateSpanVisibility();
+
+  if (categorySelect) {
+    categorySelect.addEventListener("change", refreshAllStatSelects);
+  }
+
+  addConditionRow();
+}
+
+async function loadSeasons() {
+  const select = document.getElementById("season-select");
+  if (!select) return;
+  try {
+    const resp = await fetch(`${API_BASE}/api/seasons`, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const seasons = await resp.json();
+
+    select.innerHTML = "";
+
+    const optRegular = document.createElement("option");
+    optRegular.value = "regular_only";
+    optRegular.textContent = "All Regular Seasons (no World/Playoffs)";
+    select.appendChild(optRegular);
+
+    const optAll = document.createElement("option");
+    optAll.value = "";
+    optAll.textContent = "All Seasons + Postseason";
+    select.appendChild(optAll);
+
+    seasons.forEach((s) => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      select.appendChild(opt);
+    });
+
+    select.value = currentSeason;
+  } catch (err) {
+    console.error("Failed to load seasons", err);
+  }
+}
+
+async function loadFieldingSeasons() {
+  const select = document.getElementById("season-select");
+  if (!select) return;
+  try {
+    const resp = await fetch(`${API_BASE}/api/leaderboards/fielding_seasons`, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const list = await resp.json();
+
+    select.innerHTML = "";
+    const optAll = document.createElement("option");
+    optAll.value = "";
+    optAll.textContent = "All (career)";
+    select.appendChild(optAll);
+    (list || []).forEach((item) => {
+      const id = item.seasonid || item;
+      const label = item.season_label || ("Season " + id);
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = label;
+      select.appendChild(opt);
+    });
+    currentSeason = "";
+    select.value = "";
+  } catch (err) {
+    console.error("Failed to load fielding seasons", err);
+  }
+}
+
+async function loadTeams() {
+  const select = document.getElementById("team-select");
+  try {
+    const resp = await fetch(`${API_BASE}/api/player_teams`, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const teams = await resp.json();
+
+    select.innerHTML = "";
+
+    const optAll = document.createElement("option");
+    optAll.value = "";
+    optAll.textContent = "All Teams";
+    select.appendChild(optAll);
+
+    teams.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      select.appendChild(opt);
+    });
+  } catch (err) {
+    console.error("Failed to load teams", err);
+  }
+}
+
+function updateHeaderText() {
+  const title = document.getElementById("lb-title");
+  const subtitle = document.getElementById("lb-subtitle");
+
+  let seasonText;
+  if (!currentSeason) {
+    seasonText = "across All Seasons + Postseason";
+  } else if (currentSeason === "regular_only") {
+    seasonText = "across All Regular Seasons (no postseason)";
+  } else {
+    seasonText = `in ${currentSeason}`;
+  }
+
+  let teamText = "";
+  if (currentTeam) {
+    teamText = ` for ${currentTeam}`;
+  }
+
+  if (currentTab === "basic") {
+    title.textContent = "Counting Leaders";
+    subtitle.textContent = `Career / seasonal totals ${seasonText}${teamText}.`;
+  } else if (currentTab === "streaks") {
+    title.textContent = "Consecutive Game Streaks";
+    subtitle.textContent = `Longest streaks of games with at least N of the chosen stat ${seasonText}${teamText}.`;
+  } else if (currentTab === "span") {
+    title.textContent = "N-Game Span Records";
+    subtitle.textContent = `Best N-game spans for the chosen stat ${seasonText}${teamText}.`;
+  } else if (currentTab === "single-season") {
+    title.textContent = "Single-Season Records";
+    subtitle.textContent = `Best individual seasons for the chosen stat ${seasonText}${teamText}.`;
+  } else if (currentTab === "single-game") {
+    title.textContent = "Single-Game Records";
+    subtitle.textContent = `Best single-game performances for the chosen stat ${seasonText}${teamText}.`;
+  } else if (currentTab === "multi") {
+  title.textContent = "Multi-Stat Finder";
+  subtitle.textContent = `Find players who meet multiple stat thresholds over a full season, entire career, or rolling N-game window ${seasonText}${teamText}.`;
+}
+
+}
+
+async function loadLeaderboard() {
+  const tbody = document.getElementById("lb-tbody");
+  const thead = document.getElementById("lb-thead");
+  const status = document.getElementById("lb-status");
+
+  tbody.innerHTML = "";
+  thead.innerHTML = "";
+  status.textContent = "Loading…";
+  status.className = "status-message loading";
+
+  try {
+    let url;
+    const params = new URLSearchParams();
+    params.set("category", currentCategory);
+    params.set("stat", currentStat);
+    if (currentSeason) params.set("season", currentSeason);
+    if (currentTeam) params.set("team", currentTeam);
+    if (currentCategory === "fielding") {
+      const posEl = document.getElementById("position-select");
+      if (posEl && posEl.value) params.set("position", posEl.value);
+    }
+
+    if (currentTab === "basic") {
+      url = `${API_BASE}/api/leaderboards/basic?${params.toString()}`;
+    } else if (currentTab === "streaks") {
+      const threshold = parseFloat(
+        document.getElementById("threshold-input").value || "1"
+      );
+      params.set("threshold", threshold.toString());
+      url = `${API_BASE}/api/leaderboards/streak?${params.toString()}`;
+    } else if (currentTab === "span") {
+      const spanLen = parseInt(
+        document.getElementById("span-input").value || "5",
+        10
+      );
+      params.set("span_len", spanLen.toString());
+      url = `${API_BASE}/api/leaderboards/span?${params.toString()}`;
+    } else if (currentTab === "single-season") {
+      url = `${API_BASE}/api/leaderboards/single_season?${params.toString()}`;
+    } else if (currentTab === "single-game") {
+      url = `${API_BASE}/api/leaderboards/single_game?${params.toString()}`;
+    } else if (currentTab === "multi") {
+          url = `${API_BASE}/api/leaderboards/multi?${params.toString()}`;
+
+      const conditionsContainer = document.getElementById("multi-conditions");
+      const conditionRows = conditionsContainer
+        ? Array.from(conditionsContainer.querySelectorAll(".multi-condition-row"))
+        : [];
+      const activeConditions = [];
+
+      conditionRows.forEach((row) => {
+        const statSel = row.querySelector(".multi-stat-select");
+        const valInput = row.querySelector(".multi-value-input");
+        if (!statSel || !valInput) return;
+        const stat = statSel.value;
+        const valueStr = valInput.value;
+        if (!stat || valueStr === "") return;
+        const value = Number(valueStr);
+        if (!Number.isFinite(value)) return;
+        activeConditions.push({ stat, value });
+      });
+
+      if (!activeConditions.length) {
+        status.textContent =
+          "Add at least one stat condition with a minimum value, then run the search.";
+        status.className = "status-message";
+        return;
+      }
+
+const periodRadio = document.querySelector('input[name="multi-period"]:checked');
+      const mode = periodRadio ? periodRadio.value : "season";
+      params.delete("stat"); 
+      params.set("mode", mode);
+
+      if (mode === "rolling") {
+        const spanLen = parseInt(
+          document.getElementById("multi-span-input").value || "5",
+          10
+        );
+        if (Number.isFinite(spanLen) && spanLen > 0) {
+          params.set("span_len", spanLen.toString());
+        }
+      }
+
+      activeConditions.forEach((c, idx) => {
+        params.set(`stat${idx}`, c.stat);
+        params.set(`min${idx}`, c.value.toString());
+      });
+
+      url = `${API_BASE}/api/leaderboards/multi?${params.toString()}`;
+    } else {
+      status.textContent = "Unknown tab.";
+      status.className = "status-message error";
+      return;
+    }
+
+    const resp = await fetch(url, {
+      headers: { "ngrok-skip-browser-warning": "1" }
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+
+    const rows = data.rows || [];
+
+    if (!rows.length) {
+      status.textContent = "No data found for this selection.";
+      status.className = "status-message";
+      return;
+    }
+
+    status.textContent = "";
+    status.className = "status-message";
+
+    if (currentTab === "basic") {
+  thead.innerHTML = `
+    <tr>
+      <th>#</th>
+      <th>Player</th>
+      <th>Team</th>
+      <th>Total</th>
+    </tr>
+  `;
+  rows.forEach((r, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>
+        <a class="player-link" href="player.html?player_id=${encodeURIComponent(
+          r.player_id
+        )}">
+          ${r.player}
+        </a>
+      </td>
+      <td><span class="badge-team">${r.team || ""}</span></td>
+      <td>${r.value}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+else if (currentTab === "streaks") {
+      thead.innerHTML = `
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Team</th>
+          <th>Season</th>
+          <th>Streak Length</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      `;
+      rows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>
+            <a class="player-link" href="player.html?player_id=${encodeURIComponent(
+              r.player_id
+            )}">
+              ${r.player}
+            </a>
+          </td>
+          <td><span class="badge-team">${r.team || ""}</span></td>
+          <td>${r.season || ""}</td>
+          <td>${r.streak_len} games</td>
+          <td>${r.start_date || ""}</td>
+          <td>${r.end_date || ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    } else if (currentTab === "span") {
+      thead.innerHTML = `
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Team</th>
+          <th>Season</th>
+          <th>Span</th>
+          <th>Total</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      `;
+      rows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>
+            <a class="player-link" href="player.html?player_id=${encodeURIComponent(
+              r.player_id
+            )}">
+              ${r.player}
+            </a>
+          </td>
+          <td><span class="badge-team">${r.team || ""}</span></td>
+          <td>${r.season || ""}</td>
+          <td>${r.span_len} games</td>
+          <td>${r.total}</td>
+          <td>${r.start_date || ""}</td>
+          <td>${r.end_date || ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    } else if (currentTab === "single-season") {
+  thead.innerHTML = `
+    <tr>
+      <th>#</th>
+      <th>Player</th>
+      <th>Team</th>
+      <th>Season</th>
+      <th>Total</th>
+    </tr>
+  `;
+  rows.forEach((r, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>
+        <a class="player-link" href="player.html?player_id=${encodeURIComponent(
+          r.player_id
+        )}">
+          ${r.player}
+        </a>
+      </td>
+      <td><span class="badge-team">${r.team || ""}</span></td>
+      <td>${r.season || ""}</td>
+      <td>${r.value ?? r.total ?? ""}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+else if (currentTab === "single-game") {
+      thead.innerHTML = `
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Team</th>
+          <th>Season</th>
+          <th>Date</th>
+          <th>Opponent</th>
+          <th>Value</th>
+        </tr>
+      `;
+      rows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>
+            <a class="player-link" href="player.html?player_id=${encodeURIComponent(
+              r.player_id
+            )}">
+              ${r.player}
+            </a>
+          </td>
+          <td><span class="badge-team">${r.team || ""}</span></td>
+          <td>${r.season || ""}</td>
+          <td>${r.date || ""}</td>
+          <td>${r.opponent || ""}</td>
+          <td>${r.value}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+       } else if (currentTab === "multi") {
+      const mode = data.mode || "season";
+      const conditionsUsed = data.conditions || [];
+
+      thead.innerHTML = `
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Team</th>
+          <th>Season / Span</th>
+          <th>Games</th>
+          <th>Stat Line</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      `;
+
+      rows.forEach((r, idx) => {
+        let seasonSpanLabel = "";
+        if (mode === "career") {
+          if (r.first_season && r.last_season && r.first_season !== r.last_season) {
+            seasonSpanLabel = `${r.first_season} – ${r.last_season}`;
+          } else if (r.first_season) {
+            seasonSpanLabel = r.first_season;
+          } else {
+            seasonSpanLabel = "Career";
+          }
+        } else {
+          seasonSpanLabel = r.season || "";
+        }
+
+        const games = (r.games != null ? r.games : r.span_len) || "";
+
+        const statPieces = conditionsUsed.map((c) => {
+          const key = c.stat;
+          const labelObj =
+            (STAT_OPTIONS[currentCategory] || []).find((o) => o.value === key) ||
+            { label: key };
+          const val = r[key];
+          return `${labelObj.label}: ${val != null ? val : 0}`;
+        });
+        const statLine = statPieces.join(" · ");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>
+            <a class="player-link" href="player.html?player_id=${encodeURIComponent(
+              r.player_id
+            )}">
+              ${r.player}
+            </a>
+          </td>
+          <td><span class="badge-team">${r.team || ""}</span></td>
+          <td>${seasonSpanLabel}</td>
+          <td>${games}</td>
+          <td>${statLine}</td>
+          <td>${r.start_date || ""}</td>
+          <td>${r.end_date || ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  } catch (err) {
+    console.error("Failed to load leaderboard", err);
+    status.textContent = "Error loading leaderboard data.";
+    status.className = "status-message error";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupTabs();
+  setupControls();
+  setupMultiControls();
+  updateHeaderText();
+  loadLeaderboard();
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<bsgame source="PrestoSports" version="7.4.44" generated="07/18/2022"> 
+  <venue visid="LAFAYETT" homeid="REX BASE" visname="Lafayette Aviators" homename="REX Baseball" date="7/18/2022" location="Terre Haute, IN" stadium="Bob Warn Field" duration="1:40" attend="276" leaguegame="Y" nitegame="Y" start="6:00 PM" schedinn="7" weather="83, sunny"> 
+    <umpires hp="Tim Wesley " first="Chris Wirt"></umpires>  
+    <notes> 
+      <note text="Weather: 83, sunny"></note> 
+    </notes>  
+    <rules batters="9,9" usedh="Y"></rules> 
+  </venue>  
+  <team vh="V" code="plb10" id="LAFAYETT" name="Lafayette Aviators" record="18-24"> 
+    <linescore line="0,0,0,0,0,1,0" runs="1" hits="3" errs="0" lob="7"> 
+      <lineinn inn="1" score="0"></lineinn>  
+      <lineinn inn="2" score="0"></lineinn>  
+      <lineinn inn="3" score="0"></lineinn>  
+      <lineinn inn="4" score="0"></lineinn>  
+      <lineinn inn="5" score="0"></lineinn>  
+      <lineinn inn="6" score="1"></lineinn>  
+      <lineinn inn="7" score="0"></lineinn> 
+    </linescore>  
+    <starters> 
+      <starter spot="1" name="N. Tucker" uni="2" pos="2b"></starter>  
+      <starter spot="2" name="D. Mize" uni="9" pos="3b"></starter>  
+      <starter spot="3" name="T. Hondras" uni="4" pos="ss"></starter>  
+      <starter spot="4" name="M. Snyder" uni="6" pos="1b"></starter>  
+      <starter spot="5" name="E. Bedgood" uni="11" pos="dh"></starter>  
+      <starter spot="6" name="P. Henry" uni="5" pos="lf"></starter>  
+      <starter spot="7" name="G. Dennis" uni="20" pos="c"></starter>  
+      <starter spot="8" name="J. Bogard" uni="8" pos="rf"></starter>  
+      <starter spot="9" name="M. Koszewski" uni="26" pos="cf"></starter>  
+      <starter spot="10" name="C. Fries" uni="23" pos="p"></starter> 
+    </starters>  
+    <batords> 
+      <batord spot="1" name="N. Tucker" uni="2" pos="2b"></batord>  
+      <batord spot="2" name="D. Mize" uni="9" pos="3b"></batord>  
+      <batord spot="3" name="T. Hondras" uni="4" pos="ss"></batord>  
+      <batord spot="4" name="M. Snyder" uni="6" pos="1b"></batord>  
+      <batord spot="5" name="E. Bedgood" uni="11" pos="dh"></batord>  
+      <batord spot="6" name="P. Henry" uni="5" pos="lf"></batord>  
+      <batord spot="7" name="G. Dennis" uni="20" pos="c"></batord>  
+      <batord spot="8" name="J. Bogard" uni="8" pos="rf"></batord>  
+      <batord spot="9" name="M. Koszewski" uni="26" pos="cf"></batord>  
+      <batord spot="10" name="Z. Gutermuth" uni="19" pos="p"></batord> 
+    </batords>  
+    <totals> 
+      <hitting ab="25" r="1" h="3" rbi="1" double="0" triple="0" hr="1" bb="3" sb="2" cs="1" hbp="1" sh="0" sf="0" so="9" gdp="0" ibb="0" picked="0" ground="4" fly="7" kl="3" hitdp="0" hittp="0"></hitting>  
+      <fielding po="18" a="8" e="0" pb="0" ci="0" csb="1"></fielding>  
+      <hsitsummary fly="7" ground="4" lob="7" rcherr="2" vsleft="0,0" advops="2,10" leadoff="2,7" pinchhit="0,0" w2outs="2,9" wloaded="0,0" wrbiops="0,5" wrunners="0,8" rbi3rd="0,1"></hsitsummary>  
+      <pitching ip="6.0" ab="21" bb="3" bf="26" bk="0" double="0" er="3" fly="7" ground="8" h="6" hbp="0" hr="0" ibb="0" kl="2" r="3" so="2" triple="0" wp="1" picked="0" sha="0" sfa="2" gdp="0"></pitching>  
+      <psitsummary fly="7" ground="8" leadoff="1,6" wrunners="2,7" vsleft="1,8" w2outs="3,9" pitches="76" strikes="48"></psitsummary> 
+    </totals>  
+    <player name="N. Tucker" shortname="N. Tucker" uni="2" gp="1" gs="1" spot="1" code="1" bats="L" throws="R" class="1" pos="2b" atpos="2b" playerId="vc4yueej2uvdlrzj"> 
+      <hitting r="0" h="1" ab="4" rbi="0" sb="1" so="1" ground="1" kl="1"></hitting>  
+      <fielding po="2" a="3" e="0"></fielding>  
+      <hsitsummary rcherr="1" ground="1" lob="2" advops="0,1" leadoff="1,1" w2outs="1,3" wrbiops="0,1" wrunners="0,1"></hsitsummary>  
+      <hsituation context="scorepos" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="scorepos2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" rcherr="1" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation pos="2b" context="bypos" ab="4" kl="1" r="0" rcherr="1" h="1" rbi="0" ground="1" so="1" out="2" sb="1"></hsituation>  
+      <hsituation spot="1" context="byspot" ab="4" kl="1" r="0" rcherr="1" h="1" rbi="0" ground="1" so="1" out="2" sb="1"></hsituation>  
+      <hsituation context="vsright" ab="4" kl="1" r="0" rcherr="1" h="1" rbi="0" ground="1" so="1" out="2" sb="1"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="empty" ab="3" kl="1" r="0" rcherr="1" h="1" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="3" kl="1" r="0" rcherr="1" h="0" rbi="0" ground="1" so="1" out="2"></hsituation>  
+      <hsituation pitcher="L. Miller" context="vspitcher" ab="1" r="0" h="1" rbi="0" out="0"></hsituation>  
+      <fsituation pos="2b" context="bypos" a="3" e="0" po="2"></fsituation> 
+    </player>  
+    <player name="D. Mize" shortname="D. Mize" uni="9" gp="1" gs="1" spot="2" code="2" bats="R" throws="R" class="RS So" pos="3b" atpos="3b" playerId="3jayvfdpyc4qaqk1"> 
+      <hitting r="1" h="1" ab="4" rbi="1" hr="1" so="1" fly="2" kl="1"></hitting>  
+      <fielding po="0" a="4" e="0"></fielding>  
+      <hsitsummary fly="2" lob="1" advops="0,2" leadoff="1,2" w2outs="0,1" wrunners="0,2"></hsitsummary>  
+      <hsituation context="leadoff" ab="2" kl="1" r="1" h="1" rbi="1" hr="1" so="1" out="1"></hsituation>  
+      <hsituation pitcher="M. Bergan" context="vspitcher" ab="1" r="1" h="1" rbi="1" hr="1" out="0"></hsituation>  
+      <hsituation pos="3b" context="bypos" ab="4" kl="1" r="1" fly="2" h="1" rbi="1" hr="1" so="1" out="3"></hsituation>  
+      <hsituation context="vsright" ab="4" kl="1" r="1" fly="2" h="1" rbi="1" hr="1" so="1" out="3"></hsituation>  
+      <hsituation spot="2" context="byspot" ab="4" kl="1" r="1" fly="2" h="1" rbi="1" hr="1" so="1" out="3"></hsituation>  
+      <hsituation context="runners" ab="2" r="0" fly="2" h="0" rbi="0" out="2"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="2" kl="1" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="empty" ab="2" kl="1" r="1" h="1" rbi="1" hr="1" so="1" out="1"></hsituation>  
+      <hsituation pitcher="L. Miller" context="vspitcher" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <fsituation pos="3b" context="bypos" a="4" e="0" po="0"></fsituation> 
+    </player>  
+    <player name="T. Hondras" shortname="T. Hondras" uni="4" gp="1" gs="1" spot="3" code="3" bats="R" throws="R" class="4" pos="ss" atpos="ss" playerId="8pj641pmumthke3z"> 
+      <hitting r="0" h="0" ab="2" rbi="0" bb="1" sb="1" cs="1" so="1"></hitting>  
+      <fielding po="4" a="0" e="0"></fielding>  
+      <hsitsummary rcherr="1"></hsitsummary>  
+      <hsituation context="scorepos" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation pitcher="M. Bergan" context="vspitcher" ab="1" r="0" rcherr="1" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation context="vsright" bb="1" cs="1" ab="2" r="0" rcherr="1" h="0" rbi="0" so="1" out="2" sb="1"></hsituation>  
+      <hsituation context="runners" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation spot="3" context="byspot" bb="1" cs="1" ab="2" r="0" rcherr="1" h="0" rbi="0" so="1" out="2" sb="1"></hsituation>  
+      <hsituation pos="ss" context="bypos" bb="1" cs="1" ab="2" r="0" rcherr="1" h="0" rbi="0" so="1" out="2" sb="1"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" bb="1" ab="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" rcherr="1" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <fsituation pos="ss" context="bypos" a="0" e="0" po="4"></fsituation> 
+    </player>  
+    <player name="M. Snyder" shortname="M. Snyder" uni="6" gp="1" gs="1" spot="4" code="4" bats="R" throws="R" class="8" pos="1b" atpos="1b" playerId="p4t6plc7wpj69yel"> 
+      <hitting r="0" h="0" ab="3" rbi="0" so="1" ground="1" fly="1"></hitting>  
+      <fielding po="7" a="0" e="0"></fielding>  
+      <hsitsummary fly="1" ground="1" advops="0,2" w2outs="0,1" wrbiops="0,2" wrunners="0,2" rbi3rd="0,1"></hsitsummary>  
+      <hsituation context="scorepos" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation pitcher="M. Bergan" context="vspitcher" ab="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation pos="1b" context="bypos" ab="3" r="0" fly="1" h="0" rbi="0" ground="1" so="1" out="3"></hsituation>  
+      <hsituation context="vsright" ab="3" r="0" fly="1" h="0" rbi="0" ground="1" so="1" out="3"></hsituation>  
+      <hsituation context="runners" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation spot="4" context="byspot" ab="3" r="0" fly="1" h="0" rbi="0" ground="1" so="1" out="3"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <fsituation pos="1b" context="bypos" a="0" e="0" po="7"></fsituation> 
+    </player>  
+    <player name="E. Bedgood" shortname="E. Bedgood" uni="11" gp="1" gs="1" spot="5" code="5" bats="R" throws="R" class="2" pos="dh" atpos="dh" playerId="4z89x8pd3qieb5hx"> 
+      <hitting r="0" h="1" ab="3" rbi="0" ground="1" fly="1"></hitting>  
+      <fielding po="0" a="0" e="0"></fielding>  
+      <hsitsummary fly="1" ground="1" lob="2" advops="0,1" leadoff="0,1" w2outs="1,2" wrbiops="0,1" wrunners="0,1"></hsitsummary>  
+      <hsituation pos="dh" context="bypos" ab="3" r="0" fly="1" h="1" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="scorepos" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="scorepos2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="M. Bergan" context="vspitcher" ab="1" r="0" h="1" rbi="0" out="0"></hsituation>  
+      <hsituation context="vsright" ab="3" r="0" fly="1" h="1" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation spot="5" context="byspot" ab="3" r="0" fly="1" h="1" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" h="1" rbi="0" ground="1" out="1"></hsituation> 
+    </player>  
+    <player name="P. Henry" shortname="P. Henry" uni="5" gp="1" gs="1" spot="6" code="6" bats="L" throws="R" class="2" pos="lf" atpos="lf" playerId="7ag3m4qchuz9mph9"> 
+      <hitting r="0" h="0" ab="2" rbi="0" bb="1" so="1" ground="1"></hitting>  
+      <fielding po="1" a="0" e="0"></fielding>  
+      <hsitsummary ground="1" advops="1,1" leadoff="0,1"></hsitsummary>  
+      <hsituation spot="6" context="byspot" bb="1" ab="2" r="0" h="0" rbi="0" ground="1" so="1" out="2"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="M. Bergan" context="vspitcher" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation context="vsright" bb="1" ab="2" r="0" h="0" rbi="0" ground="1" so="1" out="2"></hsituation>  
+      <hsituation context="runners" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation context="runners2" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation pos="lf" context="bypos" bb="1" ab="2" r="0" h="0" rbi="0" ground="1" so="1" out="2"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" h="0" rbi="0" ground="1" so="1" out="2"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="2" r="0" h="0" rbi="0" ground="1" so="1" out="2"></hsituation>  
+      <fsituation pos="lf" context="bypos" a="0" e="0" po="1"></fsituation> 
+    </player>  
+    <player name="G. Dennis" shortname="G. Dennis" uni="20" gp="1" gs="1" spot="7" code="7" bats="R" throws="R" class="4" pos="c" atpos="c" playerId="4rnxmpaeq1sx0zbq"> 
+      <hitting r="0" h="0" ab="2" rbi="0" hbp="1" so="1" fly="1" kl="1"></hitting>  
+      <fielding po="2" a="1" e="0" csb="1"></fielding>  
+      <hsitsummary fly="1" lob="2" advops="0,1" w2outs="0,2" wrbiops="0,1" wrunners="0,1"></hsitsummary>  
+      <hsituation spot="7" context="byspot" ab="2" kl="1" r="0" fly="1" hbp="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="scorepos" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="scorepos2" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation pitcher="M. Bergan" context="vspitcher" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation pos="c" context="bypos" ab="2" kl="1" r="0" fly="1" hbp="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="vsright" ab="2" kl="1" r="0" fly="1" hbp="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="runners" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="runners2" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="empty" ab="1" r="0" fly="1" hbp="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="1" r="0" fly="1" hbp="1" h="0" rbi="0" out="1"></hsituation>  
+      <fsituation pos="c" context="bypos" a="1" csb="1" e="0" po="2"></fsituation> 
+    </player>  
+    <player name="J. Bogard" shortname="J. Bogard" uni="8" gp="1" gs="1" spot="8" code="8" bats="L" throws="L" class="1" pos="rf" atpos="rf" playerId="4zaasruw2lvxvnyb"> 
+      <hitting r="0" h="0" ab="3" rbi="0" so="2" fly="1"></hitting>  
+      <fielding po="1" a="0" e="0"></fielding>  
+      <hsitsummary fly="1" advops="0,1" leadoff="0,2" wrunners="0,1"></hsitsummary>  
+      <hsituation spot="8" context="byspot" ab="3" r="0" fly="1" h="0" rbi="0" so="2" out="3"></hsituation>  
+      <hsituation context="leadoff" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="vsright" ab="3" r="0" fly="1" h="0" rbi="0" so="2" out="3"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation pos="rf" context="bypos" ab="3" r="0" fly="1" h="0" rbi="0" so="2" out="3"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" ab="2" r="0" h="0" rbi="0" so="2" out="2"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation pitcher="L. Miller" context="vspitcher" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <fsituation pos="rf" context="bypos" a="0" e="0" po="1"></fsituation> 
+    </player>  
+    <player name="M. Koszewski" shortname="M. Koszewski" uni="26" gp="1" gs="1" spot="9" code="9" bats="L" throws="L" class="RS Fr" pos="cf" atpos="cf" playerId="6oajzffoc15n482l"> 
+      <hitting r="0" h="0" ab="2" rbi="0" bb="1" so="1" fly="1"></hitting>  
+      <fielding po="1" a="0" e="0"></fielding>  
+      <hsitsummary fly="1" advops="1,1"></hsitsummary>  
+      <hsituation spot="9" context="byspot" bb="1" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="vsright" bb="1" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation pos="cf" context="bypos" bb="1" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation context="runners" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation context="runners2" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation pitcher="T. Ochs" context="vspitcher" bb="1" ab="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" fly="1" h="0" rbi="0" so="1" out="2"></hsituation>  
+      <hsituation pitcher="L. Miller" context="vspitcher" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <fsituation pos="cf" context="bypos" a="0" e="0" po="1"></fsituation> 
+    </player>  
+    <player name="C. Fries" shortname="C. Fries" uni="23" gp="1" gs="1" spot="10" code="10" bats="R" throws="R" class="4" pos="p" atpos="p" playerId="8niwzzr386lor6mn"> 
+      <hitting r="0" h="0" ab="0" rbi="0"></hitting>  
+      <fielding po="0" a="0" e="0" csb="1"></fielding>  
+      <hsitsummary></hsitsummary>  
+      <pitching appear="1" ip="5.0" gs="1" ab="17" bb="3" bf="22" er="3" fly="6" ground="6" h="5" kl="2" r="3" sfa="2" so="2" wp="1" pitches="65" loss="1-1" strikes="41"></pitching>  
+      <psitsummary fly="6" ground="6" picked="0" leadoff="1,5" wrunners="2,5" vsleft="1,6" w2outs="3,8" pitches="65" strikes="41"></psitsummary>  
+      <fsituation pos="p" context="bypos" a="0" csb="1" e="0" po="0"></fsituation>  
+      <psituation context="scorepos2" bb="0" ab="2" r="0" fly="1" bf="2" ip="0.1" h="1" wp="1" so="0" er="0"></psituation>  
+      <psituation inn="5" context="byinn" bb="0" ab="3" r="0" fly="1" bf="3" ip="1.0" h="0" ground="2" so="0" er="0"></psituation>  
+      <psituation context="vsleft" bb="0" ab="7" kl="1" r="0" fly="3" bf="7" ip="2.0" h="1" ground="2" so="1" er="0"></psituation>  
+      <psituation inn="2" context="byinn" bb="1" ab="5" r="1" fly="1" bf="6" ip="1.0" h="2" wp="1" ground="2" so="0" er="1"></psituation>  
+      <psituation inn="1" context="byinn" bb="2" ab="4" r="2" fly="2" bf="6" ip="1.0" h="1" ground="1" so="0" er="2"></psituation>  
+      <psituation inn="4" context="byinn" bb="0" ab="4" kl="1" r="0" fly="1" csb="1" bf="4" ip="1.0" h="1" so="1" er="0"></psituation>  
+      <psituation context="vsright" bb="3" ab="13" kl="1" bf="16" ip="3.0" h="4" er="0" r="0" fly="3" csb="1" wp="1" ground="4" so="1"></psituation>  
+      <psituation inn="3" context="byinn" bb="0" ab="4" kl="1" r="0" fly="1" bf="4" ip="1.0" h="1" ground="1" so="1" er="0"></psituation>  
+      <psituation context="runners" bb="2" ab="8" r="0" fly="3" csb="1" bf="10" ip="2.0" h="2" wp="1" ground="2" so="0" er="0"></psituation>  
+      <psituation context="empty" bb="1" ab="12" kl="2" r="0" fly="3" bf="13" ip="3.0" h="3" ground="4" so="2" er="0"></psituation>  
+      <psituation context="scorepos" bb="0" ab="5" r="0" fly="3" bf="5" ip="1.0" h="2" wp="1" so="0" er="0"></psituation>  
+      <psituation context="leadoff" bb="1" ab="4" r="0" fly="2" bf="5" ip="1.1" h="0" ground="2" so="0" er="0"></psituation>  
+      <psituation context="runners2" bb="1" ab="4" r="0" fly="1" bf="5" ip="1.0" h="1" wp="1" ground="2" so="0" er="0"></psituation> 
+    </player>  
+    <player name="Z. Gutermuth" shortname="Z. Gutermuth" uni="19" gp="1" sub="1" spot="10" code="10" bats="L" throws="L" class="1" pos="p" atpos="p" playerId="20h7iiocedxzu2ak"> 
+      <hitting r="0" h="0" ab="0" rbi="0"></hitting>  
+      <fielding po="0" a="0" e="0"></fielding>  
+      <hsitsummary></hsitsummary>  
+      <pitching appear="2" ip="1.0" ab="4" bf="4" fly="1" ground="2" h="1" pitches="11" strikes="7"></pitching>  
+      <psitsummary fly="1" ground="2" picked="0" leadoff="0,1" wrunners="0,2" vsleft="0,2" w2outs="0,1" pitches="11" strikes="7"></psitsummary>  
+      <psituation context="scorepos" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation context="scorepos2" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation context="leadoff" bb="0" ab="1" r="0" bf="1" ip="0.1" h="0" ground="1" so="0" er="0"></psituation>  
+      <psituation inn="6" context="byinn" bb="0" ab="4" r="0" fly="1" bf="4" ip="1.0" h="1" ground="2" so="0" er="0"></psituation>  
+      <psituation context="vsleft" bb="0" ab="2" r="0" bf="2" ip="0.2" h="0" ground="2" so="0" er="0"></psituation>  
+      <psituation context="vsright" bb="0" ab="2" r="0" fly="1" bf="2" ip="0.1" h="1" so="0" er="0"></psituation>  
+      <psituation context="runners" bb="0" ab="2" r="0" fly="1" bf="2" ip="0.2" h="0" ground="1" so="0" er="0"></psituation>  
+      <psituation context="runners2" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation context="empty" bb="0" ab="2" r="0" bf="2" ip="0.1" h="1" ground="1" so="0" er="0"></psituation> 
+    </player>  
+    <player name="D. Switzer" shortname="D. Switzer" uni="33" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"></player>  
+    <player name="B. Brown" shortname="B. Brown" uni="78" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="Graduated Senior"></player>  
+    <player name="E. Tencza" shortname="E. Tencza" uni="17" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="A. Scherer" shortname="A. Scherer" uni="99" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="RS Jr"></player>  
+    <player name="J. Harris" shortname="J. Harris" uni="16" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="T. Norris" shortname="T. Norris" uni="34" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="8"></player>  
+    <player name="M. Sweeney" shortname="M. Sweeney" uni="22" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="1"></player>  
+    <player name="N. Yeager" shortname="N. Yeager" uni="14" gp="0" pos="" spot="0" code="" bats="L" throws="R" class="2"></player>  
+    <player name="B. Daniels" shortname="B. Daniels" uni="25" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="2"></player>  
+    <player name="J. Schaper" shortname="J. Schaper" uni="30" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"></player>  
+    <player name="I. Craigie" shortname="I. Craigie" uni="21" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"></player>  
+    <player name="G. Kim" shortname="G. Kim" uni="31" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="8"></player>  
+    <player name="J. Morgan" shortname="J. Morgan" uni="79" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="1"></player>  
+    <player name="C. Fitzpatri" shortname="C. Fitzpatri" uni="12" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"></player>  
+    <player name="T. Yotkewich" shortname="T. Yotkewich" uni="18" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"></player>  
+    <player name="J. Dannelley" shortname="J. Dannelley" uni="7" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="Z. Hatcher" shortname="Z. Hatcher" uni="1" gp="0" pos="" spot="0" code="" bats="L" throws="R" class="1"></player> 
+  </team>  
+  <team vh="H" code="plb15" id="REX BASE" name="REX Baseball" record="27-15"> 
+    <linescore line="2,1,0,0,0,0,X" runs="3" hits="6" errs="3" lob="5"> 
+      <lineinn inn="1" score="2"></lineinn>  
+      <lineinn inn="2" score="1"></lineinn>  
+      <lineinn inn="3" score="0"></lineinn>  
+      <lineinn inn="4" score="0"></lineinn>  
+      <lineinn inn="5" score="0"></lineinn>  
+      <lineinn inn="6" score="0"></lineinn>  
+      <lineinn inn="7" score="X"></lineinn> 
+    </linescore>  
+    <starters> 
+      <starter spot="1" name="P. Bouck" uni="14" pos="ss"></starter>  
+      <starter spot="2" name="J. Schaffer" uni="7" pos="cf"></starter>  
+      <starter spot="3" name="A. Brunson" uni="32" pos="dh"></starter>  
+      <starter spot="4" name="D. Miller" uni="33" pos="rf"></starter>  
+      <starter spot="5" name="A. Beck" uni="38" pos="lf"></starter>  
+      <starter spot="6" name="K. Putnam" uni="22" pos="3b"></starter>  
+      <starter spot="7" name="M. White" uni="4" pos="1b"></starter>  
+      <starter spot="8" name="A. Smith" uni="6" pos="c"></starter>  
+      <starter spot="9" name="K. Lassen" uni="2" pos="2b"></starter>  
+      <starter spot="10" name="T. Ochs" uni="21" pos="p"></starter> 
+    </starters>  
+    <batords> 
+      <batord spot="1" name="P. Bouck" uni="14" pos="ss"></batord>  
+      <batord spot="2" name="J. Schaffer" uni="7" pos="cf"></batord>  
+      <batord spot="3" name="A. Brunson" uni="32" pos="dh"></batord>  
+      <batord spot="4" name="D. Miller" uni="33" pos="rf"></batord>  
+      <batord spot="5" name="A. Beck" uni="38" pos="lf"></batord>  
+      <batord spot="6" name="K. Putnam" uni="22" pos="3b"></batord>  
+      <batord spot="7" name="M. White" uni="4" pos="1b"></batord>  
+      <batord spot="8" name="A. Smith" uni="6" pos="c"></batord>  
+      <batord spot="9" name="K. Lassen" uni="2" pos="2b"></batord>  
+      <batord spot="10" name="L. Miller" uni="3" pos="p"></batord> 
+    </batords>  
+    <totals> 
+      <hitting ab="21" r="3" h="6" rbi="3" double="0" triple="0" hr="0" bb="3" sb="0" cs="1" hbp="0" sh="0" sf="2" so="2" gdp="0" ibb="0" picked="0" ground="8" fly="7" kl="2" hitdp="0" hittp="0"></hitting>  
+      <fielding po="21" a="5" e="3" pb="0" ci="0" csb="1" sba="2"></fielding>  
+      <hsitsummary adv="3" fly="7" ground="8" lob="5" rchfc="1" rbi-2out="1" vsleft="1,4" advops="7,11" leadoff="1,6" pinchhit="0,0" w2outs="3,9" wloaded="0,0" wrbiops="2,4" wrunners="2,7" rbi3rd="2,1"></hsitsummary>  
+      <pitching ip="7.0" ab="25" bb="3" bf="29" bk="0" double="0" er="1" fly="7" ground="4" h="3" hbp="1" hr="1" ibb="0" kl="3" r="1" so="9" triple="0" wp="0" picked="0" sha="0" sfa="0" gdp="0"></pitching>  
+      <psitsummary fly="7" ground="4" leadoff="2,7" wrunners="0,8" vsleft="1,11" w2outs="2,9" pitches="104" strikes="64"></psitsummary> 
+    </totals>  
+    <player name="P. Bouck" shortname="P. Bouck" uni="14" gp="1" gs="1" spot="1" code="1" bats="R" throws="R" class="1" pos="ss" atpos="ss" playerId="sm3krdium6ty4qmh"> 
+      <hitting r="1" h="0" ab="1" rbi="0" bb="2" so="1" kl="1"></hitting>  
+      <fielding po="1" a="2" e="0"></fielding>  
+      <hsitsummary advops="1,1" leadoff="1,1" w2outs="0,1"></hsitsummary>  
+      <hsituation context="leadoff" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" bb="2" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation spot="1" context="byspot" bb="2" ab="1" kl="1" r="1" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="vsright" bb="2" ab="1" kl="1" r="1" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="runners" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation pos="ss" context="bypos" bb="2" ab="1" kl="1" r="1" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <hsituation context="runners2" bb="1" ab="0" r="0" h="0" rbi="0" out="0"></hsituation>  
+      <hsituation context="empty" bb="1" ab="1" kl="1" r="0" h="0" rbi="0" so="1" out="1"></hsituation>  
+      <fsituation pos="ss" context="bypos" a="2" e="0" po="1"></fsituation> 
+    </player>  
+    <player name="J. Schaffer" shortname="J. Schaffer" uni="7" gp="1" gs="1" spot="2" code="2" bats="R" throws="R" class="RS Sr" pos="cf" atpos="cf" playerId="zcc3kbcitlo8tgue"> 
+      <hitting r="1" h="1" ab="2" rbi="1" bb="1" ground="1"></hitting>  
+      <fielding po="1" a="0" e="0"></fielding>  
+      <hsitsummary ground="1" rbi-2out="1" advops="2,2" leadoff="0,1" w2outs="1,1" wrbiops="1,1" wrunners="1,1"></hsitsummary>  
+      <hsituation context="scorepos" ab="1" r="0" h="1" rbi="1" out="0"></hsituation>  
+      <hsituation context="scorepos2" ab="1" r="0" h="1" rbi="1" out="0"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" bb="1" ab="2" r="0" h="1" rbi="1" ground="1" out="1"></hsituation>  
+      <hsituation context="vsright" bb="1" ab="2" r="1" h="1" rbi="1" ground="1" out="1"></hsituation>  
+      <hsituation pos="cf" context="bypos" bb="1" ab="2" r="1" h="1" rbi="1" ground="1" out="1"></hsituation>  
+      <hsituation spot="2" context="byspot" bb="1" ab="2" r="1" h="1" rbi="1" ground="1" out="1"></hsituation>  
+      <hsituation context="runners" bb="1" ab="1" r="0" h="1" rbi="1" out="0"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" h="1" rbi="1" out="0"></hsituation>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <fsituation pos="cf" context="bypos" a="0" e="0" po="1"></fsituation> 
+    </player>  
+    <player name="A. Brunson" shortname="A. Brunson" uni="32" gp="1" gs="1" spot="3" code="3" bats="R" throws="R" class="8" pos="dh" atpos="dh" playerId="u4x9ftoo2ubf4awt"> 
+      <hitting r="0" h="0" ab="2" rbi="0" sf="1" ground="1" fly="2"></hitting>  
+      <fielding po="0" a="0" e="0"></fielding>  
+      <hsitsummary adv="1" fly="2" ground="1" lob="2" advops="1,2" w2outs="0,1" wrbiops="0,1" wrunners="0,1"></hsitsummary>  
+      <hsituation pos="dh" context="bypos" ab="3" r="0" fly="2" sf="1" h="0" rbi="0" ground="1" out="3"></hsituation>  
+      <hsituation context="scorepos" ab="2" r="0" fly="2" sf="1" h="0" rbi="0" out="2"></hsituation>  
+      <hsituation context="scorepos2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="3" r="0" fly="2" sf="1" h="0" rbi="0" ground="1" out="3"></hsituation>  
+      <hsituation context="vsright" ab="3" r="0" fly="2" sf="1" h="0" rbi="0" ground="1" out="3"></hsituation>  
+      <hsituation context="runners" ab="2" r="0" fly="2" sf="1" h="0" rbi="0" out="2"></hsituation>  
+      <hsituation spot="3" context="byspot" ab="3" r="0" fly="2" sf="1" h="0" rbi="0" ground="1" out="3"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation> 
+    </player>  
+    <player name="D. Miller" shortname="D. Miller" uni="33" gp="1" gs="1" spot="4" code="4" bats="L" throws="R" class="Senior" pos="rf" atpos="rf" playerId="q9o4bkhbiyo4u5jt"> 
+      <hitting r="0" h="1" ab="3" rbi="1" fly="2"></hitting>  
+      <fielding po="2" a="0" e="0"></fielding>  
+      <hsitsummary fly="2" advops="1,1" leadoff="0,1" w2outs="0,1" wrbiops="1,1" wrunners="1,1" rbi3rd="1,1"></hsitsummary>  
+      <hsituation context="scorepos" ab="1" r="0" h="1" rbi="1" out="0"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="3" r="0" fly="2" h="1" rbi="1" out="2"></hsituation>  
+      <hsituation context="vsright" ab="3" r="0" fly="2" h="1" rbi="1" out="2"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" h="1" rbi="1" out="0"></hsituation>  
+      <hsituation pos="rf" context="bypos" ab="3" r="0" fly="2" h="1" rbi="1" out="2"></hsituation>  
+      <hsituation spot="4" context="byspot" ab="3" r="0" fly="2" h="1" rbi="1" out="2"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" fly="2" h="0" rbi="0" out="2"></hsituation>  
+      <fsituation pos="rf" context="bypos" a="0" e="0" po="2"></fsituation> 
+    </player>  
+    <player name="A. Beck" shortname="A. Beck" uni="38" gp="1" gs="1" spot="5" code="5" bats="L" throws="R" class="Graduated Sr" pos="lf" atpos="lf" playerId="jbo59p89ia3a99lx"> 
+      <hitting r="0" h="0" ab="2" rbi="1" sf="1" so="1" ground="1" fly="1" kl="1"></hitting>  
+      <fielding po="0" a="0" e="0"></fielding>  
+      <hsitsummary adv="1" fly="1" ground="1" vsleft="0,1" advops="1,1" leadoff="0,1" rbi3rd="1,0"></hsitsummary>  
+      <hsituation context="scorepos" ab="1" r="0" fly="1" sf="1" h="0" rbi="1" out="1"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="Z. Gutermuth" context="vspitcher" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="2" kl="1" r="0" fly="1" sf="1" h="0" rbi="1" so="1" out="2"></hsituation>  
+      <hsituation context="vsleft" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="vsright" ab="2" kl="1" r="0" fly="1" sf="1" h="0" rbi="1" so="1" out="2"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" fly="1" sf="1" h="0" rbi="1" out="1"></hsituation>  
+      <hsituation pos="lf" context="bypos" ab="3" kl="1" r="0" fly="1" sf="1" h="0" rbi="1" ground="1" so="1" out="3"></hsituation>  
+      <hsituation spot="5" context="byspot" ab="3" kl="1" r="0" fly="1" sf="1" h="0" rbi="1" ground="1" so="1" out="3"></hsituation>  
+      <hsituation context="empty" ab="2" kl="1" r="0" h="0" rbi="0" ground="1" so="1" out="2"></hsituation> 
+    </player>  
+    <player name="K. Putnam" shortname="K. Putnam" uni="22" gp="1" gs="1" spot="6" code="6" bats="R" throws="R" class="4" pos="3b" atpos="3b" playerId="9sqrju3lilyt42sx"> 
+      <hitting r="0" h="2" ab="3" rbi="0" ground="1"></hitting>  
+      <fielding po="2" a="1" e="1"></fielding>  
+      <hsitsummary ground="1" lob="1" vsleft="1,1" advops="0,1" w2outs="1,2" wrunners="0,1"></hsitsummary>  
+      <hsituation spot="6" context="byspot" ab="3" r="0" h="2" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation pitcher="Z. Gutermuth" context="vspitcher" ab="1" r="0" h="1" rbi="0" out="0"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="2" r="0" h="1" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="vsleft" ab="1" r="0" h="1" rbi="0" out="0"></hsituation>  
+      <hsituation pos="3b" context="bypos" ab="3" r="0" h="2" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="vsright" ab="2" r="0" h="1" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" h="2" rbi="0" out="0"></hsituation>  
+      <fsituation pos="3b" context="bypos" a="1" e="1" po="2"></fsituation> 
+    </player>  
+    <player name="M. White" shortname="M. White" uni="4" gp="1" gs="1" spot="7" code="7" bats="L" throws="L" class="4" pos="1b" atpos="1b" playerId="venyas5bnldriryg"> 
+      <hitting r="0" h="0" ab="3" rbi="0" ground="3"></hitting>  
+      <fielding po="5" a="0" e="0"></fielding>  
+      <hsitsummary rchfc="1" adv="1" ground="3" lob="1" vsleft="0,1" advops="1,2" leadoff="0,1" w2outs="0,1" wrunners="0,2"></hsitsummary>  
+      <hsituation spot="7" context="byspot" ab="3" rchfc="1" r="0" h="0" rbi="0" ground="3" out="2"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="Z. Gutermuth" context="vspitcher" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="2" rchfc="1" r="0" h="0" rbi="0" ground="2" out="1"></hsituation>  
+      <hsituation context="vsleft" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <hsituation pos="1b" context="bypos" ab="3" rchfc="1" r="0" h="0" rbi="0" ground="3" out="2"></hsituation>  
+      <hsituation context="vsright" ab="2" rchfc="1" r="0" h="0" rbi="0" ground="2" out="1"></hsituation>  
+      <hsituation context="runners" ab="2" rchfc="1" r="0" h="0" rbi="0" ground="2" out="1"></hsituation>  
+      <hsituation context="runners2" ab="1" rchfc="1" r="0" h="0" rbi="0" ground="1" out="0"></hsituation>  
+      <hsituation context="empty" ab="1" r="0" h="0" rbi="0" ground="1" out="1"></hsituation>  
+      <fsituation pos="1b" context="bypos" a="0" e="0" po="5"></fsituation> 
+    </player>  
+    <player name="A. Smith" shortname="A. Smith" uni="6" gp="1" gs="1" spot="8" code="8" bats="R" throws="R" class="8" pos="c" atpos="c" playerId="dc805w297zxm73te"> 
+      <hitting r="0" h="0" ab="3" rbi="0" ground="1" fly="2"></hitting>  
+      <fielding po="9" a="1" e="1" csb="1" sba="2"></fielding>  
+      <hsitsummary fly="2" ground="1" lob="1" vsleft="0,1" advops="0,1" leadoff="0,1" w2outs="0,1" wrbiops="0,1" wrunners="0,1"></hsitsummary>  
+      <hsituation spot="8" context="byspot" ab="3" r="0" fly="2" h="0" rbi="0" ground="1" out="3"></hsituation>  
+      <hsituation context="scorepos" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="scorepos2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="leadoff" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="Z. Gutermuth" context="vspitcher" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="vsleft" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation pos="c" context="bypos" ab="3" r="0" fly="2" h="0" rbi="0" ground="1" out="3"></hsituation>  
+      <hsituation context="vsright" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"></hsituation>  
+      <hsituation context="runners" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="runners2" ab="1" r="0" fly="1" h="0" rbi="0" out="1"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" fly="1" h="0" rbi="0" ground="1" out="2"></hsituation>  
+      <fsituation pos="c" context="bypos" a="1" sba="2" csb="1" e="1" po="9"></fsituation> 
+    </player>  
+    <player name="K. Lassen" shortname="K. Lassen" uni="2" gp="1" gs="1" spot="9" code="9" bats="R" throws="R" class="2" pos="2b" atpos="2b" playerId="1syndq8gscvlykfe"> 
+      <hitting r="1" h="2" ab="2" rbi="0" cs="1"></hitting>  
+      <fielding po="1" a="1" e="0"></fielding>  
+      <hsitsummary w2outs="1,1"></hsitsummary>  
+      <hsituation spot="9" context="byspot" cs="1" ab="2" r="1" h="2" rbi="0" out="1"></hsituation>  
+      <hsituation pitcher="C. Fries" context="vspitcher" ab="2" r="0" h="2" rbi="0" out="0"></hsituation>  
+      <hsituation pos="2b" context="bypos" cs="1" ab="2" r="1" h="2" rbi="0" out="1"></hsituation>  
+      <hsituation context="vsright" cs="1" ab="2" r="1" h="2" rbi="0" out="1"></hsituation>  
+      <hsituation context="empty" ab="2" r="0" h="2" rbi="0" out="0"></hsituation>  
+      <fsituation pos="2b" context="bypos" a="1" e="0" po="1"></fsituation> 
+    </player>  
+    <player name="T. Ochs" shortname="T. Ochs" uni="21" gp="1" gs="1" spot="10" code="10" bats="B" throws="R" class="1" pos="p" atpos="p" playerId="84eqbrrnc402i5j4"> 
+      <hitting r="0" h="0" ab="0" rbi="0"></hitting>  
+      <fielding po="0" a="0" e="1" sba="1"></fielding>  
+      <hsitsummary></hsitsummary>  
+      <pitching appear="1" ip="5.0" gs="1" ab="16" bb="2" bf="19" er="0" fly="4" ground="4" h="0" hbp="1" kl="2" r="0" so="7" pitches="69" win="1-0" strikes="43"></pitching>  
+      <psitsummary fly="4" ground="4" picked="0" leadoff="1,5" wrunners="0,5" vsleft="0,8" w2outs="0,5" pitches="69" strikes="43"></psitsummary>  
+      <fsituation pos="p" context="bypos" a="0" sba="1" e="1" po="0"></fsituation>  
+      <psituation context="scorepos2" bb="0" ab="2" r="0" fly="1" bf="2" ip="0.2" h="0" ground="1" so="0" er="0"></psituation>  
+      <psituation inn="5" context="byinn" bb="0" ab="3" kl="1" r="0" bf="3" ip="1.0" h="0" so="3" er="0"></psituation>  
+      <psituation context="vsleft" bb="1" ab="8" kl="1" r="0" bf="9" ip="2.1" h="0" ground="2" so="5" er="0"></psituation>  
+      <psituation inn="2" context="byinn" bb="1" ab="3" r="0" bf="5" ip="1.0" hbp="1" h="0" ground="2" so="1" er="0"></psituation>  
+      <psituation inn="1" context="byinn" bb="1" ab="4" r="0" fly="3" bf="5" ip="1.0" h="0" so="0" er="0"></psituation>  
+      <psituation inn="4" context="byinn" bb="0" ab="3" r="0" fly="1" bf="3" ip="1.0" h="0" ground="1" so="1" er="0"></psituation>  
+      <psituation context="vsright" bb="1" ab="8" kl="1" r="0" fly="4" bf="10" ip="2.2" hbp="1" h="0" ground="2" so="2" er="0"></psituation>  
+      <psituation inn="3" context="byinn" bb="0" ab="3" kl="1" r="0" bf="3" ip="1.0" h="0" ground="1" so="2" er="0"></psituation>  
+      <psituation context="runners" bb="2" ab="5" r="0" fly="3" bf="7" ip="1.2" h="0" ground="1" so="1" er="0"></psituation>  
+      <psituation context="empty" bb="0" ab="11" kl="2" r="0" fly="1" bf="12" ip="3.1" hbp="1" h="0" ground="3" so="6" er="0"></psituation>  
+      <psituation context="scorepos" bb="1" ab="3" r="0" fly="2" bf="4" ip="1.0" h="0" ground="1" so="0" er="0"></psituation>  
+      <psituation context="leadoff" bb="0" ab="5" kl="1" r="0" bf="5" ip="1.1" h="0" ground="2" so="2" er="0"></psituation>  
+      <psituation context="runners2" bb="1" ab="2" r="0" fly="1" bf="3" ip="0.2" h="0" ground="1" so="0" er="0"></psituation> 
+    </player>  
+    <player name="M. Bergan" shortname="M. Bergan" uni="20" gp="1" sub="1" spot="10" code="10" bats="R" throws="R" class="2" pos="p" atpos="p" playerId="50nosadb863xrgvk"> 
+      <hitting r="0" h="0" ab="0" rbi="0"></hitting>  
+      <fielding po="0" a="0" e="0" csb="1" sba="1"></fielding>  
+      <hsitsummary></hsitsummary>  
+      <pitching appear="2" ip="1.0" ab="5" bb="1" bf="6" er="1" h="2" hr="1" kl="1" r="1" so="2" pitches="20" strikes="11"></pitching>  
+      <psitsummary fly="0" ground="0" picked="0" leadoff="1,1" wrunners="0,2" w2outs="1,2" pitches="20" strikes="11"></psitsummary>  
+      <fsituation pos="p" context="bypos" a="0" sba="1" csb="1" e="0" po="0"></fsituation>  
+      <psituation context="scorepos" bb="0" ab="3" kl="1" r="0" csb="1" bf="3" ip="1.0" h="0" so="2" er="0"></psituation>  
+      <psituation context="scorepos2" bb="0" ab="1" kl="1" r="0" bf="1" ip="0.1" h="0" so="1" er="0"></psituation>  
+      <psituation context="leadoff" bb="0" ab="1" r="0" bf="1" ip="0.0" h="1" hr="1" so="0" er="0"></psituation>  
+      <psituation inn="6" context="byinn" bb="1" ab="6" kl="1" r="1" csb="1" bf="7" ip="1.0" h="2" hr="1" so="2" er="1"></psituation>  
+      <psituation context="vsleft" bb="1" r="0" bf="1" ip="0.0" h="0" so="0" er="0"></psituation>  
+      <psituation context="vsright" bb="0" ab="6" kl="1" r="0" csb="1" bf="6" ip="1.0" h="2" hr="1" so="2" er="0"></psituation>  
+      <psituation context="runners" bb="1" ab="3" kl="1" r="0" csb="1" bf="4" ip="1.0" h="0" so="2" er="0"></psituation>  
+      <psituation context="runners2" bb="1" ab="1" kl="1" r="0" bf="2" ip="0.1" h="0" so="1" er="0"></psituation>  
+      <psituation context="empty" bb="0" ab="3" r="0" bf="3" ip="0.0" h="2" hr="1" so="0" er="0"></psituation> 
+    </player>  
+    <player name="L. Miller" shortname="L. Miller" uni="3" gp="1" sub="2" spot="10" code="10" bats="R" throws="R" class="8" pos="p" atpos="p" playerId="d13o81q9hq69y1qh"> 
+      <hitting r="0" h="0" ab="0" rbi="0"></hitting>  
+      <fielding po="0" a="0" e="0"></fielding>  
+      <hsitsummary></hsitsummary>  
+      <pitching appear="3" ip="1.0" ab="4" bf="4" fly="3" h="1" pitches="15" save="1" strikes="10"></pitching>  
+      <psitsummary fly="3" ground="0" picked="0" leadoff="0,1" wrunners="0,1" vsleft="1,3" w2outs="1,2" pitches="15" strikes="10"></psitsummary>  
+      <psituation context="leadoff" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation inn="7" context="byinn" bb="0" ab="4" r="0" fly="3" bf="4" ip="1.0" h="1" so="0" er="0"></psituation>  
+      <psituation context="vsleft" bb="0" ab="3" r="0" fly="2" bf="3" ip="0.2" h="1" so="0" er="0"></psituation>  
+      <psituation context="vsright" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation context="runners" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation context="runners2" bb="0" ab="1" r="0" fly="1" bf="1" ip="0.1" h="0" so="0" er="0"></psituation>  
+      <psituation context="empty" bb="0" ab="3" r="0" fly="2" bf="3" ip="0.2" h="1" so="0" er="0"></psituation> 
+    </player>  
+    <player name="C. Hicks" shortname="C. Hicks" uni="12" gp="0" pos="" spot="0" code="" bats="L" throws="R" class="RS So"></player>  
+    <player name="D. Zentko" shortname="D. Zentko" uni="37" gp="0" pos="" spot="0" code="" bats="R" throws="L" class="1"></player>  
+    <player name="A. Chao" shortname="A. Chao" uni="29" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="RS So"></player>  
+    <player name="D. Ecklar" shortname="D. Ecklar" uni="11" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="G. McClain" shortname="G. McClain" uni="26" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="Junior"></player>  
+    <player name="J. Young" shortname="J. Young" uni="17" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="N. June" shortname="N. June" uni="13" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="1"></player>  
+    <player name="K. Cortner" shortname="K. Cortner" uni="34" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="RS Fr"></player>  
+    <player name="T. Moniz-Wit" shortname="T. Moniz-Wit" uni="10" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"></player>  
+    <player name="R. Ciulla" shortname="R. Ciulla" uni="15" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="4"></player>  
+    <player name="J. Spencer" shortname="J. Spencer" uni="76" gp="0" pos="" spot="0" code="" bats="L" throws="L" class="2"></player>  
+    <player name="C. Johnson" shortname="C. Johnson" uni="28" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="B. Boxer" shortname="B. Boxer" uni="8" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="2"></player>  
+    <player name="A. Disla" shortname="A. Disla" uni="39" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"></player>  
+    <player name="W. Egger" shortname="W. Egger" uni="5" gp="0" pos="" spot="0" code="" bats="R" throws="R" class="1"></player> 
+  </team>  
+  <plays format="summary"> 
+    <inning number="1"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="1" outs="0" batter="N. Tucker" batprof="L" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="N. Tucker" action="E1" out="0" adv="1" tobase="1" rcherr="1" ab="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ab="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="p" name="T. Ochs" e="1"></fielder>  
+          <narrative text="N. Tucker reached first on an error by p."></narrative> 
+        </play>  
+        <play seq="2" outs="0" batter="D. Mize" batprof="R" pchprof="R" pitcher="T. Ochs" first="N. Tucker"> 
+          <batter name="D. Mize" action="F8" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="BKFBP" b="2" s="3"></pitches>  
+          <fielder pos="cf" name="J. Schaffer" po="1"></fielder>  
+          <narrative text="D. Mize flied out to cf."></narrative> 
+        </play>  
+        <play seq="3" outs="1" batter="T. Hondras" batprof="R" pchprof="R" pitcher="T. Ochs" first="N. Tucker"> 
+          <runner base="1" name="N. Tucker" action="SB E2" out="0" adv="2" tobase="3" sb="1"></runner>  
+          <pitcher name="T. Ochs" sba="1"></pitcher>  
+          <fielder pos="p" name="T. Ochs" sba="1"></fielder>  
+          <fielder pos="c" name="A. Smith" sba="1" e="1"></fielder>  
+          <narrative text="N. Tucker stole second, advanced to third on an error by c."></narrative> 
+        </play>  
+        <play seq="4" outs="1" batter="T. Hondras" batprof="R" pchprof="R" pitcher="T. Ochs" third="N. Tucker"> 
+          <batter name="T. Hondras" action="BB" out="0" adv="1" tobase="1" bb="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" bb="1"></pitcher>  
+          <pitches text="BBSBB" b="4" s="1"></pitches>  
+          <narrative text="T. Hondras walked."></narrative> 
+        </play>  
+        <play seq="5" outs="1" batter="M. Snyder" batprof="R" pchprof="R" pitcher="T. Ochs" first="T. Hondras" third="N. Tucker"> 
+          <batter name="M. Snyder" action="P3" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="KP" b="0" s="2"></pitches>  
+          <fielder pos="1b" name="M. White" po="1"></fielder>  
+          <narrative text="M. Snyder popped up to 1b."></narrative> 
+        </play>  
+        <play seq="6" outs="2" batter="E. Bedgood" batprof="R" pchprof="R" pitcher="T. Ochs" first="T. Hondras" third="N. Tucker"> 
+          <batter name="E. Bedgood" action="F9" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="rf" name="D. Miller" po="1"></fielder>  
+          <narrative text="E. Bedgood flied out to rf."></narrative> 
+        </play>  
+        <innsummary r="0" h="0" e="2" lob="2"></innsummary> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="7" outs="0" batter="P. Bouck" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="P. Bouck" action="BB" out="0" adv="1" tobase="1" bb="1"></batter>  
+          <pitcher name="C. Fries" bf="1" bb="1"></pitcher>  
+          <pitches text="BSBBB" b="4" s="1"></pitches>  
+          <narrative text="P. Bouck walked."></narrative> 
+        </play>  
+        <play seq="8" outs="0" batter="J. Schaffer" batprof="R" pchprof="R" pitcher="C. Fries" first="P. Bouck"> 
+          <batter name="J. Schaffer" action="BB" out="0" adv="1" tobase="1" bb="1"></batter>  
+          <runner base="1" name="P. Bouck" action="+" out="0" adv="1" tobase="2"></runner>  
+          <pitcher name="C. Fries" bf="1" bb="1"></pitcher>  
+          <pitches text="BFBFBB" b="4" s="2"></pitches>  
+          <narrative text="J. Schaffer walked; P. Bouck advanced to second."></narrative> 
+        </play>  
+        <play seq="9" outs="0" batter="A. Brunson" batprof="R" pchprof="R" pitcher="C. Fries" first="J. Schaffer" second="P. Bouck"> 
+          <batter name="A. Brunson" action="F9 SAC" out="1" adv="0" tobase="0" ab="1" flyout="1" sf="1"></batter>  
+          <runner base="2" name="P. Bouck" action="+" out="0" adv="1" tobase="3"></runner>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" flyout="1" sfa="1"></pitcher>  
+          <pitches text="KFP" b="0" s="3"></pitches>  
+          <fielder pos="rf" name="J. Bogard" po="1"></fielder>  
+          <narrative text="A. Brunson flied out to rf, SAC; P. Bouck advanced to third."></narrative> 
+        </play>  
+        <play seq="10" outs="1" batter="D. Miller" batprof="L" pchprof="R" pitcher="C. Fries" first="J. Schaffer" third="P. Bouck"> 
+          <batter name="D. Miller" action="1B 9 RBI1" out="0" adv="1" tobase="1" ab="1" h="1" rbi="1"></batter>  
+          <runner base="1" name="J. Schaffer" action="++" out="0" adv="2" tobase="3"></runner>  
+          <runner base="3" name="P. Bouck" action="+" out="0" adv="1" tobase="4" scored="1"></runner>  
+          <pitcher name="C. Fries" bf="1" ab="1" h="1" r="1" er="1"></pitcher>  
+          <pitches text="FSP" b="0" s="3"></pitches>  
+          <narrative text="D. Miller singled to right field, RBI; J. Schaffer advanced to third; P. Bouck scored."></narrative> 
+        </play>  
+        <play seq="11" outs="1" batter="A. Beck" batprof="L" pchprof="R" pitcher="C. Fries" first="D. Miller" third="J. Schaffer"> 
+          <batter name="A. Beck" action="F7 SAC RBI1" out="1" adv="0" tobase="0" ab="1" flyout="1" sf="1" rbi="1"></batter>  
+          <runner base="3" name="J. Schaffer" action="+" out="0" adv="1" tobase="4" scored="1"></runner>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" flyout="1" sfa="1" r="1" er="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="lf" name="P. Henry" po="1"></fielder>  
+          <narrative text="A. Beck flied out to lf, SAC, RBI; J. Schaffer scored."></narrative> 
+        </play>  
+        <play seq="12" outs="2" batter="K. Putnam" batprof="R" pchprof="R" pitcher="C. Fries" first="D. Miller"> 
+          <batter name="K. Putnam" action="43" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="KP" b="0" s="2"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <fielder pos="2b" name="N. Tucker" po="0" a="1"></fielder>  
+          <narrative text="K. Putnam grounded out to 2b."></narrative> 
+        </play>  
+        <innsummary r="2" h="1" e="0" lob="1"></innsummary> 
+      </batting> 
+    </inning>  
+    <inning number="2"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="13" outs="0" batter="P. Henry" batprof="L" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="P. Henry" action="63" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="BFBSBFP" b="3" s="4"></pitches>  
+          <fielder pos="1b" name="M. White" po="1"></fielder>  
+          <fielder pos="ss" name="P. Bouck" po="0" a="1"></fielder>  
+          <narrative text="P. Henry grounded out to ss."></narrative> 
+        </play>  
+        <play seq="14" outs="1" batter="G. Dennis" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="G. Dennis" action="HP" out="0" adv="1" tobase="1" hbp="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" hbp="1"></pitcher>  
+          <pitches text="H" b="1" s="0"></pitches>  
+          <narrative text="G. Dennis hit by pitch."></narrative> 
+        </play>  
+        <play seq="15" outs="1" batter="J. Bogard" batprof="L" pchprof="R" pitcher="T. Ochs" first="G. Dennis"> 
+          <batter name="J. Bogard" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1"></pitcher>  
+          <pitches text="KFFS" b="0" s="4"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="J. Bogard struck out swinging."></narrative> 
+        </play>  
+        <play seq="16" outs="2" batter="M. Koszewski" batprof="L" pchprof="R" pitcher="T. Ochs" first="G. Dennis"> 
+          <batter name="M. Koszewski" action="BB" out="0" adv="1" tobase="1" bb="1"></batter>  
+          <runner base="1" name="G. Dennis" action="+" out="0" adv="1" tobase="2"></runner>  
+          <pitcher name="T. Ochs" bf="1" bb="1"></pitcher>  
+          <pitches text="BKBBB" b="4" s="1"></pitches>  
+          <narrative text="M. Koszewski walked; G. Dennis advanced to second."></narrative> 
+        </play>  
+        <play seq="17" outs="2" batter="N. Tucker" batprof="L" pchprof="R" pitcher="T. Ochs" first="M. Koszewski" second="G. Dennis"> 
+          <batter name="N. Tucker" action="63" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="BBBKSP" b="3" s="3"></pitches>  
+          <fielder pos="1b" name="M. White" po="1"></fielder>  
+          <fielder pos="ss" name="P. Bouck" po="0" a="1"></fielder>  
+          <narrative text="N. Tucker grounded out to ss."></narrative> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="2"></innsummary> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="18" outs="0" batter="M. White" batprof="L" pchprof="R" pitcher="C. Fries"> 
+          <batter name="M. White" action="43" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="BKP" b="1" s="2"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <fielder pos="2b" name="N. Tucker" po="0" a="1"></fielder>  
+          <narrative text="M. White grounded out to 2b."></narrative> 
+        </play>  
+        <play seq="19" outs="1" batter="A. Smith" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="A. Smith" action="53" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <fielder pos="3b" name="D. Mize" po="0" a="1"></fielder>  
+          <narrative text="A. Smith grounded out to 3b."></narrative> 
+        </play>  
+        <play seq="20" outs="2" batter="K. Lassen" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="K. Lassen" action="1B 8" out="0" adv="1" tobase="1" ab="1" h="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ab="1" h="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <narrative text="K. Lassen singled to center field."></narrative> 
+        </play>  
+        <play seq="21" outs="2" batter="P. Bouck" batprof="R" pchprof="R" pitcher="C. Fries" first="K. Lassen"> 
+          <batter name="P. Bouck" action="BB" out="0" adv="1" tobase="1" bb="1"></batter>  
+          <runner base="1" name="K. Lassen" action="+" out="0" adv="1" tobase="2"></runner>  
+          <pitcher name="C. Fries" bf="1" bb="1"></pitcher>  
+          <pitches text="BBBB" b="4" s="0"></pitches>  
+          <narrative text="P. Bouck walked; K. Lassen advanced to second."></narrative> 
+        </play>  
+        <play seq="22" outs="2" batter="J. Schaffer" batprof="R" pchprof="R" pitcher="C. Fries" first="P. Bouck" second="K. Lassen"> 
+          <runner base="2" name="K. Lassen" action="WP" out="0" adv="1" tobase="3"></runner>  
+          <pitcher name="C. Fries" wp="1"></pitcher>  
+          <narrative text="K. Lassen advanced to third on a wild pitch."></narrative> 
+        </play>  
+        <play seq="23" outs="2" batter="J. Schaffer" batprof="R" pchprof="R" pitcher="C. Fries" first="P. Bouck" third="K. Lassen"> 
+          <batter name="J. Schaffer" action="1B 7 RBI1" out="0" adv="1" tobase="1" ab="1" h="1" rbi="1"></batter>  
+          <runner base="1" name="P. Bouck" action="+" out="0" adv="1" tobase="2"></runner>  
+          <runner base="3" name="K. Lassen" action="+" out="0" adv="1" tobase="4" scored="1"></runner>  
+          <pitcher name="C. Fries" bf="1" ab="1" h="1" r="1" er="1"></pitcher>  
+          <pitches text="BBBKP" b="3" s="2"></pitches>  
+          <narrative text="J. Schaffer singled to left field, RBI; P. Bouck advanced to second; K. Lassen scored."></narrative> 
+        </play>  
+        <play seq="24" outs="2" batter="A. Brunson" batprof="R" pchprof="R" pitcher="C. Fries" first="J. Schaffer" second="P. Bouck"> 
+          <batter name="A. Brunson" action="P6" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="ss" name="T. Hondras" po="1"></fielder>  
+          <narrative text="A. Brunson popped up to ss."></narrative> 
+        </play>  
+        <innsummary r="1" h="2" e="0" lob="2"></innsummary> 
+      </batting> 
+    </inning>  
+    <inning number="3"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="25" outs="0" batter="D. Mize" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="D. Mize" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1" kl="1"></pitcher>  
+          <pitches text="KBSK" b="1" s="3"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="D. Mize struck out looking."></narrative> 
+        </play>  
+        <play seq="26" outs="1" batter="T. Hondras" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="T. Hondras" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1"></pitcher>  
+          <pitches text="BSFFBS" b="2" s="4"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="T. Hondras struck out swinging."></narrative> 
+        </play>  
+        <play seq="27" outs="2" batter="M. Snyder" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="M. Snyder" action="43" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="BP" b="1" s="1"></pitches>  
+          <fielder pos="1b" name="M. White" po="1"></fielder>  
+          <fielder pos="2b" name="K. Lassen" po="0" a="1"></fielder>  
+          <narrative text="M. Snyder grounded out to 2b."></narrative> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"></innsummary> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="28" outs="0" batter="D. Miller" batprof="L" pchprof="R" pitcher="C. Fries"> 
+          <batter name="D. Miller" action="P6" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="SFBP" b="1" s="3"></pitches>  
+          <fielder pos="ss" name="T. Hondras" po="1"></fielder>  
+          <narrative text="D. Miller popped up to ss."></narrative> 
+        </play>  
+        <play seq="29" outs="1" batter="A. Beck" batprof="L" pchprof="R" pitcher="C. Fries"> 
+          <batter name="A. Beck" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"></batter>  
+          <pitcher name="C. Fries" ip="1" bf="1" ab="1" so="1" kl="1"></pitcher>  
+          <pitches text="KSK" b="0" s="3"></pitches>  
+          <fielder pos="c" name="G. Dennis" po="1"></fielder>  
+          <narrative text="A. Beck struck out looking."></narrative> 
+        </play>  
+        <play seq="30" outs="2" batter="K. Putnam" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="K. Putnam" action="1B 7" out="0" adv="1" tobase="1" ab="1" h="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ab="1" h="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <narrative text="K. Putnam singled to left field."></narrative> 
+        </play>  
+        <play seq="31" outs="2" batter="M. White" batprof="L" pchprof="R" pitcher="C. Fries" first="K. Putnam"> 
+          <batter name="M. White" action="FC 4" out="0" adv="1" tobase="1" ab="1" rchfc="1" gndout="1"></batter>  
+          <runner base="1" name="K. Putnam" action="46" out="1" adv="0" tobase="1"></runner>  
+          <pitcher name="C. Fries" bf="1" ab="1" gndout="1" ip="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="2b" name="N. Tucker" po="0" a="1"></fielder>  
+          <fielder pos="ss" name="T. Hondras" po="1"></fielder>  
+          <narrative text="M. White reached on a fielder's choice to second base; K. Putnam out at second 2b to ss."></narrative> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="1"></innsummary> 
+      </batting> 
+    </inning>  
+    <inning number="4"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="32" outs="0" batter="E. Bedgood" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="E. Bedgood" action="53" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="1b" name="M. White" po="1"></fielder>  
+          <fielder pos="3b" name="K. Putnam" po="0" a="1"></fielder>  
+          <narrative text="E. Bedgood grounded out to 3b."></narrative> 
+        </play>  
+        <play seq="33" outs="1" batter="P. Henry" batprof="L" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="P. Henry" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1"></pitcher>  
+          <pitches text="SKBFS" b="1" s="4"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="P. Henry struck out swinging."></narrative> 
+        </play>  
+        <play seq="34" outs="2" batter="G. Dennis" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="G. Dennis" action="P4" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="T. Ochs" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="2b" name="K. Lassen" po="1"></fielder>  
+          <narrative text="G. Dennis popped up to 2b."></narrative> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"></innsummary> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="35" outs="0" batter="A. Smith" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="A. Smith" action="P4" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="KBP" b="1" s="2"></pitches>  
+          <fielder pos="2b" name="N. Tucker" po="1"></fielder>  
+          <narrative text="A. Smith popped up to 2b."></narrative> 
+        </play>  
+        <play seq="36" outs="1" batter="K. Lassen" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="K. Lassen" action="1B 9" out="0" adv="1" tobase="1" ab="1" h="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ab="1" h="1"></pitcher>  
+          <pitches text="KBBP" b="2" s="2"></pitches>  
+          <narrative text="K. Lassen singled to right field."></narrative> 
+        </play>  
+        <play seq="37" outs="1" batter="P. Bouck" batprof="R" pchprof="R" pitcher="C. Fries" first="K. Lassen"> 
+          <runner base="1" name="K. Lassen" action="24 CS" out="1" adv="0" tobase="1" cs="1"></runner>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" csb="1"></pitcher>  
+          <fielder pos="p" name="C. Fries" csb="1"></fielder>  
+          <fielder pos="c" name="G. Dennis" po="0" a="1" csb="1"></fielder>  
+          <fielder pos="2b" name="N. Tucker" po="1"></fielder>  
+          <narrative text="K. Lassen out at second c to 2b, caught stealing."></narrative> 
+        </play>  
+        <play seq="38" outs="2" batter="P. Bouck" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="P. Bouck" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"></batter>  
+          <pitcher name="C. Fries" ip="1" bf="1" ab="1" so="1" kl="1"></pitcher>  
+          <pitches text="BKKBK" b="2" s="3"></pitches>  
+          <fielder pos="c" name="G. Dennis" po="1"></fielder>  
+          <narrative text="P. Bouck struck out looking."></narrative> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="0"></innsummary> 
+      </batting> 
+    </inning>  
+    <inning number="5"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="39" outs="0" batter="J. Bogard" batprof="L" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="J. Bogard" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1"></pitcher>  
+          <pitches text="KSBBS" b="2" s="3"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="J. Bogard struck out swinging."></narrative> 
+        </play>  
+        <play seq="40" outs="1" batter="M. Koszewski" batprof="L" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="M. Koszewski" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1"></pitcher>  
+          <pitches text="BSKS" b="1" s="3"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="M. Koszewski struck out swinging."></narrative> 
+        </play>  
+        <play seq="41" outs="2" batter="N. Tucker" batprof="L" pchprof="R" pitcher="T. Ochs"> 
+          <batter name="N. Tucker" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"></batter>  
+          <pitcher name="T. Ochs" ip="1" bf="1" ab="1" so="1" kl="1"></pitcher>  
+          <pitches text="BSFK" b="1" s="3"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="N. Tucker struck out looking."></narrative> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"></innsummary> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="42" outs="0" batter="J. Schaffer" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="J. Schaffer" action="53" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="KP" b="0" s="2"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <fielder pos="3b" name="D. Mize" po="0" a="1"></fielder>  
+          <narrative text="J. Schaffer grounded out to 3b."></narrative> 
+        </play>  
+        <play seq="43" outs="1" batter="A. Brunson" batprof="R" pchprof="R" pitcher="C. Fries"> 
+          <batter name="A. Brunson" action="53" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="BKP" b="1" s="2"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <fielder pos="3b" name="D. Mize" po="0" a="1"></fielder>  
+          <narrative text="A. Brunson grounded out to 3b."></narrative> 
+        </play>  
+        <play seq="44" outs="2" batter="D. Miller" batprof="L" pchprof="R" pitcher="C. Fries"> 
+          <batter name="D. Miller" action="P6" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="C. Fries" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="KSBP" b="1" s="3"></pitches>  
+          <fielder pos="ss" name="T. Hondras" po="1"></fielder>  
+          <narrative text="D. Miller popped up to ss."></narrative> 
+        </play>  
+        <innsummary r="0" h="0" e="0" lob="0"></innsummary> 
+      </batting> 
+    </inning>  
+    <inning number="6"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="45" outs="0" batter="D. Mize" batprof="R" pchprof="R" pitcher="T. Ochs"> 
+          <sub vh="H" spot="10" who="M. Bergan" for="T. Ochs" pos="p"></sub>  
+          <narrative text="M. Bergan to p for T. Ochs."></narrative> 
+        </play>  
+        <play seq="46" outs="0" batter="D. Mize" batprof="R" pchprof="R" pitcher="M. Bergan"> 
+          <batter name="D. Mize" action="HR 7 RBI1" out="0" adv="4" tobase="4" por="M. Bergan" ab="1" h="1" hr="1" scored="1" rbi="1"></batter>  
+          <pitcher name="M. Bergan" bf="1" ab="1" h="1" r="1" hr="1" er="1"></pitcher>  
+          <pitches text="BP" b="1" s="1"></pitches>  
+          <narrative text="D. Mize homered to left field, RBI."></narrative> 
+        </play>  
+        <play seq="47" outs="0" batter="T. Hondras" batprof="R" pchprof="R" pitcher="M. Bergan"> 
+          <batter name="T. Hondras" action="E5" out="0" adv="1" tobase="1" rcherr="1" ab="1"></batter>  
+          <pitcher name="M. Bergan" bf="1" ab="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="3b" name="K. Putnam" e="1"></fielder>  
+          <narrative text="T. Hondras reached first on an error by 3b."></narrative> 
+        </play>  
+        <play seq="48" outs="0" batter="M. Snyder" batprof="R" pchprof="R" pitcher="M. Bergan" first="T. Hondras"> 
+          <runner base="1" name="T. Hondras" action="SB" out="0" adv="1" tobase="2" sb="1"></runner>  
+          <pitcher name="M. Bergan" sba="1"></pitcher>  
+          <fielder pos="p" name="M. Bergan" sba="1"></fielder>  
+          <fielder pos="c" name="A. Smith" sba="1"></fielder>  
+          <narrative text="T. Hondras stole second."></narrative> 
+        </play>  
+        <play seq="49" outs="0" batter="M. Snyder" batprof="R" pchprof="R" pitcher="M. Bergan" second="T. Hondras"> 
+          <batter name="M. Snyder" action="KS" out="1" adv="0" tobase="0" ab="1" so="1"></batter>  
+          <pitcher name="M. Bergan" ip="1" bf="1" ab="1" so="1"></pitcher>  
+          <pitches text="BFSS" b="1" s="3"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="M. Snyder struck out swinging."></narrative> 
+        </play>  
+        <play seq="50" outs="1" batter="E. Bedgood" batprof="R" pchprof="R" pitcher="M. Bergan" second="T. Hondras"> 
+          <runner base="2" name="T. Hondras" action="25 CS" out="1" adv="0" tobase="2" cs="1"></runner>  
+          <pitcher name="M. Bergan" bf="1" ip="1" ab="1" csb="1"></pitcher>  
+          <fielder pos="p" name="M. Bergan" csb="1"></fielder>  
+          <fielder pos="c" name="A. Smith" po="0" a="1" csb="1"></fielder>  
+          <fielder pos="3b" name="K. Putnam" po="1"></fielder>  
+          <narrative text="T. Hondras out at third c to 3b, caught stealing."></narrative> 
+        </play>  
+        <play seq="51" outs="2" batter="E. Bedgood" batprof="R" pchprof="R" pitcher="M. Bergan"> 
+          <batter name="E. Bedgood" action="1B 9" out="0" adv="1" tobase="1" ab="1" h="1"></batter>  
+          <pitcher name="M. Bergan" bf="1" ab="1" h="1"></pitcher>  
+          <pitches text="BFKP" b="1" s="3"></pitches>  
+          <narrative text="E. Bedgood singled to right field."></narrative> 
+        </play>  
+        <play seq="52" outs="2" batter="P. Henry" batprof="L" pchprof="R" pitcher="M. Bergan" first="E. Bedgood"> 
+          <batter name="P. Henry" action="BB" out="0" adv="1" tobase="1" bb="1"></batter>  
+          <runner base="1" name="E. Bedgood" action="+" out="0" adv="1" tobase="2"></runner>  
+          <pitcher name="M. Bergan" bf="1" bb="1"></pitcher>  
+          <pitches text="BBBB" b="4" s="0"></pitches>  
+          <narrative text="P. Henry walked; E. Bedgood advanced to second."></narrative> 
+        </play>  
+        <play seq="53" outs="2" batter="G. Dennis" batprof="R" pchprof="R" pitcher="M. Bergan" first="P. Henry" second="E. Bedgood"> 
+          <batter name="G. Dennis" action="KL" out="1" adv="0" tobase="0" ab="1" so="1" kl="1"></batter>  
+          <pitcher name="M. Bergan" ip="1" bf="1" ab="1" so="1" kl="1"></pitcher>  
+          <pitches text="FBBKK" b="2" s="3"></pitches>  
+          <fielder pos="c" name="A. Smith" po="1"></fielder>  
+          <narrative text="G. Dennis struck out looking."></narrative> 
+        </play>  
+        <innsummary r="1" h="2" e="1" lob="2"></innsummary> 
+      </batting>  
+      <batting vh="H" id="REX BASE"> 
+        <play seq="54" outs="0" batter="A. Beck" batprof="L" pchprof="R" pitcher="C. Fries"> 
+          <sub vh="V" spot="10" who="Z. Gutermuth" for="C. Fries" pos="p"></sub>  
+          <narrative text="Z. Gutermuth to p for C. Fries."></narrative> 
+        </play>  
+        <play seq="55" outs="0" batter="A. Beck" batprof="L" pchprof="L" pitcher="Z. Gutermuth"> 
+          <batter name="A. Beck" action="53" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <pitcher name="Z. Gutermuth" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="P" b="0" s="1"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <fielder pos="3b" name="D. Mize" po="0" a="1"></fielder>  
+          <narrative text="A. Beck grounded out to 3b."></narrative> 
+        </play>  
+        <play seq="56" outs="1" batter="K. Putnam" batprof="R" pchprof="L" pitcher="Z. Gutermuth"> 
+          <batter name="K. Putnam" action="1B 4" out="0" adv="1" tobase="1" ab="1" h="1"></batter>  
+          <pitcher name="Z. Gutermuth" bf="1" ab="1" h="1"></pitcher>  
+          <pitches text="BKBP" b="2" s="2"></pitches>  
+          <narrative text="K. Putnam singled to second base."></narrative> 
+        </play>  
+        <play seq="57" outs="1" batter="M. White" batprof="L" pchprof="L" pitcher="Z. Gutermuth" first="K. Putnam"> 
+          <batter name="M. White" action="3UA" out="1" adv="0" tobase="0" ab="1" gndout="1"></batter>  
+          <runner base="1" name="K. Putnam" action="+" out="0" adv="1" tobase="2"></runner>  
+          <pitcher name="Z. Gutermuth" bf="1" ip="1" ab="1" gndout="1"></pitcher>  
+          <pitches text="BBP" b="2" s="1"></pitches>  
+          <fielder pos="1b" name="M. Snyder" po="1"></fielder>  
+          <narrative text="M. White grounded out to 1b unassisted; K. Putnam advanced to second."></narrative> 
+        </play>  
+        <play seq="58" outs="2" batter="A. Smith" batprof="R" pchprof="L" pitcher="Z. Gutermuth" second="K. Putnam"> 
+          <batter name="A. Smith" action="F8" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="Z. Gutermuth" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="KFP" b="0" s="3"></pitches>  
+          <fielder pos="cf" name="M. Koszewski" po="1"></fielder>  
+          <narrative text="A. Smith flied out to cf."></narrative> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="1"></innsummary> 
+      </batting> 
+    </inning>  
+    <inning number="7"> 
+      <batting vh="V" id="LAFAYETT"> 
+        <play seq="59" outs="0" batter="J. Bogard" batprof="L" pchprof="R" pitcher="M. Bergan"> 
+          <sub vh="H" spot="10" who="L. Miller" for="M. Bergan" pos="p"></sub>  
+          <narrative text="L. Miller to p for M. Bergan."></narrative> 
+        </play>  
+        <play seq="60" outs="0" batter="J. Bogard" batprof="L" pchprof="R" pitcher="L. Miller"> 
+          <batter name="J. Bogard" action="P6" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="L. Miller" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="BP" b="1" s="1"></pitches>  
+          <fielder pos="ss" name="P. Bouck" po="1"></fielder>  
+          <narrative text="J. Bogard popped up to ss."></narrative> 
+        </play>  
+        <play seq="61" outs="1" batter="M. Koszewski" batprof="L" pchprof="R" pitcher="L. Miller"> 
+          <batter name="M. Koszewski" action="P5" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="L. Miller" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="SSBP" b="1" s="3"></pitches>  
+          <fielder pos="3b" name="K. Putnam" po="1"></fielder>  
+          <narrative text="M. Koszewski popped up to 3b."></narrative> 
+        </play>  
+        <play seq="62" outs="2" batter="N. Tucker" batprof="L" pchprof="R" pitcher="L. Miller"> 
+          <batter name="N. Tucker" action="1B 9" out="0" adv="1" tobase="1" ab="1" h="1"></batter>  
+          <pitcher name="L. Miller" bf="1" ab="1" h="1"></pitcher>  
+          <pitches text="KBP" b="1" s="2"></pitches>  
+          <narrative text="N. Tucker singled to right field."></narrative> 
+        </play>  
+        <play seq="63" outs="2" batter="D. Mize" batprof="R" pchprof="R" pitcher="L. Miller" first="N. Tucker"> 
+          <batter name="D. Mize" action="F9" out="1" adv="0" tobase="0" ab="1" flyout="1"></batter>  
+          <pitcher name="L. Miller" bf="1" ip="1" ab="1" flyout="1"></pitcher>  
+          <pitches text="KKBBFP" b="2" s="4"></pitches>  
+          <fielder pos="rf" name="D. Miller" po="1"></fielder>  
+          <narrative text="D. Mize flied out to rf."></narrative> 
+        </play>  
+        <innsummary r="0" h="1" e="0" lob="1"></innsummary> 
+      </batting> 
+    </inning> 
+  </plays>  
+  <status complete="Y"></status> 
+</bsgame>

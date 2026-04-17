@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prospect League Versus – Team vs Team History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .season-select,
+    .team-select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #2c3250;
+      background: #080c18;
+      color: #f5f5f5;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #020617;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(94, 234, 212, 0.18), transparent 55%),
+                  #020617;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 81, 0.7);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .stat-note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    tbody tr:hover {
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .table-wrapper {
+      max-height: 360px;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 118, 110, 0.25), transparent 60%),
+                  #020617;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .muted {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .loading {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .error {
+      font-size: 0.85rem;
+      color: #fca5a5;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header-row">
+      <div>
+        <h1>Versus</h1>
+        <div class="muted">Head-to-head history between any two Prospect League teams.</div>
+      </div>
+      <div class="nav-right">
+        <select id="seasonSelect" class="season-select"></select>
+        <select id="teamASelect" class="team-select"></select>
+        <span style="color:#9ca3af;">vs</span>
+        <select id="teamBSelect" class="team-select"></select>
+        <button id="runBtn" class="btn">Load Matchup</button>
+      </div>
+    </header>
+
+    <div id="statusMessage" class="muted"></div>
+
+    <div class="layout">
+      <!-- Left: Summary + Season breakdown + Games -->
+      <div class="section">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Rivalry Summary</div>
+            <div id="summaryTeams" class="card-subtitle"></div>
+          </div>
+          <div id="summaryContent">
+            <div class="muted">Select two teams and click <strong>Load Matchup</strong> to see head-to-head history.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Season-by-Season Results</div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Season</th>
+                  <th id="thASeason">Team A W-L</th>
+                  <th id="thBSeason">Team B W-L</th>
+                  <th>Runs A</th>
+                  <th>Runs B</th>
+                  <th>Run Diff</th>
+                  <th>Games</th>
+                </tr>
+              </thead>
+              <tbody id="seasonBreakdownBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">All Games in Series</div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Season</th>
+                  <th>Away</th>
+                  <th>Home</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="gameListBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Player leaders -->
+      <div class="section">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Player Leaders – Team A</div>
+            <div id="teamALabel" class="card-subtitle"></div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player</th>
+                  <th>G</th>
+                  <th>AB</th>
+                  <th>H</th>
+                  <th>HR</th>
+                  <th>RBI</th>
+                  <th>SB</th>
+                </tr>
+              </thead>
+              <tbody id="leadersABody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Player Leaders – Team B</div>
+            <div id="teamBLabel" class="card-subtitle"></div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player</th>
+                  <th>G</th>
+                  <th>AB</th>
+                  <th>H</th>
+                  <th>HR</th>
+                  <th>RBI</th>
+                  <th>SB</th>
+                </tr>
+              </thead>
+              <tbody id="leadersBBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = "https://prospect.turinglytics.com";
+
+    function setStatus(msg, isError) {
+      var el = document.getElementById("statusMessage");
+      if (!el) return;
+      if (!msg) {
+        el.textContent = "";
+        return;
+      }
+      el.textContent = msg;
+      el.className = isError ? "error" : "muted";
+    }
+
+    async function loadSeasons() {
+      var sel = document.getElementById("seasonSelect");
+      if (!sel) return;
+      sel.innerHTML = "";
+      try {
+        var resp = await fetch(API_BASE + "/api/seasons");
+        var data = await resp.json();
+
+        var optAll = document.createElement("option");
+        optAll.value = "regular_only";
+        optAll.textContent = "All Regular Seasons (no postseason)";
+        sel.appendChild(optAll);
+
+        data.forEach(function (s) {
+          var opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          sel.appendChild(opt);
+        });
+      } catch (err) {
+        console.error("Error loading seasons", err);
+        setStatus("Error loading seasons.", true);
+      }
+    }
+
+    async function loadTeams() {
+      var aSel = document.getElementById("teamASelect");
+      var bSel = document.getElementById("teamBSelect");
+      [aSel, bSel].forEach(function(sel) {
+        if (sel) {
+          sel.innerHTML = "";
+          var placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = sel === aSel ? "Select Team A" : "Select Team B";
+          placeholder.disabled = true;
+          placeholder.selected = true;
+          sel.appendChild(placeholder);
+        }
+      });
+
+      try {
+        var resp = await fetch(API_BASE + "/api/player_teams");
+        var teams = await resp.json();
+        teams.forEach(function(team) {
+          var optA = document.createElement("option");
+          optA.value = team;
+          optA.textContent = team;
+          aSel.appendChild(optA);
+
+          var optB = document.createElement("option");
+          optB.value = team;
+          optB.textContent = team;
+          bSel.appendChild(optB);
+        });
+      } catch (err) {
+        console.error("Error loading teams", err);
+        setStatus("Error loading team list.", true);
+      }
+    }
+
+    function renderSummary(data) {
+      var container = document.getElementById("summaryContent");
+      var label = document.getElementById("summaryTeams");
+      if (!container || !label) return;
+
+      if (!data || !data.summary || data.summary.total_games === 0) {
+        container.innerHTML = '<div class="muted">No games found between these teams for the selected season filter.</div>';
+        label.textContent = "";
+        return;
+      }
+
+      var teamA = data.team_a || "Team A";
+      var teamB = data.team_b || "Team B";
+      label.textContent = teamA + " vs " + teamB;
+
+      var s = data.summary;
+      var total = s.total_games || 0;
+      var winsA = s.wins_a || 0;
+      var winsB = s.wins_b || 0;
+      var avgA = (s.avg_runs_a || 0).toFixed(2);
+      var avgB = (s.avg_runs_b || 0).toFixed(2);
+
+      var first = s.first_meeting;
+      var last = s.last_meeting;
+      var blow = s.biggest_blowout;
+      var streakA = s.longest_streak_a || { length: 0 };
+      var streakB = s.longest_streak_b || { length: 0 };
+
+      var firstStr = first ? (first.date + " • " + first.seasonlabel) : "–";
+      var lastStr = last ? (last.date + " • " + last.seasonlabel) : "–";
+
+      var blowStr = "–";
+      if (blow && blow.game) {
+        var g = blow.game;
+        blowStr = (blow.winner || "–") + " " + g.home_score + "-" + g.away_score +
+                  " (+" + blow.run_diff + ") • " + g.date + " • " + g.seasonlabel;
+      }
+
+      container.innerHTML = `
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">All-Time Record</div>
+            <div class="stat-value">${teamA} ${winsA}-${winsB} ${teamB}</div>
+            <div class="stat-note">Total games: ${total}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Average Runs</div>
+            <div class="stat-value">${avgA} – ${avgB}</div>
+            <div class="stat-note">${teamA} – ${teamB}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Longest Win Streak (A)</div>
+            <div class="stat-value">${streakA.length || 0}</div>
+            <div class="stat-note">${teamA}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Longest Win Streak (B)</div>
+            <div class="stat-value">${streakB.length || 0}</div>
+            <div class="stat-note">${teamB}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">First Meeting</div>
+            <div class="stat-value" style="font-size:0.9rem;">${firstStr}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Most Lopsided Game</div>
+            <div class="stat-value" style="font-size:0.9rem;">${blowStr}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSeasonBreakdown(data) {
+      var tbody = document.getElementById("seasonBreakdownBody");
+      var thA = document.getElementById("thASeason");
+      var thB = document.getElementById("thBSeason");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      var teamA = data.team_a || "Team A";
+      var teamB = data.team_b || "Team B";
+      if (thA) thA.textContent = teamA + " W-L";
+      if (thB) thB.textContent = teamB + " W-L";
+
+      var rows = data.season_breakdown || [];
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="muted">No season-by-season data yet.</td></tr>';
+        return;
+      }
+
+      rows.forEach(function (r) {
+        var winsA = r.wins_a || 0;
+        var winsB = r.wins_b || 0;
+        var runsA = r.runs_a || 0;
+        var runsB = r.runs_b || 0;
+        var diff = runsA - runsB;
+        var tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.seasonlabel}</td>
+          <td>${winsA}-${winsB}</td>
+          <td>${winsB}-${winsA}</td>
+          <td>${runsA}</td>
+          <td>${runsB}</td>
+          <td>${diff > 0 ? "+" + diff : diff}</td>
+          <td>${r.games || 0}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderGames(data) {
+      var tbody = document.getElementById("gameListBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      var games = data.games || [];
+      if (!games.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="muted">No games found for this matchup.</td></tr>';
+        return;
+      }
+
+      games.forEach(function (g) {
+        var score = g.away_score + "-" + g.home_score;
+        var tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${g.date}</td>
+          <td>${g.seasonlabel}</td>
+          <td>${g.away}</td>
+          <td>${g.home}</td>
+          <td>${score}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderLeaders(data) {
+      var aBody = document.getElementById("leadersABody");
+      var bBody = document.getElementById("leadersBBody");
+      var aLabel = document.getElementById("teamALabel");
+      var bLabel = document.getElementById("teamBLabel");
+      if (!aBody || !bBody) return;
+
+      aBody.innerHTML = "";
+      bBody.innerHTML = "";
+
+      var teamA = data.team_a || "Team A";
+      var teamB = data.team_b || "Team B";
+      if (aLabel) aLabel.textContent = teamA + " hitters vs " + teamB;
+      if (bLabel) bLabel.textContent = teamB + " hitters vs " + teamA;
+
+      var leaders = data.batting_leaders || {};
+      var listA = leaders.team_a || [];
+      var listB = leaders.team_b || [];
+
+      if (!listA.length) {
+        aBody.innerHTML = '<tr><td colspan="8" class="muted">No hitter data yet.</td></tr>';
+      } else {
+        listA.forEach(function (p, idx) {
+          var tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td>${p.player || ""}</td>
+            <td>${p.games || 0}</td>
+            <td>${p.ab || 0}</td>
+            <td>${p.h || 0}</td>
+            <td>${p.hr || 0}</td>
+            <td>${p.rbi || 0}</td>
+            <td>${p.sb || 0}</td>
+          `;
+          aBody.appendChild(tr);
+        });
+      }
+
+      if (!listB.length) {
+        bBody.innerHTML = '<tr><td colspan="8" class="muted">No hitter data yet.</td></tr>';
+      } else {
+        listB.forEach(function (p, idx) {
+          var tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td>${p.player || ""}</td>
+            <td>${p.games || 0}</td>
+            <td>${p.ab || 0}</td>
+            <td>${p.h || 0}</td>
+            <td>${p.hr || 0}</td>
+            <td>${p.rbi || 0}</td>
+            <td>${p.sb || 0}</td>
+          `;
+          bBody.appendChild(tr);
+        });
+      }
+    }
+
+    async function runVersus() {
+      var btn = document.getElementById("runBtn");
+      if (btn) btn.disabled = true;
+      setStatus("Loading matchup...", false);
+
+      var seasonSel = document.getElementById("seasonSelect");
+      var teamASelect = document.getElementById("teamASelect");
+      var teamBSelect = document.getElementById("teamBSelect");
+
+      var season = seasonSel ? seasonSel.value : "regular_only";
+      var teamA = teamASelect ? teamASelect.value : "";
+      var teamB = teamBSelect ? teamBSelect.value : "";
+
+      if (!teamA || !teamB || teamA === teamB) {
+        setStatus("Please select two different teams.", true);
+        if (btn) btn.disabled = false;
+        return;
+      }
+
+      try {
+        var url = API_BASE + "/api/versus?team_a=" + encodeURIComponent(teamA) +
+                  "&team_b=" + encodeURIComponent(teamB) +
+                  "&season=" + encodeURIComponent(season);
+
+        var resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        var data = await resp.json();
+
+        renderSummary(data);
+        renderSeasonBreakdown(data);
+        renderGames(data);
+        renderLeaders(data);
+
+        setStatus("", false);
+      } catch (err) {
+        console.error("Error loading versus data", err);
+        setStatus("Error loading versus data.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadSeasons();
+      loadTeams();
+      var btn = document.getElementById("runBtn");
+      if (btn) {
+        btn.addEventListener("click", runVersus);
+      }
+    });
+  </script>
+</body>
+</html>
